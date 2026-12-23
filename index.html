@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>St Romero's Biology A Level Tracker v3</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23099268'/%3E%3Cpath d='M32 10c14 6 20 18 16 32-12 2-22-4-28-14C20 19 25 13 32 10z' fill='%23e6fcf5'/%3E%3Cpath d='M22 48c6-12 14-20 24-28' stroke='%23087f5b' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='46' r='3' fill='%23fff'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --bg: #f3f7f5;
+  --surface: #ffffff;
+  --surface-2: #edf3f0;
+  --border: #d5e2db;
+  --text: #13221c;
+  --text-muted: #50665c;
+  --accent: #099268;
+  --accent-soft: #e6fcf5;
+  --teal: #0b7285;
+  --red: #e03131;
+  --red-bg: #fff0f0;
+  --amber: #e67700;
+  --amber-bg: #fff6e5;
+  --green: #099268;
+  --green-bg: #e6fcf5;
+  --grey: #868e96;
+  --grey-bg: #eef2f0;
+  --shadow: 0 4px 18px rgba(12, 42, 30, 0.06);
+  --shadow-lg: 0 16px 40px rgba(12, 42, 30, 0.16);
+  --radius: 14px;
+  --radius-sm: 9px;
+}
+[data-theme="dark"] {
+  --bg: #0b1412;
+  --surface: #121f1c;
+  --surface-2: #192b26;
+  --border: #264038;
+  --text: #eaf6f1;
+  --text-muted: #8fb0a2;
+  --accent: #38d9a9;
+  --accent-soft: rgba(56, 217, 169, 0.14);
+  --teal: #3bc9db;
+  --red: #ff6b6b;
+  --red-bg: rgba(255, 107, 107, 0.14);
+  --amber: #fcc419;
+  --amber-bg: rgba(252, 196, 25, 0.14);
+  --green: #38d9a9;
+  --green-bg: rgba(56, 217, 169, 0.14);
+  --grey: #6f877d;
+  --grey-bg: rgba(111, 135, 125, 0.16);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+
+/* Safari banner */
+.safari-banner {
+  background: var(--amber-bg); color: var(--text); border-bottom: 1px solid rgba(230,119,0,0.35);
+  padding: 8px 16px; font-size: 0.82rem; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.safari-banner button { background: none; border: none; font-weight: 700; color: var(--amber); font-size: 1rem; }
+
+/* Header */
+.app-header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(255,255,255,0.9); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border); padding: 10px 18px;
+}
+[data-theme="dark"] .app-header { background: rgba(18,31,28,0.92); }
+.header-inner { max-width: 1260px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo { width: 44px; height: 44px; border-radius: 10px; display: block; flex-shrink: 0; object-fit: contain; }
+.modal-brand-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.modal-brand-head img, .modal-brand-head svg { width: 48px; height: 48px; flex-shrink: 0; }
+.brand h1 { margin: 0; font-size: 1.02rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ver-pill {
+  font-size: 0.65rem; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(9,146,104,0.28);
+  letter-spacing: 0.03em; text-transform: uppercase;
+}
+.brand small { display: block; color: var(--text-muted); font-size: 0.75rem; }
+.header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: var(--radius-sm); padding: 7px 11px; font-size: 0.82rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px; transition: 0.15s ease;
+}
+.btn:hover { background: var(--surface-2); }
+.btn-primary { background: var(--accent); color: #fff; border-color: transparent; }
+[data-theme="dark"] .btn-primary { color: #072118; }
+.btn-primary:hover { filter: brightness(1.07); background: var(--accent); }
+.btn-green { background: var(--green); color: #fff; border-color: transparent; }
+[data-theme="dark"] .btn-green { color: #072118; }
+.btn-amber { background: var(--amber); color: #111; border-color: transparent; }
+.btn-red { background: var(--red); color: #fff; border-color: transparent; }
+.btn-sm { padding: 5px 9px; font-size: 0.77rem; }
+.badge-dot {
+  display: inline-block; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: var(--amber); color: #111; font-size: 0.7rem; font-weight: 800;
+  line-height: 18px; text-align: center;
+}
+.year-toggle, .seg-toggle {
+  display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 999px; padding: 2px;
+}
+.year-toggle button, .seg-toggle button {
+  border: none; background: transparent; padding: 4px 10px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; color: var(--text-muted); transition: 0.15s;
+}
+.year-toggle button.active, .seg-toggle button.active {
+  background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* Container & Dashboard */
+.container { max-width: 1260px; margin: 18px auto 60px; padding: 0 16px; }
+.dash-grid { display: grid; grid-template-columns: 1.2fr 1fr 1.1fr; gap: 14px; margin-bottom: 16px; }
+@media (max-width: 980px) { .dash-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 660px) { .dash-grid { grid-template-columns: 1fr; } }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow);
+}
+.stat-row { display: flex; align-items: center; gap: 14px; }
+.ring-wrap { position: relative; width: 76px; height: 76px; flex: 0 0 76px; }
+.ring-wrap svg { transform: rotate(-90deg); width: 76px; height: 76px; }
+.ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 0.94rem; }
+.rag-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.rag-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.rag-pill.g { background: var(--green-bg); color: var(--green); }
+.rag-pill.a { background: var(--amber-bg); color: var(--amber); }
+.rag-pill.r { background: var(--red-bg); color: var(--red); }
+.rag-pill.u { background: var(--grey-bg); color: var(--text-muted); }
+
+/* Countdowns */
+.exam-list { display: grid; gap: 7px; margin-top: 6px; }
+.exam-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 0.82rem; padding: 6px 8px; border-radius: 8px; background: var(--surface-2);
+}
+.exam-row strong { font-size: 0.82rem; }
+.exam-sub { font-size: 0.71rem; color: var(--text-muted); font-weight: 500; display: block; }
+.exam-row input[type="date"] {
+  border: 1px solid var(--border); background: var(--surface); border-radius: 6px;
+  padding: 2px 5px; font-size: 0.73rem;
+}
+.pacing-note { font-size: 0.77rem; color: var(--text-muted); margin-top: 8px; }
+
+/* Interactive Biology Visual Map */
+.map-card { margin-bottom: 16px; }
+.map-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.map-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.73rem; color: var(--text-muted); margin-top: 8px; }
+.leg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.map-svg-wrap { width: 100%; overflow-x: auto; }
+.map-svg-wrap svg {
+  width: 100%; min-width: 780px; height: auto; display: block;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: linear-gradient(180deg, #effaf5 0%, #f7fbf8 65%, #eaf4ec 100%);
+}
+[data-theme="dark"] .map-svg-wrap svg {
+  background: linear-gradient(180deg, #0d1c18 0%, #102420 65%, #0c1914 100%);
+}
+.map-node { cursor: pointer; transition: opacity 0.2s ease, stroke-width 0.15s ease; }
+.map-node:hover { stroke: var(--text); stroke-width: 1.9; }
+.map-node.dim { opacity: 0.16; }
+@keyframes pulseDue { 0%, 100% { stroke-opacity: 1; opacity: 1; } 50% { stroke-opacity: 0.2; opacity: 0.55; } }
+.map-node.due { animation: pulseDue 1.7s infinite; stroke: var(--amber); stroke-width: 1.9; }
+.map-tooltip {
+  position: fixed; z-index: 90; pointer-events: none; max-width: 310px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  padding: 9px 11px; border-radius: 10px; font-size: 0.78rem; line-height: 1.4;
+}
+
+/* Preview Sheet */
+.preview-sheet {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 80;
+  max-width: 560px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: var(--shadow-lg); padding: 14px 16px;
+}
+
+/* Toolbar */
+.toolbar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+  display: grid; gap: 10px;
+}
+.toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pill-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pill {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+  border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 600; transition: 0.14s;
+}
+.pill.active { background: var(--accent); color: #fff; border-color: transparent; }
+[data-theme="dark"] .pill.active { color: #072118; }
+.search-input {
+  flex: 1; min-width: 210px; max-width: 350px;
+  border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px;
+  padding: 7px 14px; font-size: 0.84rem;
+}
+
+/* Module Accordions */
+.module-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow);
+  border-left: 5px solid var(--mod-accent, var(--accent));
+}
+.module-head {
+  padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; cursor: pointer; background: var(--surface);
+}
+.module-head:hover { background: var(--surface-2); }
+.mod-title { font-weight: 800; font-size: 0.96rem; }
+.mod-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+.progress-bar { width: 140px; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; display: flex; }
+.progress-bar > span { display: block; height: 100%; transition: width 0.25s ease; }
+.topic-block { border-top: 1px solid var(--border); }
+.topic-head {
+  padding: 10px 16px; background: var(--surface-2); font-weight: 700; font-size: 0.86rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; flex-wrap: wrap;
+}
+.topic-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.topic-prog { display: inline-flex; align-items: center; gap: 6px; font-size: 0.73rem; font-weight: 700; color: var(--text-muted); }
+.topic-bar { width: 62px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; display: flex; }
+.topic-bar > span { display: block; height: 100%; transition: width 0.25s ease; }
+.stmt-row {
+  padding: 10px 16px; border-top: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  outline: none;
+}
+.stmt-row:focus, .stmt-row.highlight { background: var(--accent-soft); }
+.stmt-main { flex: 1; min-width: 0; }
+.stmt-code {
+  display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--border); margin-right: 6px;
+}
+.tag {
+  display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 1px 6px;
+  border-radius: 999px; margin-left: 4px; background: var(--accent-soft); color: var(--accent);
+}
+.tag.due { background: var(--amber-bg); color: var(--amber); }
+.tag.math { background: rgba(139,92,246,0.14); color: #6d28d9; }
+[data-theme="dark"] .tag.math { color: #c4b5fd; }
+.tag.rp { background: rgba(11,114,133,0.14); color: var(--teal); }
+.stmt-text { font-size: 0.87rem; margin-top: 3px; }
+.stmt-note-preview { font-size: 0.77rem; color: var(--text-muted); margin-top: 4px; font-style: italic; }
+.stmt-controls { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+.rag-btn {
+  width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); font-weight: 800; font-size: 0.76rem; color: var(--text-muted);
+}
+.rag-btn.r.active { background: var(--red); color: #fff; border-color: var(--red); }
+.rag-btn.a.active { background: var(--amber); color: #111; border-color: var(--amber); }
+.rag-btn.g.active { background: var(--green); color: #fff; border-color: var(--green); }
+[data-theme="dark"] .rag-btn.g.active { color: #072118; }
+.note-btn {
+  height: 28px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); font-size: 0.74rem; font-weight: 600;
+}
+.note-editor { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.note-editor textarea {
+  width: 100%; min-height: 60px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface-2); padding: 7px 9px; font-size: 0.82rem; resize: vertical;
+}
+
+/* Revision Links Bar & Dropdown */
+.revise-links-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.rev-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  text-decoration: none; transition: 0.15s ease;
+}
+.rev-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.rev-link.yt { border-color: rgba(224,49,49,0.32); }
+.rev-link.yt:hover { border-color: var(--red); color: var(--red); background: var(--red-bg); }
+.rev-link.notes { border-color: rgba(9,146,104,0.3); }
+.rev-dropdown { position: relative; display: inline-block; }
+.rev-menu {
+  display: none; position: absolute; right: 0; top: calc(100% + 5px); min-width: 230px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  box-shadow: var(--shadow-lg); padding: 6px; z-index: 60;
+}
+.rev-dropdown.open .rev-menu { display: block; }
+.rev-menu a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 10px; border-radius: 7px; font-size: 0.78rem; font-weight: 600;
+  color: var(--text); text-decoration: none;
+}
+.rev-menu a:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; background: rgba(10, 20, 16, 0.64);
+  display: grid; place-items: center; padding: 16px;
+}
+.modal {
+  width: 100%; max-width: 610px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  box-shadow: var(--shadow-lg); padding: 20px 22px;
+}
+.modal h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.modal p { margin: 0 0 12px; font-size: 0.88rem; color: var(--text-muted); }
+.modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; justify-content: flex-end; }
+.field { margin-bottom: 11px; }
+.field label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: var(--text-muted); }
+.field input, .field select, .field textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: 9px;
+  background: var(--surface-2); padding: 8px 10px; font-size: 0.88rem;
+}
+
+/* Drawer */
+.drawer-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(10,20,16,0.45); }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 96;
+  width: min(560px, 95vw); background: var(--surface); border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg); display: flex; flex-direction: column;
+}
+.drawer-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.drawer-body { padding: 14px 18px; overflow-y: auto; flex: 1; font-size: 0.84rem; }
+.ref-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 0.78rem; }
+.ref-table th, .ref-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+.ref-table th { background: var(--surface-2); font-weight: 700; }
+.formula-item { border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; background: var(--surface-2); }
+.formula-item .eq { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 0.85rem; margin-top: 3px; }
+.pill-given { background: var(--green-bg); color: var(--green); font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 999px; }
+.pill-mem { background: var(--red-bg); color: var(--red); font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 999px; }
+
+/* Timer, Toast & Footer */
+.sprint-timer { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 2rem; font-weight: 800; text-align: center; margin: 8px 0; }
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 140; background: #10241d; color: #fff; padding: 9px 16px;
+  border-radius: 999px; font-size: 0.82rem; font-weight: 600; box-shadow: var(--shadow-lg);
+}
+.footer-bar {
+  margin-top: 24px; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-size: 0.78rem; color: var(--text-muted);
+}
+
+@media print {
+  .app-header, .toolbar, .map-card, .footer-bar, .safari-banner, .stmt-controls, .btn, .revise-links-bar, .rev-dropdown { display: none !important; }
+  body { background: #fff; color: #000; }
+  .module-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<div id="safariBanner" class="safari-banner hidden">
+  <span><strong>iPad / Safari tip:</strong> Browser storage may clear after 7 days without visiting. Use <strong>Export Backup (.json)</strong> regularly to keep your progress safe.</span>
+  <button id="dismissSafari" aria-label="Dismiss">&times;</button>
+</div>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <img class="brand-logo" alt="St Romero's Biology Crest" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ca678'/%3E%3Cstop offset='100%25' stop-color='%23087f5b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='80' height='80' rx='18' fill='url(%23g)'/%3E%3Cpath d='M40 12c17 7 24 22 19 39-14 2-27-5-34-18C25 22 31 16 40 12z' fill='rgba(255,255,255,0.92)'/%3E%3Cpath d='M28 56c7-13 17-24 29-33' stroke='%23087f5b' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M38 35c-4-4-7-5-10-4M44 29c4-3 8-3 11-1M33 44c5 0 9 2 12 6' stroke='%23099268' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ctext x='40' y='71' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='800' fill='%23ffffff' letter-spacing='1'%3ESR%3C/text%3E%3C/svg%3E" />
+      <div>
+        <h1 id="brandTitle">St Romero's Biology A Level Tracker <span class="ver-pill">v3</span></h1>
+        <small id="studentMeta">AQA A Level Biology (7402) · Atomic Line-by-Line Edition</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="year-toggle" role="group" aria-label="Year Group">
+        <button id="yr12Btn" data-year="12">Y12 (S1–4)</button>
+        <button id="yr13Btn" data-year="13">Y13 (S1–8)</button>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btnTestYourself">Test Yourself</button>
+      <button class="btn btn-sm" id="btnSprint">Focus Sprint</button>
+      <button class="btn btn-sm" id="btnMaths">Maths &amp; Stats</button>
+      <button class="btn btn-sm" id="btnRPs">RP1–12 &amp; Skills</button>
+      <button class="btn btn-sm" id="btnCommands">Command Words</button>
+      <button class="btn btn-sm" id="btnTheme" aria-label="Toggle Light/Dark Theme">Dark Mode</button>
+      <button class="btn btn-sm" id="btnHelp">? Help</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Dashboard -->
+  <section class="dash-grid">
+    <div class="card">
+      <div class="stat-row">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="33" stroke="var(--surface-2)" stroke-width="8" fill="none"></circle>
+            <circle id="overallRing" cx="40" cy="40" r="33" stroke="var(--green)" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+          </svg>
+          <div class="ring-label" id="overallPct">0%</div>
+        </div>
+        <div>
+          <strong style="font-size:0.95rem;">Overall Mastery</strong>
+          <div style="font-size:0.8rem;color:var(--text-muted);" id="overallCount">0 / 0 Green</div>
+          <div class="rag-pills">
+            <span class="rag-pill g" id="pillG">0 G</span>
+            <span class="rag-pill a" id="pillA">0 A</span>
+            <span class="rag-pill r" id="pillR">0 R</span>
+            <span class="rag-pill u" id="pillU">0 U</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:11px;padding-top:9px;border-top:1px solid var(--border);font-size:0.78rem;">
+        <span id="dueSummary">0 due for refresh</span>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;">
+          <input type="checkbox" id="proveItToggle" checked />
+          Prove-It Check
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stat-row">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="33" stroke="var(--surface-2)" stroke-width="8" fill="none"></circle>
+            <circle id="weeklyRing" cx="40" cy="40" r="33" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+          </svg>
+          <div class="ring-label" id="weeklyGoalNum">0/25</div>
+        </div>
+        <div>
+          <strong style="font-size:0.95rem;">Weekly Review Goal</strong>
+          <div style="font-size:0.8rem;color:var(--text-muted);" id="weeklyGoalText">Reviews logged this week</div>
+          <div class="pacing-note" id="pacingCalc">Verify &amp; set exam dates for weekly pacing.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong id="examCardTitle" style="font-size:0.9rem;">A Level Exam Countdown — June 2027 (Editable)</strong>
+      <div class="exam-list">
+        <div class="exam-row" id="examRowP1">
+          <div>
+            <strong id="lblP1">Paper 1</strong> <span id="cdP1" style="color:var(--accent);font-weight:700;">—</span>
+            <span class="exam-sub" id="subP1">7402/1 · 2h · 91 marks · 35%</span>
+          </div>
+          <input type="date" id="dateP1" aria-label="Paper 1 exam date" />
+        </div>
+        <div class="exam-row" id="examRowP2">
+          <div>
+            <strong id="lblP2">Paper 2</strong> <span id="cdP2" style="color:var(--accent);font-weight:700;">—</span>
+            <span class="exam-sub" id="subP2">7402/2 · 2h · 91 marks · 35%</span>
+          </div>
+          <input type="date" id="dateP2" aria-label="Paper 2 exam date" />
+        </div>
+        <div class="exam-row" id="examRowP3">
+          <div>
+            <strong id="lblP3">Paper 3</strong> <span id="cdP3" style="color:var(--accent);font-weight:700;">—</span>
+            <span class="exam-sub" id="subP3">7402/3 · 2h · 78 marks · 30%</span>
+          </div>
+          <input type="date" id="dateP3" aria-label="Paper 3 exam date" />
+        </div>
+      </div>
+      <div style="font-size:0.69rem;color:var(--text-muted);margin-top:6px;">Placeholder dates — confirm with the official AQA June 2027 timetable &amp; edit above.</div>
+    </div>
+  </section>
+
+  <!-- Interactive Living Biology Mastery Map -->
+  <section class="card map-card">
+    <div class="map-header">
+      <div>
+        <strong style="font-size:0.94rem;">Interactive Biology Mastery Map</strong>
+        <span id="mapScopeHint" style="font-size:0.78rem;color:var(--text-muted);margin-left:6px;">Each dot is one granular specification statement — auto-colours R / A / G live</span>
+      </div>
+      <div class="pill-group">
+        <div class="seg-toggle" role="group" aria-label="Biology Map Visual">
+          <button id="mapPlantBtn" class="active" data-map="plant">🌿 Plant Anatomy</button>
+          <button id="mapBodyBtn" data-map="body">🫀 Human Systems</button>
+        </div>
+        <button class="btn btn-sm" id="btnToggleMap">Hide Map</button>
+      </div>
+    </div>
+    <div class="map-svg-wrap" id="mapWrap">
+      <svg id="bioMapSvg" viewBox="0 0 1120 460" role="img" aria-label="Interactive AQA A Level Biology Mastery Map v3"></svg>
+      <div class="map-legend">
+        <span><span class="leg-dot" style="background:var(--green);"></span>Green (Locked in)</span>
+        <span><span class="leg-dot" style="background:var(--amber);"></span>Amber (Nearly there)</span>
+        <span><span class="leg-dot" style="background:var(--red);"></span>Red (Focus priority)</span>
+        <span><span class="leg-dot" style="background:#94a3b8;"></span>Unrated</span>
+        <span><span class="leg-dot" style="background:var(--green);box-shadow:0 0 0 2px var(--amber);"></span>Pulsing = Due for Refresh</span>
+        <span style="margin-left:auto;">Hover to inspect · Click/tap a dot to rate or jump straight to that statement</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Toolbar -->
+  <section class="toolbar">
+    <div class="toolbar-row">
+      <div class="pill-group" id="paperFilters">
+        <button class="pill active" data-paper="ALL">All Papers</button>
+        <button class="pill" data-paper="P1">Paper 1 (S1–4)</button>
+        <button class="pill" data-paper="P2">Paper 2 (S5–8)</button>
+        <button class="pill" data-paper="P3">Paper 3 (S1–8 + Essay)</button>
+        <button class="pill" data-paper="RP">Required Practicals</button>
+      </div>
+      <input type="search" class="search-input" id="searchInput" placeholder="Search code (e.g. 3.5.1), keyword, or RP..." />
+    </div>
+    <div class="toolbar-row">
+      <div class="pill-group" id="statusFilters">
+        <button class="pill active" data-status="ALL">All Status</button>
+        <button class="pill" data-status="U">Unrated</button>
+        <button class="pill" data-status="R">Red</button>
+        <button class="pill" data-status="A">Amber</button>
+        <button class="pill" data-status="G">Green</button>
+        <button class="pill" data-status="DUE">Due for Refresh</button>
+        <button class="pill" data-status="NOTES">With Notes</button>
+        <button class="pill" data-status="MATH">Maths / Stats</button>
+      </div>
+      <div class="pill-group">
+        <button class="btn btn-sm" id="btnExpandAll">Expand All</button>
+        <button class="btn btn-sm" id="btnCollapseAll">Collapse All</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specification Accordions -->
+  <section id="curriculumList"></section>
+
+  <!-- Footer / Backup Bar -->
+  <footer class="footer-bar">
+    <div>
+      <strong>Offline-first &amp; saved locally (v3).</strong>
+      <span id="lastSavedLabel" style="margin-left:6px;">Not yet saved</span>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+      <button class="btn btn-sm" id="btnExport">Export Backup (.json) <span id="exportBadge" class="badge-dot hidden">0</span></button>
+      <button class="btn btn-sm" id="btnImport">Import Backup</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+      <button class="btn btn-sm" id="btnShare">Share Code</button>
+      <button class="btn btn-sm" id="btnPrint">Print</button>
+      <button class="btn btn-sm" id="btnGuide">User Guide</button>
+      <button class="btn btn-sm btn-red" id="btnReset">Reset</button>
+    </div>
+  </footer>
+</main>
+
+<div id="mapTooltip" class="map-tooltip hidden"></div>
+<div id="previewSheet" class="preview-sheet hidden"></div>
+<div id="modalRoot"></div>
+<div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+<aside id="drawer" class="drawer hidden" aria-label="Reference Drawer">
+  <div class="drawer-head">
+    <strong id="drawerTitle">Reference</strong>
+    <button class="btn btn-sm" id="drawerClose">&times; Close</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const STORAGE_KEY = "st_romeros_bio_alevel_tracker_v3";
+const REFRESH_INTERVALS = [3, 10, 21, 45];
+const WEEKLY_GOAL = 25;
+
+/* ---------- AQA AS & A-LEVEL BIOLOGY (7401 / 7402) ATOMIC LINE-BY-LINE CURRICULUM (v3: 601 statements) ---------- */
+const CURRICULUM = [
+  {
+    id: "S1", code: "S1", short: "Molecules", title: "Biological Molecules", year: 12,
+    accent: "#b45309", accentDark: "#f59e0b",
+    topics: [
+      { id: "3.1.1", title: "3.1.1 Monomers and polymers", items: [
+        { c: "3.1.1.a.1", p: ["P1", "P3"], t: "Define a monomer (small, repeating basic molecular unit)." },
+        { c: "3.1.1.a.2", p: ["P1", "P3"], t: "Define a polymer (large molecule of many monomers joined together)." },
+        { c: "3.1.1.b", p: ["P1", "P3"], t: "Name monosaccharides, amino acids and nucleotides as biological monomers." },
+        { c: "3.1.1.c.1", p: ["P1", "P3"], t: "State that condensation joins two molecules, forming a chemical bond." },
+        { c: "3.1.1.c.2", p: ["P1", "P3"], t: "State that condensation eliminates one molecule of water per bond formed." },
+        { c: "3.1.1.d.1", p: ["P1", "P3"], t: "State that hydrolysis breaks a chemical bond between two molecules." },
+        { c: "3.1.1.d.2", p: ["P1", "P3"], t: "State that hydrolysis uses (adds) one molecule of water per bond broken." }
+      ]},
+      { id: "3.1.2", title: "3.1.2 Carbohydrates", items: [
+        { c: "3.1.2.a", p: ["P1", "P3"], t: "Recall glucose, galactose and fructose as common monosaccharides." },
+        { c: "3.1.2.b.1", p: ["P1", "P3"], t: "Draw the ring structure of α-glucose (H above, OH below on C1)." },
+        { c: "3.1.2.b.2", p: ["P1", "P3"], t: "Draw β-glucose (OH above, H below on C1) and distinguish both isomers." },
+        { c: "3.1.2.c", p: ["P1", "P3"], t: "Describe condensation of two monosaccharides forming a glycosidic bond and disaccharide." },
+        { c: "3.1.2.d.1", p: ["P1", "P3"], t: "Recall maltose forms from α-glucose + α-glucose." },
+        { c: "3.1.2.d.2", p: ["P1", "P3"], t: "Recall sucrose forms from glucose + fructose." },
+        { c: "3.1.2.d.3", p: ["P1", "P3"], t: "Recall lactose forms from glucose + galactose." },
+        { c: "3.1.2.e.1", p: ["P1", "P3"], t: "State glycogen is branched α-glucose with 1,4- and 1,6-glycosidic bonds." },
+        { c: "3.1.2.e.2", p: ["P1", "P3"], t: "Relate glycogen's compact, branched, insoluble form to rapid hydrolysis/storage in animals." },
+        { c: "3.1.2.f.1", p: ["P1", "P3"], t: "Relate amylose (unbranched, coiled α-glucose) to compact energy storage in plants." },
+        { c: "3.1.2.f.2", p: ["P1", "P3"], t: "Relate amylopectin (branched α-glucose) to rapid enzymatic hydrolysis in plants." },
+        { c: "3.1.2.g.1", p: ["P1", "P3"], t: "State cellulose uses unbranched β-glucose chains (alternate monomers inverted 180°)." },
+        { c: "3.1.2.g.2", p: ["P1", "P3"], t: "Explain hydrogen bonds cross-linking chains into strong microfibrils for cell wall support." },
+        { c: "3.1.2.h.1", p: ["P1", "P3"], t: "Describe Benedict's test for reducing sugars (add reagent, heat, brick-red precipitate)." },
+        { c: "3.1.2.h.2", p: ["P1", "P3"], t: "Interpret semi-quantitative Benedict's colour scale (blue → green → yellow → orange → brick-red)." },
+        { c: "3.1.2.i.1", p: ["P1", "P3"], t: "Non-reducing sugar step 1: confirm negative reducing test, boil with dilute HCl." },
+        { c: "3.1.2.i.2", p: ["P1", "P3"], t: "Non-reducing sugar step 2: neutralise excess acid with NaHCO₃ (Benedict's needs alkaline pH)." },
+        { c: "3.1.2.i.3", p: ["P1", "P3"], t: "Non-reducing sugar step 3: reheat with Benedict's; brick-red precipitate confirms presence." },
+        { c: "3.1.2.j", p: ["P1", "P3"], t: "Describe iodine/potassium iodide test for starch (orange-brown to blue-black)." }
+      ]},
+      { id: "3.1.3", title: "3.1.3 Lipids", items: [
+        { c: "3.1.3.a.1", p: ["P1", "P3"], t: "State one triglyceride forms from one glycerol and three fatty acid molecules." },
+        { c: "3.1.3.a.2", p: ["P1", "P3"], t: "Explain formation of three ester bonds by condensation (three water molecules eliminated)." },
+        { c: "3.1.3.b.1", p: ["P1", "P3"], t: "Define saturated fatty acids (no C=C double bonds in R-group)." },
+        { c: "3.1.3.b.2", p: ["P1", "P3"], t: "Define unsaturated fatty acids (one or more C=C double bonds causing chain kinks)." },
+        { c: "3.1.3.c", p: ["P1", "P3"], t: "Recall general formula RCOOH for fatty acids and how the R-group varies." },
+        { c: "3.1.3.d.1", p: ["P1", "P3"], t: "Describe phospholipid structure (glycerol, two fatty acids, one phosphate group)." },
+        { c: "3.1.3.d.2", p: ["P1", "P3"], t: "Contrast phospholipid and triglyceride structure (phosphate replaces one fatty acid)." },
+        { c: "3.1.3.e.1", p: ["P1", "P3"], t: "Relate high C–H bond ratio in triglycerides to high energy yield per unit mass." },
+        { c: "3.1.3.e.2", p: ["P1", "P3"], t: "Relate triglyceride insolubility to zero osmotic effect and waterproofing." },
+        { c: "3.1.3.f.1", p: ["P1", "P3"], t: "Identify hydrophilic phosphate head and hydrophobic fatty acid tails of a phospholipid." },
+        { c: "3.1.3.f.2", p: ["P1", "P3"], t: "Explain how these regions spontaneously form a bilayer in aqueous membrane environments." },
+        { c: "3.1.3.g.1", p: ["P1", "P3"], t: "State emulsion test steps: dissolve sample in ethanol, shake, then add distilled water." },
+        { c: "3.1.3.g.2", p: ["P1", "P3"], t: "Recall positive lipid result (milky white emulsion forms)." }
+      ]},
+      { id: "3.1.4.1", title: "3.1.4.1 General properties of proteins", items: [
+        { c: "3.1.4.1a.1", p: ["P1", "P3"], t: "Draw/label amino acid amine (–NH₂), carboxyl (–COOH), H and central carbon." },
+        { c: "3.1.4.1a.2", p: ["P1", "P3"], t: "Explain that the variable R-group distinguishes the 20 amino acids." },
+        { c: "3.1.4.1b", p: ["P1", "P3"], t: "Explain condensation of amino acids via peptide bonds into dipeptides/polypeptides." },
+        { c: "3.1.4.1c", p: ["P1", "P3"], t: "Define primary structure (specific sequence of amino acids in a polypeptide)." },
+        { c: "3.1.4.1d.1", p: ["P1", "P3"], t: "Describe secondary structure folding into α-helices and β-pleated sheets." },
+        { c: "3.1.4.1d.2", p: ["P1", "P3"], t: "State hydrogen bonds (between C=O and N–H groups) stabilise secondary structure." },
+        { c: "3.1.4.1e.1", p: ["P1", "P3"], t: "Describe tertiary structure as further 3D folding of a polypeptide chain." },
+        { c: "3.1.4.1e.2", p: ["P1", "P3"], t: "Recall bonds holding tertiary structure (hydrogen, ionic and disulfide bridges)." },
+        { c: "3.1.4.1f.1", p: ["P1", "P3"], t: "Define quaternary structure (two or more polypeptide chains linked together)." },
+        { c: "3.1.4.1f.2", p: ["P1", "P3"], t: "Recall quaternary proteins may include prosthetic groups (e.g. haem)." },
+        { c: "3.1.4.1g.1", p: ["P1", "P3"], t: "State biuret reagents (sodium hydroxide/alkali + dilute copper(II) sulfate)." },
+        { c: "3.1.4.1g.2", p: ["P1", "P3"], t: "Recall positive biuret result (blue to lilac/purple) detecting peptide bonds." }
+      ]},
+      { id: "3.1.4.2", title: "3.1.4.2 Many proteins are enzymes", items: [
+        { c: "3.1.4.2a", p: ["P1", "P3"], t: "Explain how enzymes act as biological catalysts by lowering activation energy." },
+        { c: "3.1.4.2b.1", p: ["P1", "P3"], t: "State the active site is flexible and moulds slightly around the substrate (induced fit)." },
+        { c: "3.1.4.2b.2", p: ["P1", "P3"], t: "Explain induced fit strains substrate bonds, lowering activation energy (ES complex)." },
+        { c: "3.1.4.2c.1", p: ["P1", "P3"], t: "Link gene/primary sequence → tertiary folding → specific 3D active site shape." },
+        { c: "3.1.4.2c.2", p: ["P1", "P3"], t: "Explain why each enzyme usually binds only one complementary substrate." },
+        { c: "3.1.4.2d.1", p: ["P1", "P3"], m: true, t: "Explain rising enzyme conc. increases rate (more active sites, more ES complexes/s)." },
+        { c: "3.1.4.2d.2", p: ["P1", "P3"], m: true, t: "Explain rate plateaus when substrate conc. becomes the limiting factor." },
+        { c: "3.1.4.2e.1", p: ["P1", "P3"], m: true, t: "Explain rising substrate conc. increases rate (more frequent successful collisions)." },
+        { c: "3.1.4.2e.2", p: ["P1", "P3"], m: true, t: "Explain rate plateaus when active sites are saturated (enzyme conc. limiting)." },
+        { c: "3.1.4.2f.1", p: ["P1", "P3"], m: true, t: "Explain rising temp up to optimum (↑ kinetic energy, ↑ collisions, ↑ ES complexes/s)." },
+        { c: "3.1.4.2f.2", p: ["P1", "P3"], m: true, t: "Explain drop above optimum (bond vibration breaks H/ionic bonds, denaturing active site)." },
+        { c: "3.1.4.2g.1", p: ["P1", "P3"], m: true, t: "Explain extreme pH (H⁺/OH⁻) disrupts ionic and hydrogen bonds in tertiary structure." },
+        { c: "3.1.4.2g.2", p: ["P1", "P3"], m: true, t: "Explain altered active site shape prevents substrate binding (denaturation)." },
+        { c: "3.1.4.2h.1", p: ["P1", "P3"], t: "State competitive inhibitors resemble substrate shape and bind the active site." },
+        { c: "3.1.4.2h.2", p: ["P1", "P3"], t: "Explain high substrate conc. overcomes competitive inhibition (Vmax still reached)." },
+        { c: "3.1.4.2i.1", p: ["P1", "P3"], t: "State non-competitive inhibitors bind an allosteric site away from the active site." },
+        { c: "3.1.4.2i.2", p: ["P1", "P3"], t: "Explain tertiary structure/active site distortion prevents ES complex formation." },
+        { c: "3.1.4.2i.3", p: ["P1", "P3"], t: "Explain more substrate does NOT overcome non-competitive inhibition." },
+        { c: "3.1.4.2j", p: ["P1", "P3"], m: true, t: "Calculate initial rate of reaction from the gradient of a tangent at t = 0." },
+        { c: "3.1.4.2k.1", p: ["P1", "P3", "RP"], rp: "RP1", t: "RP1: Select independent, dependent and controlled variables (temp, pH, volumes, conc.)." },
+        { c: "3.1.4.2k.2", p: ["P1", "P3", "RP"], rp: "RP1", m: true, t: "RP1: Justify buffer/water bath use, repeats, anomaly handling and rate calculations." }
+      ]},
+      { id: "3.1.5", title: "3.1.5 Nucleic acids & DNA replication", items: [
+        { c: "3.1.5.1a", p: ["P1", "P3"], t: "Describe a DNA nucleotide (deoxyribose, phosphate group, base A, T, C or G)." },
+        { c: "3.1.5.1b", p: ["P1", "P3"], t: "Describe an RNA nucleotide (ribose, phosphate group, base A, U, C or G)." },
+        { c: "3.1.5.1c", p: ["P1", "P3"], t: "Explain condensation joining nucleotides via phosphodiester bonds (sugar-phosphate backbone)." },
+        { c: "3.1.5.1d.1", p: ["P1", "P3"], t: "Explain antiparallel orientation of the two DNA strands (3'→5' and 5'→3')." },
+        { c: "3.1.5.1d.2", p: ["P1", "P3"], t: "State complementary base pairing and H-bond counts (A–T: 2; C–G: 3)." },
+        { c: "3.1.5.1e.1", p: ["P1", "P3"], t: "Compare DNA and RNA by pentose sugar, bases (T vs U) and strand count." },
+        { c: "3.1.5.1e.2", p: ["P1", "P3"], t: "Compare relative molecular length and stability of DNA vs RNA." },
+        { c: "3.1.5.2a", p: ["P1", "P3"], t: "Explain semi-conservative replication (one original strand, one new strand per daughter DNA)." },
+        { c: "3.1.5.2b", p: ["P1", "P3"], t: "Explain DNA helicase breaking H-bonds to unwind and separate template strands." },
+        { c: "3.1.5.2c.1", p: ["P1", "P3"], t: "Explain free DNA nucleotides aligning by complementary base pairing to template strands." },
+        { c: "3.1.5.2c.2", p: ["P1", "P3"], t: "Explain DNA polymerase joining nucleotides via condensation (phosphodiester bonds)." },
+        { c: "3.1.5.2d.1", p: ["P1", "P3"], t: "State DNA polymerase only builds new strands in the 5'→3' direction (adds to 3' end)." },
+        { c: "3.1.5.2d.2", p: ["P1", "P3"], t: "Explain active site specificity restricting synthesis direction on antiparallel strands." },
+        { c: "3.1.5.2e.1", p: ["P1", "P3"], t: "Describe Meselson & Stahl's ¹⁵N/¹⁴N generations and density-gradient centrifugation." },
+        { c: "3.1.5.2e.2", p: ["P1", "P3"], t: "Interpret intermediate band (gen 1) and intermediate + light bands (gen 2)." }
+      ]},
+      { id: "3.1.6", title: "3.1.6 ATP", items: [
+        { c: "3.1.6.a", p: ["P1", "P3"], t: "Describe ATP structure (adenine, ribose sugar, three phosphate groups)." },
+        { c: "3.1.6.b.1", p: ["P1", "P3"], t: "State ATP → ADP + Pi hydrolysis catalysed by ATP hydrolase." },
+        { c: "3.1.6.b.2", p: ["P1", "P3"], t: "Explain benefit of releasing small, immediate, manageable bursts of energy." },
+        { c: "3.1.6.c", p: ["P1", "P3"], t: "Explain how released Pi phosphorylates other compounds, making them more reactive." },
+        { c: "3.1.6.d.1", p: ["P1", "P3"], t: "State ADP + Pi → ATP resynthesis by condensation catalysed by ATP synthase." },
+        { c: "3.1.6.d.2", p: ["P1", "P3"], t: "State ATP resynthesis occurs during respiration and photosynthesis." }
+      ]},
+      { id: "3.1.7", title: "3.1.7 Water", items: [
+        { c: "3.1.7.a", p: ["P1", "P3"], t: "Explain water's role as a metabolite (hydrolysis and condensation reactions)." },
+        { c: "3.1.7.b.1", p: ["P1", "P3"], t: "Explain how water's polarity dissolves charged/polar ions and molecules." },
+        { c: "3.1.7.b.2", p: ["P1", "P3"], t: "Link solvent property to metabolic transport and reactions in aqueous cytoplasm." },
+        { c: "3.1.7.c.1", p: ["P1", "P3"], t: "Define high specific heat capacity (large energy needed to raise temp via H-bonds)." },
+        { c: "3.1.7.c.2", p: ["P1", "P3"], t: "Explain buffering temperature changes in cells and aquatic habitats." },
+        { c: "3.1.7.d.1", p: ["P1", "P3"], t: "Define large latent heat of vaporisation (large energy needed to evaporate water)." },
+        { c: "3.1.7.d.2", p: ["P1", "P3"], t: "Explain cooling via sweating/transpiration with minimal water loss." },
+        { c: "3.1.7.e", p: ["P1", "P3"], t: "Explain cohesion (H-bonds) supporting xylem transport columns and surface tension." }
+      ]},
+      { id: "3.1.8", title: "3.1.8 Inorganic ions", items: [
+        { c: "3.1.8.a", p: ["P1", "P3"], t: "Recall H⁺ ions determine pH and affect enzyme-controlled reactions." },
+        { c: "3.1.8.b", p: ["P1", "P3"], t: "Recall Fe²⁺ ions in the haem group of haemoglobin bind oxygen." },
+        { c: "3.1.8.c", p: ["P1", "P3"], t: "Recall Na⁺ ions drive co-transport of glucose and amino acids across membranes." },
+        { c: "3.1.8.d", p: ["P1", "P3"], t: "Recall PO₄³⁻ ions as components of DNA, RNA, phospholipids and ATP." }
+      ]}
+    ]
+  },
+  {
+    id: "S2", code: "S2", short: "Cells", title: "Cells", year: 12,
+    accent: "#0b7285", accentDark: "#22b8cf",
+    topics: [
+      { id: "3.2.1.1", title: "3.2.1.1 Structure of eukaryotic cells", items: [
+        { c: "3.2.1.1a", p: ["P1", "P3"], t: "Describe the structure and function of the cell-surface membrane." },
+        { c: "3.2.1.1b.1", p: ["P1", "P3"], t: "Identify nuclear envelope, nuclear pores and nucleolus (ribosome synthesis)." },
+        { c: "3.2.1.1b.2", p: ["P1", "P3"], t: "Describe chromatin/chromosomes and nucleus control of cell activities." },
+        { c: "3.2.1.1c.1", p: ["P1", "P3"], t: "Describe mitochondrial double membrane, cristae (large SA) and matrix (circular DNA/enzymes)." },
+        { c: "3.2.1.1c.2", p: ["P1", "P3"], t: "State mitochondria carry out aerobic respiration (ATP production)." },
+        { c: "3.2.1.1d.1", p: ["P1", "P3"], t: "Describe chloroplast envelope, thylakoids/grana and stroma (circular DNA, starch grains)." },
+        { c: "3.2.1.1d.2", p: ["P1", "P3"], t: "Link grana and stroma to light-dependent and light-independent photosynthesis stages." },
+        { c: "3.2.1.1e.1", p: ["P1", "P3"], t: "Describe Golgi apparatus (flattened cisternae) and Golgi vesicles." },
+        { c: "3.2.1.1e.2", p: ["P1", "P3"], t: "State Golgi roles (modify proteins, make glycoproteins, package/secrete, form lysosomes)." },
+        { c: "3.2.1.1f", p: ["P1", "P3"], t: "Describe lysosomes (sacs of hydrolytic lysozymes) and digestive/immune roles." },
+        { c: "3.2.1.1g", p: ["P1", "P3"], t: "Describe 80S eukaryotic ribosomes (cytoplasm/RER) and protein synthesis role." },
+        { c: "3.2.1.1h.1", p: ["P1", "P3"], t: "Describe rough ER (ribosome-studded) and protein folding/transport role." },
+        { c: "3.2.1.1h.2", p: ["P1", "P3"], t: "Describe smooth ER (no ribosomes) and lipid/carbohydrate synthesis role." },
+        { c: "3.2.1.1i.1", p: ["P1", "P3"], t: "Compare cell walls: cellulose (plants/algae) vs chitin (fungi)." },
+        { c: "3.2.1.1i.2", p: ["P1", "P3"], t: "Describe plant cell vacuole (tonoplast, cell sap) maintaining cell turgor." },
+        { c: "3.2.1.1j.1", p: ["P1", "P3"], t: "Define tissue, organ and organ system in multicellular organisms." },
+        { c: "3.2.1.1j.2", p: ["P1", "P3"], t: "Explain how cell specialisation increases efficiency in complex organisms." }
+      ]},
+      { id: "3.2.1.2", title: "3.2.1.2 Prokaryotic cells & viruses", items: [
+        { c: "3.2.1.2a.1", p: ["P1", "P3"], t: "State prokaryotes lack a true nucleus and membrane-bound organelles." },
+        { c: "3.2.1.2a.2", p: ["P1", "P3"], t: "State prokaryotes contain smaller 70S ribosomes in cytoplasm." },
+        { c: "3.2.1.2b", p: ["P1", "P3"], t: "Describe prokaryotic chromosomal DNA (circular, free in cytoplasm, no histones)." },
+        { c: "3.2.1.2c", p: ["P1", "P3"], t: "Describe prokaryotic cell walls made of murein (glycoprotein)." },
+        { c: "3.2.1.2d.1", p: ["P1", "P3"], t: "State plasmid roles (small DNA loops carrying extra genes, e.g. resistance)." },
+        { c: "3.2.1.2d.2", p: ["P1", "P3"], t: "State capsule (protection/adhesion) and flagellum (movement) roles." },
+        { c: "3.2.1.2e.1", p: ["P1", "P3"], t: "Explain why viruses are acellular and non-living (need host cell to replicate)." },
+        { c: "3.2.1.2e.2", p: ["P1", "P3"], t: "Label viral nucleic acid (DNA/RNA), capsid and attachment proteins." },
+        { c: "3.2.1.2f.1", p: ["P1", "P3"], t: "Compare eukaryotes, prokaryotes and viruses by relative size and organelles." },
+        { c: "3.2.1.2f.2", p: ["P1", "P3"], t: "Compare their genetic material, ribosomes and wall/capsid/envelope." }
+      ]},
+      { id: "3.2.1.3", title: "3.2.1.3 Methods of studying cells", items: [
+        { c: "3.2.1.3a.1", p: ["P1", "P3"], t: "Define magnification (ratio of image size to actual object size)." },
+        { c: "3.2.1.3a.2", p: ["P1", "P3"], t: "Define resolution (minimum distance two objects can be seen as separate)." },
+        { c: "3.2.1.3b.1", p: ["P1", "P3"], t: "Compare light, TEM and SEM by wavelength/beam, resolution and magnification." },
+        { c: "3.2.1.3b.2", p: ["P1", "P3"], t: "Compare TEM vs SEM specimen state (dead/vacuum), staining and 2D vs 3D image." },
+        { c: "3.2.1.3b.3", p: ["P1", "P3"], t: "Define artefacts and explain why electron microscopy is prone to them." },
+        { c: "3.2.1.3c.1", p: ["P1", "P3"], m: true, t: "Apply Magnification = Image / Actual (rearranged for I, A or M)." },
+        { c: "3.2.1.3c.2", p: ["P1", "P3"], m: true, t: "Convert accurately between mm, µm and nm (×/÷ 1000)." },
+        { c: "3.2.1.3d", p: ["P1", "P3"], m: true, t: "Explain calibrating an eyepiece graticule using a stage micrometer." },
+        { c: "3.2.1.3e.1", p: ["P1", "P3"], t: "Describe homogenisation (breaking cells open) and filtering out debris." },
+        { c: "3.2.1.3e.2", p: ["P1", "P3"], t: "Justify cold buffer (reduces enzyme activity preventing organelle digestion)." },
+        { c: "3.2.1.3e.3", p: ["P1", "P3"], t: "Justify isotonic buffer (prevents osmotic lysis or shrinkage of organelles)." },
+        { c: "3.2.1.3e.4", p: ["P1", "P3"], t: "Justify buffered pH solution (prevents protein/enzyme denaturation)." },
+        { c: "3.2.1.3f.1", p: ["P1", "P3"], t: "Describe ultracentrifugation steps (increasing speeds, pellet vs supernatant)." },
+        { c: "3.2.1.3f.2", p: ["P1", "P3"], t: "Recall pellet order (nuclei → chloroplasts → mitochondria → lysosomes → ER → ribosomes)." }
+      ]},
+      { id: "3.2.2", title: "3.2.2 All cells arise from other cells", items: [
+        { c: "3.2.2.a.1", p: ["P1", "P3"], t: "Describe interphase stages: G1 (growth), S (DNA replication), G2 (prep)." },
+        { c: "3.2.2.a.2", p: ["P1", "P3"], t: "State mitosis (nuclear division) and cytokinesis (cytoplasmic division)." },
+        { c: "3.2.2.b.1", p: ["P1", "P3"], t: "Describe prophase chromatin condensing into visible chromosomes (sister chromatids)." },
+        { c: "3.2.2.b.2", p: ["P1", "P3"], t: "State spindle fibres form and nuclear envelope breaks down in prophase." },
+        { c: "3.2.2.c", p: ["P1", "P3"], t: "Describe metaphase (chromatids align on equator; spindle attaches centromeres)." },
+        { c: "3.2.2.d.1", p: ["P1", "P3"], t: "Describe anaphase centromere division separating sister chromatids." },
+        { c: "3.2.2.d.2", p: ["P1", "P3"], t: "State spindle contracts, pulling chromatids (V-shaped) to opposite poles." },
+        { c: "3.2.2.e.1", p: ["P1", "P3"], t: "Describe telophase (chromosomes uncoil; nuclear envelopes reform)." },
+        { c: "3.2.2.e.2", p: ["P1", "P3"], t: "Describe cytokinesis (cytoplasm divides into two identical daughter cells)." },
+        { c: "3.2.2.f.1", p: ["P1", "P3"], t: "State mitosis roles (growth, tissue repair, asexual reproduction)." },
+        { c: "3.2.2.f.2", p: ["P1", "P3"], t: "Identify mitosis stages and interphase from micrographs/diagrams." },
+        { c: "3.2.2.g", p: ["P1", "P3"], t: "Describe prokaryotic binary fission (DNA/plasmid replication, cytoplasmic division)." },
+        { c: "3.2.2.h.1", p: ["P1", "P3"], t: "Outline viral attachment via specific proteins and nucleic acid entry into host." },
+        { c: "3.2.2.h.2", p: ["P1", "P3"], t: "Explain host machinery building viral proteins/nucleic acid and assembling virions." },
+        { c: "3.2.2.i.1", p: ["P1", "P3"], t: "Explain how uncontrolled cell division (mutated cycle control) forms tumours/cancer." },
+        { c: "3.2.2.i.2", p: ["P1", "P3"], t: "Explain how cancer treatments disrupt DNA replication or spindle formation." },
+        { c: "3.2.2.j.1", p: ["P1", "P3", "RP"], rp: "RP2", t: "RP2: Prepare a stained root tip squash (HCl maceration, stain, firm squash)." },
+        { c: "3.2.2.j.2", p: ["P1", "P3", "RP"], rp: "RP2", m: true, t: "RP2: Identify mitotic cells and calculate mitotic index = mitotic / total cells." }
+      ]},
+      { id: "3.2.3", title: "3.2.3 Transport across cell membranes", items: [
+        { c: "3.2.3.a.1", p: ["P1", "P3"], t: "Describe phospholipid bilayer arrangement in the fluid-mosaic model." },
+        { c: "3.2.3.a.2", p: ["P1", "P3"], t: "Identify cholesterol, channel/carrier proteins, glycoproteins and glycolipids." },
+        { c: "3.2.3.b.1", p: ["P1", "P3"], t: "Explain cholesterol roles (controls fluidity, rigidity and permeability)." },
+        { c: "3.2.3.b.2", p: ["P1", "P3"], t: "State roles of extrinsic/intrinsic proteins and glycocalyx (receptors/recognition)." },
+        { c: "3.2.3.c.1", p: ["P1", "P3"], t: "Explain simple diffusion of small, non-polar molecules across the bilayer." },
+        { c: "3.2.3.c.2", p: ["P1", "P3"], t: "List factors affecting diffusion rate (gradient, SA, distance, temp, solubility)." },
+        { c: "3.2.3.d.1", p: ["P1", "P3"], t: "Explain facilitated diffusion of charged/polar solutes via channel proteins." },
+        { c: "3.2.3.d.2", p: ["P1", "P3"], t: "Explain facilitated diffusion via shape-changing carrier proteins (passive)." },
+        { c: "3.2.3.e.1", p: ["P1", "P3"], t: "Define osmosis (net water movement from higher to lower Ψ across partially permeable membrane)." },
+        { c: "3.2.3.e.2", p: ["P1", "P3"], t: "State Ψ units (kPa), pure water = 0 kPa, and solutes lower Ψ (more negative)." },
+        { c: "3.2.3.f.1", p: ["P1", "P3"], t: "Predict hypotonic/isotonic/hypertonic effects on animal cells (lysis vs crenation)." },
+        { c: "3.2.3.f.2", p: ["P1", "P3"], t: "Predict hypotonic/isotonic/hypertonic effects on plant cells (turgid vs plasmolysed)." },
+        { c: "3.2.3.g.1", p: ["P1", "P3"], t: "Explain active transport via carrier proteins against a concentration gradient." },
+        { c: "3.2.3.g.2", p: ["P1", "P3"], t: "State ATP hydrolysis role (phosphorylates carrier, triggers shape change)." },
+        { c: "3.2.3.h.1", p: ["P1", "P3"], t: "Explain Na⁺/K⁺ pump maintaining low intracellular Na⁺ in ileum epithelial cells." },
+        { c: "3.2.3.h.2", p: ["P1", "P3"], t: "Explain coupled Na⁺-glucose/amino acid symport down Na⁺ gradient." },
+        { c: "3.2.3.i.1", p: ["P1", "P3"], t: "Link increased surface area (e.g. microvilli) and thinness to transport rate." },
+        { c: "3.2.3.i.2", p: ["P1", "P3"], t: "Link density of carrier/channel proteins to active/facilitated transport rate." },
+        { c: "3.2.3.j.1", p: ["P1", "P3", "RP"], rp: "RP3", m: true, t: "RP3: Prepare an accurate serial dilution series (C₁V₁ = C₂V₂)." },
+        { c: "3.2.3.j.2", p: ["P1", "P3", "RP"], rp: "RP3", m: true, t: "RP3: Plot % mass change calibration curve and read tissue Ψ at x-intercept." },
+        { c: "3.2.3.k.1", p: ["P1", "P3", "RP"], rp: "RP4", t: "RP4: Prepare equal beetroot discs, wash excess pigment, control temp/ethanol." },
+        { c: "3.2.3.k.2", p: ["P1", "P3", "RP"], rp: "RP4", m: true, t: "RP4: Measure absorbance (zeroed colorimeter) and link to membrane damage." }
+      ]},
+      { id: "3.2.4", title: "3.2.4 Cell recognition & immune system", items: [
+        { c: "3.2.4.a.1", p: ["P1", "P3"], t: "Define antigen (surface molecule, usually protein, triggering specific immune response)." },
+        { c: "3.2.4.a.2", p: ["P1", "P3"], t: "Distinguish self-antigens from foreign cells, toxins, abnormal cells and transplants." },
+        { c: "3.2.4.b.1", p: ["P1", "P3"], t: "State phagocytes move toward pathogens by chemotaxis (chemical signals)." },
+        { c: "3.2.4.b.2", p: ["P1", "P3"], t: "Describe engulfment forming a phagosome vesicle inside the phagocyte." },
+        { c: "3.2.4.b.3", p: ["P1", "P3"], t: "Describe lysosome fusion releasing hydrolytic lysozymes to digest the pathogen." },
+        { c: "3.2.4.b.4", p: ["P1", "P3"], t: "Describe absorption of products and antigen presentation on phagocyte surface." },
+        { c: "3.2.4.c.1", p: ["P1", "P3"], t: "Describe specific T-cell receptors binding complementary antigens on APCs." },
+        { c: "3.2.4.c.2", p: ["P1", "P3"], t: "Explain T-cell activation and clonal expansion via mitosis." },
+        { c: "3.2.4.d.1", p: ["P1", "P3"], t: "State helper T (Th) cell roles (activate Tc cells, B cells and phagocytes)." },
+        { c: "3.2.4.d.2", p: ["P1", "P3"], t: "State cytotoxic T (Tc) cell action (perforin makes holes in infected cell membrane)." },
+        { c: "3.2.4.e.1", p: ["P1", "P3"], t: "Describe B cell endocytosis of matching antigen and surface presentation." },
+        { c: "3.2.4.e.2", p: ["P1", "P3"], t: "Explain Th cell binding B cell triggering clonal selection and rapid mitosis." },
+        { c: "3.2.4.e.3", p: ["P1", "P3"], t: "Distinguish plasma cells (secrete antibodies) from memory B cells." },
+        { c: "3.2.4.f.1", p: ["P1", "P3"], t: "Draw/label antibody (quaternary, 2 heavy + 2 light chains, disulfide bridges)." },
+        { c: "3.2.4.f.2", p: ["P1", "P3"], t: "Distinguish variable (antigen-binding site) vs constant regions of an antibody." },
+        { c: "3.2.4.f.3", p: ["P1", "P3"], t: "Explain agglutination (clumping pathogens) aiding phagocytosis." },
+        { c: "3.2.4.g.1", p: ["P1", "P3"], t: "Compare speed and peak antibody conc. in primary vs secondary responses." },
+        { c: "3.2.4.g.2", p: ["P1", "P3"], t: "Explain memory cells enabling rapid clonal expansion on re-exposure." },
+        { c: "3.2.4.h.1", p: ["P1", "P3"], t: "Distinguish active (antigen + memory cells) vs passive (pre-made antibodies) immunity." },
+        { c: "3.2.4.h.2", p: ["P1", "P3"], t: "Give natural and artificial examples of active and passive immunity." },
+        { c: "3.2.4.h.3", p: ["P1", "P3"], t: "Explain antigenic variability (e.g. influenza) and impact on long-term immunity." },
+        { c: "3.2.4.i.1", p: ["P1", "P3"], t: "Explain vaccination introducing dead/attenuated/subunit antigens to form memory cells." },
+        { c: "3.2.4.i.2", p: ["P1", "P3"], t: "Define herd immunity and explain how it protects unvaccinated individuals." },
+        { c: "3.2.4.i.3", p: ["P1", "P3"], t: "Evaluate vaccine ethics (animal testing, human trials, side effects, access/cost)." },
+        { c: "3.2.4.j", p: ["P1", "P3"], t: "Describe HIV structure (RNA, reverse transcriptase, capsid, lipid envelope, gp120)." },
+        { c: "3.2.4.k.1", p: ["P1", "P3"], t: "Describe HIV entry into Th cells, reverse transcription (RNA → DNA) and integration." },
+        { c: "3.2.4.k.2", p: ["P1", "P3"], t: "Explain viral assembly, Th cell destruction and progression to AIDS/opportunistic infections." },
+        { c: "3.2.4.l", p: ["P1", "P3"], t: "Explain why antibiotics fail on viruses (no murein wall, metabolism or bacterial ribosomes)." },
+        { c: "3.2.4.m.1", p: ["P1", "P3"], t: "Explain monoclonal antibodies in targeted therapy (e.g. cancer drug delivery)." },
+        { c: "3.2.4.m.2", p: ["P1", "P3"], t: "Explain diagnostic uses (e.g. pregnancy) and ethical issues of monoclonal production." },
+        { c: "3.2.4.n.1", p: ["P1", "P3"], t: "Outline ELISA immobilisation, sample/antibody binding and purpose of washing steps." },
+        { c: "3.2.4.n.2", p: ["P1", "P3"], t: "Explain enzyme-linked antibody binding and substrate colour change confirming target." }
+      ]}
+    ]
+  },
+  {
+    id: "S3", code: "S3", short: "Exchange", title: "Organisms Exchange Substances", year: 12,
+    accent: "#1971c2", accentDark: "#4dabf7",
+    topics: [
+      { id: "3.3.1", title: "3.3.1 Surface area to volume ratio", items: [
+        { c: "3.3.1.a", p: ["P1", "P3"], m: true, t: "Calculate SA:V ratio for simple 3D shapes (cubes, prisms, cylinders, spheres)." },
+        { c: "3.3.1.b", p: ["P1", "P3"], t: "Explain inverse link between body size, SA:V ratio and heat loss/diffusion rate." },
+        { c: "3.3.1.c.1", p: ["P1", "P3"], t: "Explain why large, high-metabolism organisms cannot rely on surface diffusion alone." },
+        { c: "3.3.1.c.2", p: ["P1", "P3"], t: "Link size/metabolic demand to specialised exchange surfaces and mass transport systems." }
+      ]},
+      { id: "3.3.2", title: "3.3.2 Gas exchange", items: [
+        { c: "3.3.2.a", p: ["P1", "P3"], t: "Explain gas exchange across single-celled organism membranes (large SA:V, short path)." },
+        { c: "3.3.2.b.1", p: ["P1", "P3"], t: "Describe insect tracheal anatomy (spiracles, chitin-ringed tracheae, thin tracheoles)." },
+        { c: "3.3.2.b.2", p: ["P1", "P3"], t: "Explain diffusion gradients, tracheal fluid withdrawal and rhythmic abdominal pumping." },
+        { c: "3.3.2.c.1", p: ["P1", "P3"], t: "Describe fish gill anatomy (gill arches, filaments, numerous lamellae for large SA)." },
+        { c: "3.3.2.c.2", p: ["P1", "P3"], t: "Explain counter-current flow keeping a steep O₂ gradient along entire lamella." },
+        { c: "3.3.2.d.1", p: ["P1", "P3"], t: "Describe gas exchange path in dicot leaves (stomata, guard cells, air spaces, mesophyll)." },
+        { c: "3.3.2.d.2", p: ["P1", "P3"], t: "Explain stomatal closure trade-off between CO₂ uptake and limiting water loss." },
+        { c: "3.3.2.e.1", p: ["P1", "P3"], t: "State insect water-loss adaptations (small SA:V, waxy cuticle, hairs, closing spiracles)." },
+        { c: "3.3.2.e.2", p: ["P1", "P3"], t: "State xerophytic adaptations (thick cuticle, rolled leaves, sunken stomata, hairs, spines)." },
+        { c: "3.3.2.f.1", p: ["P1", "P3"], t: "Trace human airway order: trachea → bronchi → bronchioles → alveoli." },
+        { c: "3.3.2.f.2", p: ["P1", "P3"], t: "State roles of cartilage, ciliated epithelium, goblet cells, elastic fibres and smooth muscle." },
+        { c: "3.3.2.g.1", p: ["P1", "P3"], t: "Explain inspiration contractions (external intercostals & diaphragm contract; ribs up/out)." },
+        { c: "3.3.2.g.2", p: ["P1", "P3"], t: "Link ↑ thoracic volume → ↓ pressure → air moves down pressure gradient." },
+        { c: "3.3.2.h.1", p: ["P1", "P3"], t: "Explain quiet expiration (muscles relax; elastic recoil ↓ volume, ↑ pressure)." },
+        { c: "3.3.2.h.2", p: ["P1", "P3"], t: "Explain forced expiration (internal intercostals contract pulling ribs down/in)." },
+        { c: "3.3.2.i.1", p: ["P1", "P3"], t: "State alveolar adaptations (single squamous epithelium, large SA, surfactant)." },
+        { c: "3.3.2.i.2", p: ["P1", "P3"], t: "Explain pulmonary capillaries and ventilation keeping steep diffusion gradients." },
+        { c: "3.3.2.j", p: ["P1", "P3"], m: true, t: "Calculate PVR = tidal volume × breathing rate with units (dm³ min⁻¹)." },
+        { c: "3.3.2.k", p: ["P1", "P3"], t: "Interpret spirometer traces, FEV₁, FVC and peak flow in healthy vs diseased lungs." },
+        { c: "3.3.2.l.1", p: ["P1", "P3"], t: "Explain pulmonary fibrosis (thickened epithelium, ↓ elasticity → ↓ diffusion rate)." },
+        { c: "3.3.2.l.2", p: ["P1", "P3"], t: "Explain asthma (muscle contraction, inflammation, mucus → narrowed airways)." },
+        { c: "3.3.2.l.3", p: ["P1", "P3"], t: "Explain emphysema (alveolar wall breakdown → ↓ SA, ↓ elastic recoil)." },
+        { c: "3.3.2.m.1", p: ["P1", "P3"], t: "Distinguish correlation from causation in lung disease epidemiological studies." },
+        { c: "3.3.2.m.2", p: ["P1", "P3"], t: "Evaluate confounding factors, sample size and bias in smoking/pollution data." },
+        { c: "3.3.2.n.1", p: ["P1", "P3", "RP"], rp: "RP5", t: "RP5: Apply safe dissection technique using sharp blades cutting away from body." },
+        { c: "3.3.2.n.2", p: ["P1", "P3", "RP"], rp: "RP5", t: "RP5: Produce clear, unshaded, accurately labelled biological line drawings." }
+      ]},
+      { id: "3.3.3", title: "3.3.3 Digestion and absorption", items: [
+        { c: "3.3.3.a.1", p: ["P1", "P3"], t: "Explain starch hydrolysis to maltose by salivary and pancreatic amylases." },
+        { c: "3.3.3.a.2", p: ["P1", "P3"], t: "Explain membrane-bound maltase, sucrase and lactase forming monosaccharides." },
+        { c: "3.3.3.b.1", p: ["P1", "P3"], t: "Explain bile salt emulsification increasing lipid surface area for lipase." },
+        { c: "3.3.3.b.2", p: ["P1", "P3"], t: "Explain lipase hydrolysing ester bonds into monoglycerides and fatty acids." },
+        { c: "3.3.3.b.3", p: ["P1", "P3"], t: "Explain micelles transporting fatty acids/monoglycerides to the ileum epithelium." },
+        { c: "3.3.3.c.1", p: ["P1", "P3"], t: "Explain endopeptidases hydrolysing internal peptide bonds → shorter polypeptides." },
+        { c: "3.3.3.c.2", p: ["P1", "P3"], t: "Explain exopeptidases hydrolysing terminal peptide bonds → dipeptides/amino acids." },
+        { c: "3.3.3.c.3", p: ["P1", "P3"], t: "Explain membrane-bound dipeptidases hydrolysing dipeptides → amino acids." },
+        { c: "3.3.3.d.1", p: ["P1", "P3"], t: "Explain Na⁺/K⁺ pump actively moving Na⁺ out of ileum cell into blood (↓ cell Na⁺)." },
+        { c: "3.3.3.d.2", p: ["P1", "P3"], t: "Explain Na⁺-glucose/amino acid symport carrying solutes in down Na⁺ gradient." },
+        { c: "3.3.3.d.3", p: ["P1", "P3"], t: "Explain facilitated diffusion of glucose/amino acids out into blood capillaries." },
+        { c: "3.3.3.e.1", p: ["P1", "P3"], t: "Describe fatty acid/monoglyceride release from micelles and diffusion across membrane." },
+        { c: "3.3.3.e.2", p: ["P1", "P3"], t: "Describe triglyceride resynthesis in SER and chylomicron packaging (Golgi)." },
+        { c: "3.3.3.e.3", p: ["P1", "P3"], t: "Describe exocytosis of chylomicrons into lacteals entering bloodstream." }
+      ]},
+      { id: "3.3.4.1", title: "3.3.4.1 Mass transport in animals", items: [
+        { c: "3.3.4.1a.1", p: ["P1", "P3"], t: "Describe haemoglobin quaternary structure (4 polypeptides, 4 Fe²⁺ haem groups)." },
+        { c: "3.3.4.1a.2", p: ["P1", "P3"], t: "Explain cooperative O₂ binding (first binding shifts shape, easing next binding)." },
+        { c: "3.3.4.1b", p: ["P1", "P3"], t: "Interpret sigmoidal oxyhaemoglobin dissociation curves (pO₂ and O₂ affinity)." },
+        { c: "3.3.4.1c.1", p: ["P1", "P3"], t: "State high CO₂/low pH shifts dissociation curve right (Bohr effect)." },
+        { c: "3.3.4.1c.2", p: ["P1", "P3"], t: "Explain lower affinity increases O₂ unloading at actively respiring tissues." },
+        { c: "3.3.4.1d.1", p: ["P1", "P3"], t: "Explain left-shifted curves (higher affinity) in low-O₂ habitats (llama, foetus, lugworm)." },
+        { c: "3.3.4.1d.2", p: ["P1", "P3"], t: "Explain right-shifted curves (faster unloading) in high-metabolism small mammals." },
+        { c: "3.3.4.1e.1", p: ["P1", "P3"], t: "Name heart vessels (vena cava, aorta, pulmonary artery/vein, coronary arteries)." },
+        { c: "3.3.4.1e.2", p: ["P1", "P3"], t: "Name major vessels serving lungs, liver (hepatic) and kidneys (renal)." },
+        { c: "3.3.4.1f.1", p: ["P1", "P3"], t: "Relate thick muscle/collagen in arteries/arterioles to withstanding/controlling pressure." },
+        { c: "3.3.4.1f.2", p: ["P1", "P3"], t: "Relate elastic tissue (stretch and recoil) to smoothing pulsing blood flow." },
+        { c: "3.3.4.1g", p: ["P1", "P3"], t: "Relate capillary structure (single endothelial layer, narrow lumen, pores) to exchange." },
+        { c: "3.3.4.1h", p: ["P1", "P3"], t: "Relate vein structure (thin wall, wide lumen, pocket valves) to low-pressure return." },
+        { c: "3.3.4.1i.1", p: ["P1", "P3"], t: "Identify heart chambers, septum and thick left ventricular wall." },
+        { c: "3.3.4.1i.2", p: ["P1", "P3"], t: "State roles of AV valves, semilunar (SL) valves and tendinous cords." },
+        { c: "3.3.4.1j.1", p: ["P1", "P3"], t: "Explain atrial systole (atria contract, AV open, SL closed, ventricles fill)." },
+        { c: "3.3.4.1j.2", p: ["P1", "P3"], t: "Explain ventricular systole (ventricles contract, AV close, SL open, blood ejected)." },
+        { c: "3.3.4.1j.3", p: ["P1", "P3"], t: "Explain diastole (relaxation, SL close preventing backflow, passive filling)." },
+        { c: "3.3.4.1k.1", p: ["P1", "P3"], m: true, t: "Identify valve open/close points where pressure curves intersect." },
+        { c: "3.3.4.1k.2", p: ["P1", "P3"], m: true, t: "Read ventricular volume graphs and calculate stroke volume." },
+        { c: "3.3.4.1l", p: ["P1", "P3"], m: true, t: "Calculate cardiac output (CO = HR × SV), HR or SV with units." },
+        { c: "3.3.4.1m.1", p: ["P1", "P3"], t: "Explain tissue fluid formation at arteriole end (hydrostatic > water potential pull)." },
+        { c: "3.3.4.1m.2", p: ["P1", "P3"], t: "Explain fluid return at venule end (osmosis via plasma proteins) + lymphatics." },
+        { c: "3.3.4.1n", p: ["P1", "P3"], t: "Analyse and evaluate data on cardiovascular disease (CVD) risk factors." }
+      ]},
+      { id: "3.3.4.2", title: "3.3.4.2 Mass transport in plants", items: [
+        { c: "3.3.4.2a.1", p: ["P1", "P3"], t: "Describe xylem vessel features (dead, hollow, no end walls, pits)." },
+        { c: "3.3.4.2a.2", p: ["P1", "P3"], t: "Explain lignin role preventing xylem collapse under negative pressure." },
+        { c: "3.3.4.2b.1", p: ["P1", "P3"], t: "Explain leaf evaporation creating tension (negative pressure) in xylem." },
+        { c: "3.3.4.2b.2", p: ["P1", "P3"], t: "Explain cohesion (H-bonds) pulling a continuous water column upward." },
+        { c: "3.3.4.2c.1", p: ["P1", "P3"], t: "Describe potometer setup (cut underwater, airtight seal) and assumptions." },
+        { c: "3.3.4.2c.2", p: ["P1", "P3"], m: true, t: "Calculate transpiration rate (volume/area/time) from bubble movement." },
+        { c: "3.3.4.2d.1", p: ["P1", "P3"], t: "Describe sieve tube elements (living, few organelles, perforated sieve plates)." },
+        { c: "3.3.4.2d.2", p: ["P1", "P3"], t: "Explain companion cell role (many mitochondria supplying ATP for loading)." },
+        { c: "3.3.4.2e.1", p: ["P1", "P3"], t: "Explain active transport/co-transport of sucrose into sieve tubes at source." },
+        { c: "3.3.4.2e.2", p: ["P1", "P3"], t: "Link lowered Ψ → water enters by osmosis → high hydrostatic pressure." },
+        { c: "3.3.4.2f.1", p: ["P1", "P3"], t: "Explain sucrose unloading/use at sink raising Ψ → water exits by osmosis." },
+        { c: "3.3.4.2f.2", p: ["P1", "P3"], t: "Explain hydrostatic pressure gradient driving mass flow source → sink." },
+        { c: "3.3.4.2g", p: ["P1", "P3"], t: "Evaluate ringing experiments (swelling/sugars above ring) as phloem evidence." },
+        { c: "3.3.4.2h.1", p: ["P1", "P3"], t: "Evaluate ¹⁴C tracer and autoradiography evidence for bidirectional translocation." },
+        { c: "3.3.4.2h.2", p: ["P1", "P3"], t: "Evaluate aphid stylet evidence and limitations of the mass flow model." }
+      ]}
+    ]
+  },
+  {
+    id: "S4", code: "S4", short: "Genetics & Div.", title: "Genetic Information, Variation & Relationships", year: 12,
+    accent: "#7048e8", accentDark: "#b197fc",
+    topics: [
+      { id: "3.4.1", title: "3.4.1 DNA, genes and chromosomes", items: [
+        { c: "3.4.1.a.1", p: ["P1", "P3"], t: "Describe prokaryotic DNA (short, circular, not histone-associated)." },
+        { c: "3.4.1.a.2", p: ["P1", "P3"], t: "Describe eukaryotic nuclear DNA (long, linear, wrapped around histones)." },
+        { c: "3.4.1.b", p: ["P1", "P3"], t: "Recall mitochondria and chloroplasts contain short, circular, histone-free DNA." },
+        { c: "3.4.1.c.1", p: ["P1", "P3"], t: "Define gene (codes polypeptide/functional RNA) and locus (fixed position)." },
+        { c: "3.4.1.c.2", p: ["P1", "P3"], t: "Define allele (alternative form of a gene at the same locus)." },
+        { c: "3.4.1.d", p: ["P1", "P3"], t: "Distinguish exons (coding), introns (non-coding) and multiple repeats." },
+        { c: "3.4.1.e.1", p: ["P1", "P3"], t: "Explain triplet (3 bases = 1 amino acid) and universal features of genetic code." },
+        { c: "3.4.1.e.2", p: ["P1", "P3"], t: "Explain non-overlapping and degenerate features of the genetic code." }
+      ]},
+      { id: "3.4.2", title: "3.4.2 DNA and protein synthesis", items: [
+        { c: "3.4.2.a", p: ["P1", "P3"], t: "Define genome (all genes in a cell) and proteome (full range of proteins made)." },
+        { c: "3.4.2.b.1", p: ["P1", "P3"], t: "Describe mRNA structure (single-stranded, linear, carries codons)." },
+        { c: "3.4.2.b.2", p: ["P1", "P3"], t: "Describe tRNA structure (cloverleaf, H-bonds, anticodon, amino acid site)." },
+        { c: "3.4.2.c.1", p: ["P1", "P3"], t: "Explain DNA helicase unwinding DNA and RNA polymerase binding template strand." },
+        { c: "3.4.2.c.2", p: ["P1", "P3"], t: "Describe RNA polymerase building complementary pre-mRNA/mRNA (phosphodiester bonds)." },
+        { c: "3.4.2.d.1", p: ["P1", "P3"], t: "Describe eukaryotic pre-mRNA splicing (introns removed, exons joined)." },
+        { c: "3.4.2.d.2", p: ["P1", "P3"], t: "Explain why prokaryotes lack splicing (no introns; direct mRNA)." },
+        { c: "3.4.2.e.1", p: ["P1", "P3"], t: "Describe ribosome binding start codon and tRNA anticodon-codon pairing." },
+        { c: "3.4.2.e.2", p: ["P1", "P3"], t: "Explain ATP use and peptide bond formation until stop codon reached." },
+        { c: "3.4.2.f", p: ["P1", "P3"], t: "Transcribe and translate given DNA sequences using a codon table." }
+      ]},
+      { id: "3.4.3", title: "3.4.3 Genetic diversity: mutation & meiosis", items: [
+        { c: "3.4.3.a.1", p: ["P1", "P3"], t: "Explain base substitution and silent outcome (code degeneracy)." },
+        { c: "3.4.3.a.2", p: ["P1", "P3"], t: "Distinguish missense (changed amino acid) and nonsense (stop codon) substitutions." },
+        { c: "3.4.3.b", p: ["P1", "P3"], t: "Explain base deletion mutation causing frameshift altering downstream codons." },
+        { c: "3.4.3.c", p: ["P1", "P3"], t: "Explain chromosome non-disjunction producing gametes with abnormal chromosome count." },
+        { c: "3.4.3.d", p: ["P1", "P3"], t: "Outline meiosis: two nuclear divisions → four genetically distinct haploid cells." },
+        { c: "3.4.3.e", p: ["P1", "P3"], t: "Explain independent segregation of homologous chromosomes in meiosis I." },
+        { c: "3.4.3.f.1", p: ["P1", "P3"], t: "Explain crossing over (chiasmata between non-sister chromatids) in meiosis I." },
+        { c: "3.4.3.f.2", p: ["P1", "P3"], t: "Explain allele exchange creating recombinant chromosomes/new combinations." },
+        { c: "3.4.3.g", p: ["P1", "P3"], t: "Explain random fertilisation further increasing zygote genetic variation." },
+        { c: "3.4.3.h.1", p: ["P1", "P3"], m: true, t: "Calculate gamete combos (2ⁿ) and zygote combos ((2ⁿ)²) without crossing over." },
+        { c: "3.4.3.h.2", p: ["P1", "P3"], t: "Identify meiosis I/II stages from diagrams or micrographs." }
+      ]},
+      { id: "3.4.4", title: "3.4.4 Genetic diversity and adaptation", items: [
+        { c: "3.4.4.a", p: ["P1", "P3"], t: "Define genetic diversity (total number of different alleles in a population)." },
+        { c: "3.4.4.b.1", p: ["P1", "P3"], t: "Natural selection start: random mutation creates advantageous allele." },
+        { c: "3.4.4.b.2", p: ["P1", "P3"], t: "Explain differential survival, reproduction, inheritance and ↑ allele frequency." },
+        { c: "3.4.4.c.1", p: ["P1", "P3"], t: "Explain directional selection graph shift (one extreme favoured)." },
+        { c: "3.4.4.c.2", p: ["P1", "P3"], t: "Apply directional selection to antibiotic resistance in bacteria." },
+        { c: "3.4.4.d.1", p: ["P1", "P3"], t: "Explain stabilising selection narrowing (mean phenotype favoured)." },
+        { c: "3.4.4.d.2", p: ["P1", "P3"], t: "Apply stabilising selection to human birth weight." },
+        { c: "3.4.4.e", p: ["P1", "P3"], t: "Give anatomical, physiological and behavioural adaptation examples." },
+        { c: "3.4.4.f.1", p: ["P1", "P3", "RP"], rp: "RP6", t: "RP6: Justify flaming loop/neck and minimal lid opening (prevents contamination)." },
+        { c: "3.4.4.f.2", p: ["P1", "P3", "RP"], rp: "RP6", t: "RP6: Justify loose taping and ≤25 °C incubation (limits human pathogens)." },
+        { c: "3.4.4.g.1", p: ["P1", "P3", "RP"], rp: "RP6", t: "RP6: Plan antimicrobial disc test with negative control disc (sterile water)." },
+        { c: "3.4.4.g.2", p: ["P1", "P3", "RP"], rp: "RP6", m: true, t: "RP6: Measure mean zone diameter and calculate inhibition area (πr²)." }
+      ]},
+      { id: "3.4.5", title: "3.4.5 Species and taxonomy", items: [
+        { c: "3.4.5.a", p: ["P1", "P3"], t: "Define species (similar organisms interbreeding to produce fertile offspring)." },
+        { c: "3.4.5.b.1", p: ["P1", "P3"], t: "Explain courtship roles in species/sex recognition and signalling readiness." },
+        { c: "3.4.5.b.2", p: ["P1", "P3"], t: "Explain courtship roles in synchronising mating and forming pair bonds." },
+        { c: "3.4.5.c.1", p: ["P1", "P3"], t: "Describe phylogenetic classification (shared evolutionary ancestry)." },
+        { c: "3.4.5.c.2", p: ["P1", "P3"], t: "Describe nested hierarchy (smaller groups inside larger, no overlap)." },
+        { c: "3.4.5.d", p: ["P1", "P3"], t: "Name the three domains: Bacteria, Archaea and Eukarya." },
+        { c: "3.4.5.e", p: ["P1", "P3"], t: "Recall order: Domain → Kingdom → Phylum → Class → Order → Family → Genus → Species." },
+        { c: "3.4.5.f", p: ["P1", "P3"], t: "Apply binomial naming rules (Genus capital, species lowercase, italic/underlined)." }
+      ]},
+      { id: "3.4.6", title: "3.4.6 Biodiversity within a community", items: [
+        { c: "3.4.6.a.1", p: ["P1", "P3"], t: "Define biodiversity, community and species richness." },
+        { c: "3.4.6.a.2", p: ["P1", "P3"], t: "Explain why species richness ignores population evenness/abundance." },
+        { c: "3.4.6.b", p: ["P1", "P3"], m: true, t: "Calculate and interpret diversity index d = N(N−1) / Σn(n−1)." },
+        { c: "3.4.6.c.1", p: ["P1", "P3"], t: "Explain monoculture and hedgerow removal reducing habitats and diversity." },
+        { c: "3.4.6.c.2", p: ["P1", "P3"], t: "Explain pesticides, herbicides and drainage reducing food webs/diversity." },
+        { c: "3.4.6.d", p: ["P1", "P3"], t: "Evaluate balance between agricultural yield/profit and conservation." }
+      ]},
+      { id: "3.4.7", title: "3.4.7 Investigating diversity", items: [
+        { c: "3.4.7.a.1", p: ["P1", "P3"], t: "Explain comparing DNA, mRNA and amino acid sequences to infer relatedness." },
+        { c: "3.4.7.a.2", p: ["P1", "P3"], t: "Explain why molecular data beats observable traits (environment/polygenic)." },
+        { c: "3.4.7.b.1", p: ["P1", "P3"], t: "Explain random sampling eliminating observer bias via random coordinates." },
+        { c: "3.4.7.b.2", p: ["P1", "P3"], t: "Justify large sample sizes (representative, reduces effect of chance)." },
+        { c: "3.4.7.c.1", p: ["P1", "P3"], m: true, t: "Calculate and interpret mean and standard deviation (spread)." },
+        { c: "3.4.7.c.2", p: ["P1", "P3"], m: true, t: "Interpret overlapping vs non-overlapping error bars." }
+      ]}
+    ]
+  },
+  {
+    id: "S5", code: "S5", short: "Energy", title: "Energy Transfers In & Between Organisms", year: 13,
+    accent: "#2f9e44", accentDark: "#69db7c",
+    topics: [
+      { id: "3.5.1", title: "3.5.1 Photosynthesis", items: [
+        { c: "3.5.1.a.1", p: ["P2", "P3"], t: "Relate thylakoid membranes and grana stacks to light-dependent reaction." },
+        { c: "3.5.1.a.2", p: ["P2", "P3"], t: "Relate stroma (rubisco/enzymes) to light-independent reaction (Calvin cycle)." },
+        { c: "3.5.1.b", p: ["P2", "P3"], t: "Explain photoionisation (light excites chlorophyll electrons, leaving molecule)." },
+        { c: "3.5.1.c.1", p: ["P2", "P3"], t: "Describe electron transfer chain (redox carriers in thylakoid membrane)." },
+        { c: "3.5.1.c.2", p: ["P2", "P3"], t: "Explain released electron energy pumping H⁺ into thylakoid lumen." },
+        { c: "3.5.1.d", p: ["P2", "P3"], t: "Explain photolysis of water (2H₂O → 4H⁺ + 4e⁻ + O₂) replacing electrons." },
+        { c: "3.5.1.e", p: ["P2", "P3"], t: "Explain chemiosmosis (H⁺ via ATP synthase → ADP + Pi → ATP)." },
+        { c: "3.5.1.f", p: ["P2", "P3"], t: "Explain NADP reduction (accepts e⁻ and H⁺ → reduced NADP)." },
+        { c: "3.5.1.g", p: ["P2", "P3"], t: "Describe Calvin fixation: CO₂ + 5C RuBP (rubisco) → 2 × 3C GP." },
+        { c: "3.5.1.h", p: ["P2", "P3"], t: "Describe reduction of GP → triose phosphate (TP) using ATP and reduced NADP." },
+        { c: "3.5.1.i.1", p: ["P2", "P3"], t: "Explain 1/6 of TP forming organic molecules (glucose, lipids, amino acids)." },
+        { c: "3.5.1.i.2", p: ["P2", "P3"], t: "Explain 5/6 of TP regenerating RuBP using ATP." },
+        { c: "3.5.1.j.1", p: ["P2", "P3"], m: true, t: "Identify limiting factors on light, CO₂ and temperature graphs." },
+        { c: "3.5.1.j.2", p: ["P2", "P3"], m: true, t: "Explain enzyme/rubisco kinetics driving temperature curve peak and drop." },
+        { c: "3.5.1.k.1", p: ["P2", "P3"], t: "Define compensation point (photosynthesis rate = respiration rate)." },
+        { c: "3.5.1.k.2", p: ["P2", "P3"], t: "Explain glasshouse practices (heating, CO₂, lighting) balancing yield vs cost." },
+        { c: "3.5.1.l.1", p: ["P2", "P3", "RP"], rp: "RP7", t: "RP7: Describe TLC setup (pencil origin, concentrated spot, solvent below line)." },
+        { c: "3.5.1.l.2", p: ["P2", "P3", "RP"], rp: "RP7", m: true, t: "RP7: Mark solvent front immediately and calculate Rf value." },
+        { c: "3.5.1.m.1", p: ["P2", "P3", "RP"], rp: "RP8", t: "RP8: Explain DCPIP role (blue → colourless accepting electrons in light)." },
+        { c: "3.5.1.m.2", p: ["P2", "P3", "RP"], rp: "RP8", t: "RP8: Justify dark, boiled and no-chloroplast control tubes." }
+      ]},
+      { id: "3.5.2", title: "3.5.2 Respiration", items: [
+        { c: "3.5.2.a", p: ["P2", "P3"], t: "Relate mitochondrial cristae (ETC/ATP synthase) and matrix (link/Krebs) to stages." },
+        { c: "3.5.2.b", p: ["P2", "P3"], t: "Describe glycolysis phosphorylation (glucose + 2 ATP → 2 TP in cytoplasm)." },
+        { c: "3.5.2.c.1", p: ["P2", "P3"], t: "Describe oxidation of 2 TP → 2 pyruvate producing 4 ATP (net 2 ATP)." },
+        { c: "3.5.2.c.2", p: ["P2", "P3"], t: "State glycolysis produces 2 reduced NAD carrying H/e⁻ to cristae." },
+        { c: "3.5.2.d.1", p: ["P2", "P3"], t: "Describe link reaction decarboxylation/oxidation (pyruvate → acetate + CO₂, red. NAD)." },
+        { c: "3.5.2.d.2", p: ["P2", "P3"], t: "State acetate combines with CoA forming acetyl CoA in matrix." },
+        { c: "3.5.2.e.1", p: ["P2", "P3"], t: "Trace Krebs entry (acetyl CoA 2C + 4C → 6C → regenerated 4C)." },
+        { c: "3.5.2.e.2", p: ["P2", "P3"], t: "List Krebs outputs: CO₂, substrate-level ATP, reduced NAD and reduced FAD." },
+        { c: "3.5.2.f.1", p: ["P2", "P3"], t: "Explain reduced NAD/FAD donating H/e⁻ to ETC on cristae." },
+        { c: "3.5.2.f.2", p: ["P2", "P3"], t: "Explain active H⁺ pumping into intermembrane space (proton gradient)." },
+        { c: "3.5.2.f.3", p: ["P2", "P3"], t: "Explain chemiosmosis (H⁺ via ATP synthase → ADP + Pi → ATP)." },
+        { c: "3.5.2.g", p: ["P2", "P3"], t: "Explain O₂ as final electron/proton acceptor forming water (keeps ETC flowing)." },
+        { c: "3.5.2.h.1", p: ["P2", "P3"], t: "Describe anaerobic pathway in mammals (pyruvate → lactate)." },
+        { c: "3.5.2.h.2", p: ["P2", "P3"], t: "Explain NAD regeneration allowing glycolysis to yield 2 ATP without O₂." },
+        { c: "3.5.2.i", p: ["P2", "P3"], t: "Describe anaerobic pathway in plants/yeast (pyruvate → ethanol + CO₂, NAD regenerated)." },
+        { c: "3.5.2.j", p: ["P2", "P3"], t: "Explain lipids (glycerol/fatty acids) and amino acids as respiratory substrates." },
+        { c: "3.5.2.k.1", p: ["P2", "P3", "RP"], rp: "RP9", t: "RP9: Set up yeast respiration test (water bath, redox dye or gas syringe)." },
+        { c: "3.5.2.k.2", p: ["P2", "P3", "RP"], rp: "RP9", m: true, t: "RP9: Calculate rate (1/time or cm³ CO₂ min⁻¹) + boiled-yeast control." }
+      ]},
+      { id: "3.5.3", title: "3.5.3 Energy and ecosystems", items: [
+        { c: "3.5.3.a.1", p: ["P2", "P3"], t: "Define biomass as chemical energy store in dry mass (g m⁻² or g m⁻³)." },
+        { c: "3.5.3.a.2", p: ["P2", "P3"], t: "Explain why dry/carbon mass beats fresh mass (variable water content)." },
+        { c: "3.5.3.b", p: ["P2", "P3"], m: true, t: "Describe bomb calorimetry estimating energy in dry biomass (kJ kg⁻¹)." },
+        { c: "3.5.3.c", p: ["P2", "P3"], m: true, t: "Define GPP and calculate NPP = GPP − R." },
+        { c: "3.5.3.d", p: ["P2", "P3"], t: "Explain low sunlight capture (~1–3%) (reflected, wrong wavelength, misses pigment)." },
+        { c: "3.5.3.e", p: ["P2", "P3"], m: true, t: "Calculate consumer net production: N = I − (F + R)." },
+        { c: "3.5.3.f", p: ["P2", "P3"], m: true, t: "Calculate % energy transfer efficiency between trophic levels." },
+        { c: "3.5.3.g.1", p: ["P2", "P3"], t: "Explain energy loss via inedible parts and egestion (faeces)." },
+        { c: "3.5.3.g.2", p: ["P2", "P3"], t: "Explain energy loss via respiration (heat) and excretion (urine)." },
+        { c: "3.5.3.h.1", p: ["P2", "P3"], t: "Explain livestock energy savings (restricted movement, warmth, breeding)." },
+        { c: "3.5.3.h.2", p: ["P2", "P3"], t: "Explain crop energy savings (pesticides/herbicides simplifying food webs)." },
+        { c: "3.5.3.i", p: ["P2", "P3"], t: "Evaluate economic yield vs ethical/animal welfare trade-offs in farming." }
+      ]},
+      { id: "3.5.4", title: "3.5.4 Nutrient cycles", items: [
+        { c: "3.5.4.a.1", p: ["P2", "P3"], t: "Explain saprobionts (extracellular digestion decomposing organic matter)." },
+        { c: "3.5.4.a.2", p: ["P2", "P3"], t: "Explain mycorrhizae mutualism (fungi boost water/mineral uptake; receive sugars)." },
+        { c: "3.5.4.b", p: ["P2", "P3"], t: "Describe N₂ fixation (N₂ → NH₄⁺ by Azotobacter and Rhizobium root nodules)." },
+        { c: "3.5.4.c", p: ["P2", "P3"], t: "Describe ammonification (organic N in dead tissue/urea → NH₄⁺ by saprobionts)." },
+        { c: "3.5.4.d", p: ["P2", "P3"], t: "Describe nitrification (NH₄⁺ → NO₂⁻ → NO₃⁻ by aerobic nitrifying bacteria)." },
+        { c: "3.5.4.e", p: ["P2", "P3"], t: "Describe denitrification (NO₃⁻ → N₂ gas by anaerobic bacteria in waterlogged soil)." },
+        { c: "3.5.4.f.1", p: ["P2", "P3"], t: "Trace phosphorus: rock weathering → soil PO₄³⁻ → plant uptake → food web." },
+        { c: "3.5.4.f.2", p: ["P2", "P3"], t: "Trace return: saprobionts, guano/excretion, erosion and sedimentation to rock." },
+        { c: "3.5.4.g.1", p: ["P2", "P3"], t: "State pros/cons of natural fertilisers (slow release, soil structure vs variable conc.)." },
+        { c: "3.5.4.g.2", p: ["P2", "P3"], t: "State pros/cons of artificial fertilisers (precise/rapid vs leaching, energy cost)." },
+        { c: "3.5.4.h", p: ["P2", "P3"], t: "Explain leaching of soluble mineral ions (esp. NO₃⁻) into waterways." },
+        { c: "3.5.4.i.1", p: ["P2", "P3"], t: "Eutrophication start: algal bloom blocks light → aquatic plants die." },
+        { c: "3.5.4.i.2", p: ["P2", "P3"], t: "Oxygen crash: saprobiont aerobic respiration depletes O₂ → aquatic fauna die." }
+      ]}
+    ]
+  },
+  {
+    id: "S6", code: "S6", short: "Responses", title: "Responses to Internal & External Environments", year: 13,
+    accent: "#c2255c", accentDark: "#f783ac",
+    topics: [
+      { id: "3.6.1.1", title: "3.6.1.1 Survival and response", items: [
+        { c: "3.6.1.1a.1", p: ["P2", "P3"], t: "Define taxes (directional movement toward/away from stimulus)." },
+        { c: "3.6.1.1a.2", p: ["P2", "P3"], t: "Define kineses (non-directional; speed/turning rate changes)." },
+        { c: "3.6.1.1b.1", p: ["P2", "P3"], t: "Explain IAA (auxin) migrating to the shaded side of a shoot." },
+        { c: "3.6.1.1b.2", p: ["P2", "P3"], t: "Explain IAA stimulating cell elongation on shaded side (positive phototropism)." },
+        { c: "3.6.1.1c", p: ["P2", "P3"], t: "Explain high IAA on lower root side inhibiting elongation (positive gravitropism)." },
+        { c: "3.6.1.1d.1", p: ["P2", "P3"], t: "Trace reflex arc: stimulus → receptor → sensory → relay → motor → effector." },
+        { c: "3.6.1.1d.2", p: ["P2", "P3"], t: "Explain survival value of reflexes (fast, involuntary, protective, bypasses brain)." },
+        { c: "3.6.1.1e.1", p: ["P2", "P3", "RP"], rp: "RP10", t: "RP10: Set up choice chamber/maze gradient with ethical animal handling." },
+        { c: "3.6.1.1e.2", p: ["P2", "P3", "RP"], rp: "RP10", m: true, t: "RP10: Analyse animal distribution data using a χ² test." }
+      ]},
+      { id: "3.6.1.2", title: "3.6.1.2 Receptors", items: [
+        { c: "3.6.1.2a", p: ["P2", "P3"], t: "Describe Pacinian corpuscle structure (lamellae surrounding sensory nerve ending)." },
+        { c: "3.6.1.2b.1", p: ["P2", "P3"], t: "Explain pressure deforming lamellae and opening stretch-mediated Na⁺ channels." },
+        { c: "3.6.1.2b.2", p: ["P2", "P3"], t: "Explain Na⁺ influx creating generator potential → AP if threshold met." },
+        { c: "3.6.1.2c.1", p: ["P2", "P3"], t: "Describe rod cells (rhodopsin, periphery, dim light, monochrome)." },
+        { c: "3.6.1.2c.2", p: ["P2", "P3"], t: "Explain spatial summation (several rods → 1 bipolar cell: high sensitivity, low acuity)." },
+        { c: "3.6.1.2d.1", p: ["P2", "P3"], t: "Describe cone cells (3 iodopsin types, fovea, bright light, colour)." },
+        { c: "3.6.1.2d.2", p: ["P2", "P3"], t: "Explain 1:1 bipolar connection (high visual acuity, low sensitivity)." }
+      ]},
+      { id: "3.6.1.3", title: "3.6.1.3 Control of heart rate", items: [
+        { c: "3.6.1.3a.1", p: ["P2", "P3"], t: "Define myogenic (heart initiates its own rhythmic electrical beat)." },
+        { c: "3.6.1.3a.2", p: ["P2", "P3"], t: "Trace pathway: SAN → atria → AVN (delay) → bundle of His → Purkyne fibres." },
+        { c: "3.6.1.3a.3", p: ["P2", "P3"], t: "Explain AVN delay allowing complete atrial emptying before ventricular systole." },
+        { c: "3.6.1.3b.1", p: ["P2", "P3"], t: "State sympathetic accelerator route (medulla → noradrenaline → ↑ HR)." },
+        { c: "3.6.1.3b.2", p: ["P2", "P3"], t: "State parasympathetic vagus route (medulla → ACh → ↓ HR)." },
+        { c: "3.6.1.3c.1", p: ["P2", "P3"], t: "Explain chemoreceptors (carotid/aortic bodies) responding to CO₂/low pH." },
+        { c: "3.6.1.3c.2", p: ["P2", "P3"], t: "Explain baroreceptors adjusting HR in response to blood pressure changes." }
+      ]},
+      { id: "3.6.2.1", title: "3.6.2.1 Nerve impulses", items: [
+        { c: "3.6.2.1a.1", p: ["P2", "P3"], t: "Explain Na⁺/K⁺ ATPase (3 Na⁺ out, 2 K⁺ in) maintaining resting −70 mV." },
+        { c: "3.6.2.1a.2", p: ["P2", "P3"], t: "Explain K⁺ leak permeability and negative ions keeping inside negative." },
+        { c: "3.6.2.1b", p: ["P2", "P3"], t: "Explain depolarisation (+40 mV): voltage-gated Na⁺ channels open, rapid influx." },
+        { c: "3.6.2.1c.1", p: ["P2", "P3"], t: "Explain repolarisation (Na⁺ channels close, K⁺ channels open, K⁺ efflux)." },
+        { c: "3.6.2.1c.2", p: ["P2", "P3"], t: "Explain hyperpolarisation (overshoot below −70 mV before K⁺ close)." },
+        { c: "3.6.2.1d.1", p: ["P2", "P3"], t: "State all-or-nothing principle (identical AP amplitude once threshold met)." },
+        { c: "3.6.2.1d.2", p: ["P2", "P3"], t: "Explain stimulus strength encoded by AP frequency, not amplitude." },
+        { c: "3.6.2.1e.1", p: ["P2", "P3"], t: "Define refractory period (channels resetting; no new AP possible)." },
+        { c: "3.6.2.1e.2", p: ["P2", "P3"], t: "State 3 roles: unidirectional flow, discrete impulses, capped max frequency." },
+        { c: "3.6.2.1f", p: ["P2", "P3"], t: "Explain saltatory conduction (myelin insulates; AP jumps nodes of Ranvier)." },
+        { c: "3.6.2.1g.1", p: ["P2", "P3"], t: "Explain wider axon diameter speeding conduction (less internal resistance)." },
+        { c: "3.6.2.1g.2", p: ["P2", "P3"], t: "Explain higher temperature speeding conduction (↑ kinetic energy/diffusion)." }
+      ]},
+      { id: "3.6.2.2", title: "3.6.2.2 Synaptic transmission", items: [
+        { c: "3.6.2.2a.1", p: ["P2", "P3"], t: "Describe AP opening voltage-gated Ca²⁺ channels → Ca²⁺ influx." },
+        { c: "3.6.2.2a.2", p: ["P2", "P3"], t: "Describe vesicle fusion, ACh exocytosis and diffusion across synaptic cleft." },
+        { c: "3.6.2.2a.3", p: ["P2", "P3"], t: "Describe ACh binding postsynaptic receptors → Na⁺ influx → EPSP/AP." },
+        { c: "3.6.2.2b.1", p: ["P2", "P3"], t: "Explain acetylcholinesterase breaking down ACh (stops continuous firing)." },
+        { c: "3.6.2.2b.2", p: ["P2", "P3"], t: "Explain ATP-driven recycling and why synapses are unidirectional." },
+        { c: "3.6.2.2c", p: ["P2", "P3"], t: "Explain spatial summation (multiple presynaptic neurones fire together)." },
+        { c: "3.6.2.2d", p: ["P2", "P3"], t: "Explain temporal summation (one presynaptic neurone fires rapidly)." },
+        { c: "3.6.2.2e", p: ["P2", "P3"], t: "Explain inhibitory synapses (Cl⁻ influx / K⁺ efflux → IPSP hyperpolarisation)." },
+        { c: "3.6.2.2f.1", p: ["P2", "P3"], t: "Predict drugs mimicking transmitter or inhibiting breakdown (overstimulation)." },
+        { c: "3.6.2.2f.2", p: ["P2", "P3"], t: "Predict drugs blocking receptors or inhibiting release (reduced firing)." }
+      ]},
+      { id: "3.6.3", title: "3.6.3 Skeletal muscles", items: [
+        { c: "3.6.3.a", p: ["P2", "P3"], t: "Explain antagonistic muscle pairs acting on an incompressible skeleton." },
+        { c: "3.6.3.b", p: ["P2", "P3"], t: "Describe fibre ultrastructure (myofibrils, sarcolemma, T-tubules, SR)." },
+        { c: "3.6.3.c", p: ["P2", "P3"], t: "Label sarcomere (A band, I band, H zone, Z line, M line) showing actin/myosin." },
+        { c: "3.6.3.d.1", p: ["P2", "P3"], t: "State contraction changes: I band & H zone narrow; Z lines move closer." },
+        { c: "3.6.3.d.2", p: ["P2", "P3"], t: "State A band width stays constant (myosin length unchanged)." },
+        { c: "3.6.3.e.1", p: ["P2", "P3"], t: "Compare neuromuscular junction (always excitatory, motor end plate) vs synapse." },
+        { c: "3.6.3.e.2", p: ["P2", "P3"], t: "Explain T-tubule depolarisation triggering Ca²⁺ release from SR." },
+        { c: "3.6.3.f", p: ["P2", "P3"], t: "Explain Ca²⁺/tropomyosin shift exposing actin-myosin binding sites." },
+        { c: "3.6.3.g.1", p: ["P2", "P3"], t: "Explain cross-bridge binding and power stroke (ADP + Pi released)." },
+        { c: "3.6.3.g.2", p: ["P2", "P3"], t: "Explain ATP binding to detach myosin and hydrolysis to recock head." },
+        { c: "3.6.3.h", p: ["P2", "P3"], t: "Explain phosphocreatine regenerating ATP anaerobically from ADP in sprints." },
+        { c: "3.6.3.i.1", p: ["P2", "P3"], t: "State slow-twitch traits (myoglobin, mitochondria, capillaries, endurance)." },
+        { c: "3.6.3.i.2", p: ["P2", "P3"], t: "State fast-twitch traits (thick, glycogen, PCr, rapid force, fatigues fast)." }
+      ]},
+      { id: "3.6.4.1", title: "3.6.4.1 Principles of homeostasis", items: [
+        { c: "3.6.4.1a.1", p: ["P2", "P3"], t: "Explain stable core temp and blood pH (optimal enzyme shape/activity)." },
+        { c: "3.6.4.1a.2", p: ["P2", "P3"], t: "Explain stable blood Ψ (prevents osmotic lysis or shrinkage of cells)." },
+        { c: "3.6.4.1b.1", p: ["P2", "P3"], t: "Define negative feedback (reverses deviation back toward set point)." },
+        { c: "3.6.4.1b.2", p: ["P2", "P3"], t: "Define positive feedback (amplifies deviation away from set point)." }
+      ]},
+      { id: "3.6.4.2", title: "3.6.4.2 Control of blood glucose concentration", items: [
+        { c: "3.6.4.2a", p: ["P2", "P3"], t: "Explain need to regulate blood glucose (osmotic effects vs constant fuel)." },
+        { c: "3.6.4.2b", p: ["P2", "P3"], t: "State islets of Langerhans: β cells → insulin; α cells → glucagon." },
+        { c: "3.6.4.2c.1", p: ["P2", "P3"], t: "Explain insulin inserting GLUT4 transporters (↑ cellular glucose uptake)." },
+        { c: "3.6.4.2c.2", p: ["P2", "P3"], t: "Explain insulin stimulating glycogenesis and ↑ cell respiration." },
+        { c: "3.6.4.2d.1", p: ["P2", "P3"], t: "Define glycogenolysis (glycogen → glucose) via glucagon and adrenaline." },
+        { c: "3.6.4.2d.2", p: ["P2", "P3"], t: "Define gluconeogenesis (glucose from amino acids/glycerol)." },
+        { c: "3.6.4.2e.1", p: ["P2", "P3"], t: "Second messenger step 1: hormone binds receptor → activates adenylate cyclase." },
+        { c: "3.6.4.2e.2", p: ["P2", "P3"], t: "Second messenger step 2: ATP → cAMP → protein kinase → glycogenolysis." },
+        { c: "3.6.4.2f.1", p: ["P2", "P3"], t: "Compare causes of Type 1 (β-cell loss) vs Type 2 (insulin resistance)." },
+        { c: "3.6.4.2f.2", p: ["P2", "P3"], t: "Compare management (insulin vs diet/exercise/drugs) and glucose curves." },
+        { c: "3.6.4.2g.1", p: ["P2", "P3", "RP"], rp: "RP11", m: true, t: "RP11: Prepare quantitative Benedict's glucose dilution series." },
+        { c: "3.6.4.2g.2", p: ["P2", "P3", "RP"], rp: "RP11", m: true, t: "RP11: Plot absorbance calibration curve to estimate unknown 'urine' glucose." }
+      ]},
+      { id: "3.6.4.3", title: "3.6.4.3 Control of blood water potential", items: [
+        { c: "3.6.4.3a", p: ["P2", "P3"], t: "Label nephron (Bowman's capsule, PCT, loop of Henle, DCT, collecting duct)." },
+        { c: "3.6.4.3b.1", p: ["P2", "P3"], t: "Explain high glomerular hydrostatic pressure (wider afferent vs efferent)." },
+        { c: "3.6.4.3b.2", p: ["P2", "P3"], t: "Explain filtration membrane retaining proteins/RBCs while small solutes pass." },
+        { c: "3.6.4.3c.1", p: ["P2", "P3"], t: "Explain PCT adaptations (microvilli, mitochondria, close capillary network)." },
+        { c: "3.6.4.3c.2", p: ["P2", "P3"], t: "Explain Na⁺ co-transport reabsorbing glucose/AAs, followed by osmosis." },
+        { c: "3.6.4.3d.1", p: ["P2", "P3"], t: "Explain ascending limb pumping Na⁺/Cl⁻ out (water-impermeable, ↓ medulla Ψ)." },
+        { c: "3.6.4.3d.2", p: ["P2", "P3"], t: "Explain descending limb losing water by osmosis (counter-current multiplier)." },
+        { c: "3.6.4.3e.1", p: ["P2", "P3"], t: "Explain hypothalamus osmoreceptors shrinking when blood Ψ drops." },
+        { c: "3.6.4.3e.2", p: ["P2", "P3"], t: "Explain posterior pituitary releasing ADH into the blood." },
+        { c: "3.6.4.3f.1", p: ["P2", "P3"], t: "Explain ADH inserting aquaporins into DCT/collecting duct membranes." },
+        { c: "3.6.4.3f.2", p: ["P2", "P3"], t: "Explain ↑ water reabsorption producing smaller volume of concentrated urine." }
+      ]}
+    ]
+  },
+  {
+    id: "S7", code: "S7", short: "Ecosystems", title: "Genetics, Populations, Evolution & Ecosystems", year: 13,
+    accent: "#099268", accentDark: "#38d9a9",
+    topics: [
+      { id: "3.7.1", title: "3.7.1 Inheritance", items: [
+        { c: "3.7.1.a.1", p: ["P2", "P3"], t: "Define genotype, phenotype, homozygous and heterozygous." },
+        { c: "3.7.1.a.2", p: ["P2", "P3"], t: "Define dominant, recessive, codominant and multiple alleles." },
+        { c: "3.7.1.b", p: ["P2", "P3"], m: true, t: "Construct Punnett squares for monohybrid crosses (e.g. 3:1 ratio)." },
+        { c: "3.7.1.c", p: ["P2", "P3"], m: true, t: "Construct Punnett squares for dihybrid crosses (e.g. 9:3:3:1 ratio)." },
+        { c: "3.7.1.d", p: ["P2", "P3"], m: true, t: "Solve codominance/multiple allele crosses (ABO groups: Iᴬ, Iᴮ, Iᴼ)." },
+        { c: "3.7.1.e.1", p: ["P2", "P3"], m: true, t: "Solve X-linked recessive crosses (e.g. haemophilia) incl. carrier females." },
+        { c: "3.7.1.e.2", p: ["P2", "P3"], m: true, t: "Interpret human pedigrees (dominant/recessive; autosomal vs sex-linked)." },
+        { c: "3.7.1.f.1", p: ["P2", "P3"], t: "Explain autosomal linkage (genes on same chromosome inherited together)." },
+        { c: "3.7.1.f.2", p: ["P2", "P3"], t: "Explain crossing over generating fewer recombinant phenotypes than expected." },
+        { c: "3.7.1.g", p: ["P2", "P3"], m: true, t: "Explain epistasis and modified dihybrid ratios (9:3:4, 12:3:1, 9:7)." },
+        { c: "3.7.1.h.1", p: ["P2", "P3"], m: true, t: "Calculate χ² = Σ(O−E)²/E and degrees of freedom (classes − 1)." },
+        { c: "3.7.1.h.2", p: ["P2", "P3"], m: true, t: "Compare χ² to P = 0.05 critical value to accept/reject null hypothesis." }
+      ]},
+      { id: "3.7.2", title: "3.7.2 Populations", items: [
+        { c: "3.7.2.a", p: ["P2", "P3"], t: "Define population, gene pool and allele frequency." },
+        { c: "3.7.2.b.1", p: ["P2", "P3"], m: true, t: "Apply p + q = 1 and p² + 2pq + q² = 1 starting from q²." },
+        { c: "3.7.2.b.2", p: ["P2", "P3"], m: true, t: "Calculate carrier frequency (2pq) and separate allele vs genotype freq." },
+        { c: "3.7.2.c", p: ["P2", "P3"], t: "State all 5 Hardy-Weinberg assumptions (large, random, no mut./mig./sel.)." }
+      ]},
+      { id: "3.7.3", title: "3.7.3 Evolution may lead to speciation", items: [
+        { c: "3.7.3.a", p: ["P2", "P3"], t: "Recall variation sources (mutation, meiosis, random fertilisation, environment)." },
+        { c: "3.7.3.b.1", p: ["P2", "P3"], t: "Compare stabilising, directional and disruptive selection graphs." },
+        { c: "3.7.3.b.2", p: ["P2", "P3"], t: "Explain disruptive selection favouring both extremes (bimodal curve)." },
+        { c: "3.7.3.c.1", p: ["P2", "P3"], t: "Explain geographical barrier isolating two gene pools (allopatric)." },
+        { c: "3.7.3.c.2", p: ["P2", "P3"], t: "Trace diverging selection/mutations → reproductive isolation." },
+        { c: "3.7.3.d", p: ["P2", "P3"], t: "Explain sympatric speciation (same habitat; behavioural/temporal/mechanical)." },
+        { c: "3.7.3.e", p: ["P2", "P3"], t: "Explain genetic drift and stronger impact in small populations." }
+      ]},
+      { id: "3.7.4", title: "3.7.4 Populations in ecosystems", items: [
+        { c: "3.7.4.a", p: ["P2", "P3"], t: "Define ecosystem, community, population and habitat." },
+        { c: "3.7.4.b", p: ["P2", "P3"], t: "Define ecological niche and explain competitive exclusion principle." },
+        { c: "3.7.4.c", p: ["P2", "P3"], t: "Explain abiotic factors, biotic factors and carrying capacity." },
+        { c: "3.7.4.d", p: ["P2", "P3"], t: "Distinguish interspecific vs intraspecific competition and effects." },
+        { c: "3.7.4.e", p: ["P2", "P3"], t: "Interpret oscillating predator-prey cycles (lag phases, feedback)." },
+        { c: "3.7.4.f.1", p: ["P2", "P3"], m: true, t: "Describe random quadrat sampling (frequency, % cover, coordinates)." },
+        { c: "3.7.4.f.2", p: ["P2", "P3"], m: true, t: "Use running mean to determine sufficient sample size." },
+        { c: "3.7.4.g", p: ["P2", "P3"], m: true, t: "Describe systematic belt transect sampling (abiotic gradient, kites)." },
+        { c: "3.7.4.h.1", p: ["P2", "P3"], m: true, t: "Calculate mark-release-recapture N = (n₁ × n₂) / m." },
+        { c: "3.7.4.h.2", p: ["P2", "P3"], t: "State MRR assumptions (mixing, no harm/loss, no mig./births/deaths)." },
+        { c: "3.7.4.i.1", p: ["P2", "P3"], t: "Trace primary succession (pioneer → humus → less hostile → climax)." },
+        { c: "3.7.4.i.2", p: ["P2", "P3"], t: "Distinguish secondary succession (existing soil) and rising biodiversity." },
+        { c: "3.7.4.j", p: ["P2", "P3"], t: "Explain managing succession (grazing, burning, mowing) vs human needs." },
+        { c: "3.7.4.k.1", p: ["P2", "P3", "RP"], rp: "RP12", t: "RP12: Plan investigation linking abiotic factor to species distribution." },
+        { c: "3.7.4.k.2", p: ["P2", "P3", "RP"], rp: "RP12", m: true, t: "RP12: Analyse distribution data with Spearman's rank / stats test." }
+      ]}
+    ]
+  },
+  {
+    id: "S8", code: "S8", short: "Gene Expr.", title: "The Control of Gene Expression", year: 13,
+    accent: "#364fc7", accentDark: "#748ffc",
+    topics: [
+      { id: "3.8.1", title: "3.8.1 Alteration of base sequences", items: [
+        { c: "3.8.1.a", p: ["P2", "P3"], t: "Describe gene mutations: base addition, deletion and substitution." },
+        { c: "3.8.1.b", p: ["P2", "P3"], t: "Describe larger alterations: inversion, duplication and translocation." },
+        { c: "3.8.1.c.1", p: ["P2", "P3"], t: "Contrast frameshift (non-multiples of 3) vs non-frameshift mutations." },
+        { c: "3.8.1.c.2", p: ["P2", "P3"], t: "Link changed amino acid sequence to tertiary structure/function loss." },
+        { c: "3.8.1.d", p: ["P2", "P3"], t: "Name mutagens (UV, ionising radiation, chemical carcinogens) and ↑ mutation rate." }
+      ]},
+      { id: "3.8.2.1", title: "3.8.2.1 Most of a cell's DNA is not translated (Stem cells)", items: [
+        { c: "3.8.2.1a.1", p: ["P2", "P3"], t: "Define totipotent (incl. extra-embryonic) and pluripotent (embryonic) cells." },
+        { c: "3.8.2.1a.2", p: ["P2", "P3"], t: "Define multipotent (e.g. bone marrow) and unipotent (e.g. cardiomyocytes)." },
+        { c: "3.8.2.1b", p: ["P2", "P3"], t: "Explain producing iPS cells via transcription factor reprogramming." },
+        { c: "3.8.2.1c.1", p: ["P2", "P3"], t: "State medical stem cell uses (tissue repair, organs, drug testing)." },
+        { c: "3.8.2.1c.2", p: ["P2", "P3"], t: "Evaluate ethics (embryos vs iPS, rejection, tumour risk)." }
+      ]},
+      { id: "3.8.2.2", title: "3.8.2.2 Regulation of transcription and translation", items: [
+        { c: "3.8.2.2a", p: ["P2", "P3"], t: "Explain transcription factors binding promoters to start/stop transcription." },
+        { c: "3.8.2.2b.1", p: ["P2", "P3"], t: "Describe oestrogen crossing membrane and binding intracellular ERα." },
+        { c: "3.8.2.2b.2", p: ["P2", "P3"], t: "Explain inhibitor release allowing ERα complex to bind DNA promoter." },
+        { c: "3.8.2.2c", p: ["P2", "P3"], t: "Define epigenetics (heritable gene function change, same base sequence)." },
+        { c: "3.8.2.2d.1", p: ["P2", "P3"], t: "Explain DNA methylation adding methyl groups to cytosine bases." },
+        { c: "3.8.2.2d.2", p: ["P2", "P3"], t: "Explain methylation blocking transcription factors (silences gene)." },
+        { c: "3.8.2.2e.1", p: ["P2", "P3"], t: "Explain ↓ histone acetylation increasing positive charge/DNA attraction." },
+        { c: "3.8.2.2e.2", p: ["P2", "P3"], t: "Explain condensed chromatin blocking transcription (gene off)." },
+        { c: "3.8.2.2f.1", p: ["P2", "P3"], t: "Describe siRNA/miRNA cleavage and association with RISC complex." },
+        { c: "3.8.2.2f.2", p: ["P2", "P3"], t: "Explain complementary mRNA binding causing hydrolysis/blocked translation." }
+      ]},
+      { id: "3.8.2.3", title: "3.8.2.3 Gene expression and cancer", items: [
+        { c: "3.8.2.3a.1", p: ["P2", "P3"], t: "Describe benign tumours (slow, encapsulated, non-invasive)." },
+        { c: "3.8.2.3a.2", p: ["P2", "P3"], t: "Describe malignant tumours (fast, unencapsulated, metastasising)." },
+        { c: "3.8.2.3b", p: ["P2", "P3"], t: "Explain tumour suppressor genes (hypermethylation/mutation → excess division)." },
+        { c: "3.8.2.3c", p: ["P2", "P3"], t: "Explain proto-oncogenes/oncogenes (hypomethylation/mutation → overactive)." },
+        { c: "3.8.2.3d.1", p: ["P2", "P3"], t: "Explain elevated oestrogen driving receptor-positive breast cancer growth." },
+        { c: "3.8.2.3d.2", p: ["P2", "P3"], t: "Explain targeted therapies (oestrogen blockers, epigenetic drugs)." }
+      ]},
+      { id: "3.8.3", title: "3.8.3 Using genome projects", items: [
+        { c: "3.8.3.a", p: ["P2", "P3"], t: "Explain easy prokaryote proteome prediction (no introns/non-coding DNA)." },
+        { c: "3.8.3.b", p: ["P2", "P3"], t: "Explain complex eukaryote prediction (introns, alternative splicing, epigenetics)." },
+        { c: "3.8.3.c", p: ["P2", "P3"], t: "Give genome project uses (disease alleles, screening, phylogenetics)." }
+      ]},
+      { id: "3.8.4.1", title: "3.8.4.1 Recombinant DNA technology", items: [
+        { c: "3.8.4.1a", p: ["P2", "P3"], t: "Explain universal genetic code allowing transgenic gene expression." },
+        { c: "3.8.4.1b", p: ["P2", "P3"], t: "Describe making intron-free cDNA from mRNA via reverse transcriptase." },
+        { c: "3.8.4.1c.1", p: ["P2", "P3"], t: "Explain restriction endonucleases cutting palindromic recognition sites." },
+        { c: "3.8.4.1c.2", p: ["P2", "P3"], t: "Distinguish staggered sticky ends vs straight blunt ends." },
+        { c: "3.8.4.1d", p: ["P2", "P3"], t: "Describe automated gene-machine synthesis of intron-free DNA fragments." },
+        { c: "3.8.4.1e.1", p: ["P2", "P3"], t: "Explain ligating fragment into plasmid using DNA ligase (sticky ends)." },
+        { c: "3.8.4.1e.2", p: ["P2", "P3"], t: "State promoter and terminator roles for host gene expression." },
+        { c: "3.8.4.1e.3", p: ["P2", "P3"], t: "Describe transformation (Ca²⁺/heat shock or electroporation) into host." },
+        { c: "3.8.4.1f.1", p: ["P2", "P3"], t: "Explain antibiotic-resistance marker selection (replica plating)." },
+        { c: "3.8.4.1f.2", p: ["P2", "P3"], t: "Explain GFP fluorescence and enzyme/colour-change marker screening." },
+        { c: "3.8.4.1g.1", p: ["P2", "P3"], t: "List PCR ingredients: template, primers, Taq polymerase, dNTPs, buffer." },
+        { c: "3.8.4.1g.2", p: ["P2", "P3"], t: "State PCR stages/temps: denature 95 °C, anneal 55–65 °C, extend 72 °C." },
+        { c: "3.8.4.1h", p: ["P2", "P3"], m: true, t: "Calculate DNA copies after n PCR cycles (N₀ × 2ⁿ)." },
+        { c: "3.8.4.1i.1", p: ["P2", "P3"], t: "State GMO/recombinant DNA benefits (yield, nutrition, insulin/medicine)." },
+        { c: "3.8.4.1i.2", p: ["P2", "P3"], t: "Evaluate ecological, ethical and financial risks (gene flow, monopolies)." }
+      ]},
+      { id: "3.8.4.2", title: "3.8.4.2 DNA probes & genetic screening", items: [
+        { c: "3.8.4.2a", p: ["P2", "P3"], t: "Explain labelled ssDNA probes detecting alleles via hybridisation." },
+        { c: "3.8.4.2b.1", p: ["P2", "P3"], t: "Explain screening for inherited disease alleles and carrier status." },
+        { c: "3.8.4.2b.2", p: ["P2", "P3"], t: "Explain personalised medicine and genetic counselling uses." }
+      ]},
+      { id: "3.8.4.3", title: "3.8.4.3 Genetic fingerprinting", items: [
+        { c: "3.8.4.3a", p: ["P2", "P3"], t: "Define VNTRs (non-coding tandem repeats) and uniqueness between individuals." },
+        { c: "3.8.4.3b.1", p: ["P2", "P3"], t: "Describe DNA extraction and restriction digestion keeping VNTRs intact." },
+        { c: "3.8.4.3b.2", p: ["P2", "P3"], t: "Explain gel electrophoresis sorting fragments by size (shortest travel furthest)." },
+        { c: "3.8.4.3c.1", p: ["P2", "P3"], t: "Describe Southern blotting (alkali denature, transfer to nylon membrane)." },
+        { c: "3.8.4.3c.2", p: ["P2", "P3"], t: "Describe labelled probe hybridisation, wash and UV/X-ray visualisation." },
+        { c: "3.8.4.3d", p: ["P2", "P3"], t: "State uses (forensics, paternity, medical diagnosis, breeding diversity)." }
+      ]}
+    ]
+  }
+];
+
+/* ---------- REFERENCE DATA: MATHS/STATS, RP1–12, COMMAND WORDS ---------- */
+const MATHS_DATA = [
+  { mod: "S2", topic: "Microscopy", eq: "Magnification = Image size / Actual size  (I = A × M)", memo: true },
+  { mod: "S2", topic: "Mitosis", eq: "Mitotic index = Cells in mitosis / Total cells examined", memo: true },
+  { mod: "S3", topic: "Gas Exchange", eq: "Pulmonary ventilation rate (PVR) = Tidal volume × Breathing rate", memo: true },
+  { mod: "S3", topic: "Circulation", eq: "Cardiac output (CO) = Heart rate × Stroke volume", memo: true },
+  { mod: "S3", topic: "Rate / Dilutions", eq: "Percentage change = (Final − Initial) / Initial × 100%   |   C₁V₁ = C₂V₂", memo: true },
+  { mod: "S4", topic: "Meiosis", eq: "Unique gametes = 2ⁿ  ;  Offspring combos = (2ⁿ)²  (n = haploid pairs)", memo: true },
+  { mod: "S4", topic: "Index of Diversity", eq: "d = N(N − 1) / Σ n(n − 1)", memo: false },
+  { mod: "S5", topic: "Chromatography", eq: "Rf = Distance travelled by pigment / Distance travelled by solvent front", memo: true },
+  { mod: "S5", topic: "Ecosystems", eq: "NPP = GPP − R   |   N = I − (F + R)   |   % Efficiency = (Net / Intake) × 100", memo: false },
+  { mod: "S7", topic: "Hardy-Weinberg", eq: "p + q = 1   ;   p² + 2pq + q² = 1  (p = dom allele, q = rec allele)", memo: true },
+  { mod: "S7", topic: "Mark-Release-Recapture", eq: "Estimated Population = (n₁ × n₂) / m   (m = marked recaptured)", memo: true },
+  { mod: "S8", topic: "PCR Cycles", eq: "Copies after n cycles = N₀ × 2ⁿ", memo: true },
+  { mod: "Stats", topic: "Standard Deviation", eq: "s = √[ Σ(x − x̄)² / (n − 1) ]  (spread around mean; error bars)", memo: false },
+  { mod: "Stats", topic: "Chi-squared (χ²)", eq: "χ² = Σ (O − E)² / E   (categorical data / ratios; df = classes − 1)", memo: false },
+  { mod: "Stats", topic: "Student's t-test", eq: "Compare two means of normally distributed continuous data (P < 0.05)", memo: false },
+  { mod: "Stats", topic: "Spearman's Rank", eq: "Measure strength & direction of correlation between two ranked variables", memo: false }
+];
+
+const UNITS_DATA = [
+  ["millimetre", "mm", "10⁻³ m (÷ 1,000 from m; × 1,000 to µm)"],
+  ["micrometre", "µm", "10⁻⁶ m (÷ 1,000 from mm; × 1,000 to nm)"],
+  ["nanometre", "nm", "10⁻⁹ m (÷ 1,000 from µm; × 1,000 to pm)"],
+  ["picometre", "pm", "10⁻¹² m"],
+  ["mol dm⁻³", "M", "Molar concentration (moles per 1000 cm³)"],
+  ["p = 0.05 threshold", "5%", "If P < 0.05 (test stat > critical value), reject H₀ — <5% chance by coincidence"]
+];
+
+const RP_DATA = [
+  ["RP1", "3.1.4.2", "Enzyme-controlled reaction rate", "Independent variable (e.g. temp/pH/conc); control others; AT a/b/c/f/l"],
+  ["RP2", "3.2.2", "Root tip squash & mitotic index", "Hydrochloric acid maceration, stain, optical microscope calibration; AT d/e/f"],
+  ["RP3", "3.2.3", "Water potential of plant tissue", "Serial dilutions, % mass change calibration curve, x-intercept = isotonic; AT c/j"],
+  ["RP4", "3.2.3", "Cell-surface membrane permeability", "Beetroot discs, temp/ethanol, colorimeter absorbance, wash pigment first; AT b/c/j"],
+  ["RP5", "3.3.2", "Gas exchange / mass transport dissection", "Safe dissection, sharp scalpel/scissors, clear labelled line drawing; AT j"],
+  ["RP6", "3.4.4", "Aseptic techniques & antimicrobials", "Flame loop/neck, lift lid minimally, incubate ≤25 °C, measure clear zones; AT c/i"],
+  ["RP7", "3.5.1", "Chromatography of leaf pigments", "Origin in pencil, solvent front marked before drying, calculate Rf; AT a/g/k"],
+  ["RP8", "3.5.1", "Dehydrogenase activity in chloroplasts", "DCPIP blue→colourless, colorimeter, dark/no-chloroplast controls; AT a/b/c/k"],
+  ["RP9", "3.5.2", "Respiration rate of single-celled organisms", "Yeast + redox indicator (e.g. methylene blue) or gas syringe; water bath; AT a/b/c/i"],
+  ["RP10", "3.6.1.1", "Animal movement (choice chamber/maze)", "Ethical animal handling, gentle light/humidity gradient, χ² analysis; AT h"],
+  ["RP11", "3.6.4.2", "Glucose concentration calibration curve", "Quantitative Benedict's + serial dilutions + colorimeter → unknown 'urine'; AT b/c"],
+  ["RP12", "3.7.4", "Distribution of a named species", "Random/systematic sampling (quadrats/transect), kite diagram, correlation test; AT a/k/l"]
+];
+
+const COMMAND_WORDS = [
+  ["Calculate", "Work out a numerical value using data/equations; show working & exact units/sig figs."],
+  ["Compare", "Identify BOTH similarities and differences (use 'whereas' / 'both')."],
+  ["Define", "Give the precise biological meaning of a term."],
+  ["Describe", "State what happens / trends / patterns using data — do NOT try to explain why."],
+  ["Determine", "Use given data or a graph (e.g. tangent/gradient/intercept) to obtain an answer."],
+  ["Evaluate", "Weigh evidence FOR and AGAINST a claim/study (sample size, controls, stats, ethics) + conclusion."],
+  ["Explain", "Give scientific reasons why/how something happens (cause → mechanism → effect)."],
+  ["Give / Name / State", "Short factual recall word or phrase; no justification needed."],
+  ["Outline", "Set out main characteristics or sequence of key steps concisely."],
+  ["Suggest", "Apply biological knowledge to an unfamiliar context — any scientifically valid link can score."]
+];
+
+/* ---------- FLATTEN ITEMS ---------- */
+const ALL_ITEMS = [];
+const ITEM_MAP = {};
+CURRICULUM.forEach(mod => {
+  mod.topics.forEach(topic => {
+    topic.items.forEach(item => {
+      const enriched = { ...item, modId: mod.id, modCode: mod.code, modShort: mod.short, modTitle: mod.title, modYear: mod.year, topicId: topic.id, topicTitle: topic.title };
+      ALL_ITEMS.push(enriched);
+      ITEM_MAP[item.c] = enriched;
+    });
+  });
+});
+
+/* ---------- AQA EXAM SCHEDULES (June 2027 dates are editable placeholders) ---------- */
+const EXAM_SCHEDULES = {
+  12: {
+    title: "AS Exam Countdown — June 2027 (Placeholder · Editable)",
+    papers: [
+      { key: "P1", name: "AS Paper 1 (7401/1)", sub: "Topics 1–4 · 1h 30m · 75 marks · 50% (65 short + 10 comp.)", defaultDate: "2027-05-14", time: "T09:00:00" },
+      { key: "P2", name: "AS Paper 2 (7401/2)", sub: "Topics 1–4 · 1h 30m · 75 marks · 50% (65 short + 10 ext.)", defaultDate: "2027-05-24", time: "T09:00:00" }
+    ]
+  },
+  13: {
+    title: "A Level Exam Countdown — June 2027 (Placeholder · Editable)",
+    papers: [
+      { key: "P1", name: "Paper 1 (7402/1)", sub: "Topics 1–4 · 2h · 91 marks · 35% (76 Q + 15 ext.)", defaultDate: "2027-06-03", time: "T09:00:00" },
+      { key: "P2", name: "Paper 2 (7402/2)", sub: "Topics 5–8 · 2h · 91 marks · 35% (76 Q + 15 comp.)", defaultDate: "2027-06-11", time: "T09:00:00" },
+      { key: "P3", name: "Paper 3 (7402/3)", sub: "Topics 1–8 + Essay · 2h · 78 marks · 30%", defaultDate: "2027-06-17", time: "T09:00:00" }
+    ]
+  }
+};
+
+function defaultState() {
+  return {
+    version: 3,
+    profile: { name: "", year: 13, target: "A", onboarded: false },
+    theme: "light",
+    mapView: "plant",
+    proveItEnabled: true,
+    ratings: {},
+    notes: {},
+    meta: {},
+    weeklyLogs: [],
+    changesSinceExport: 0,
+    examDatesByYear: {
+      12: { P1: "2027-05-14", P2: "2027-05-24" },
+      13: { P1: "2027-06-03", P2: "2027-06-11", P3: "2027-06-17" }
+    },
+    safariDismissed: false
+  };
+}
+
+let state = loadState();
+let filterPaper = "ALL";
+let filterStatus = "ALL";
+let searchQuery = "";
+let expandedModules = new Set(["S1", "S2"]);
+let expandedTopics = new Set(["3.1.1", "3.2.1.1"]);
+let openNoteCode = null;
+let sprintTimerId = null;
+let sprintSecondsLeft = 20 * 60;
+let sprintMuted = false;
+let modalKeyHandler = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const def = defaultState();
+    return {
+      ...def, ...parsed, version: 3,
+      profile: { ...def.profile, ...(parsed.profile || {}) },
+      examDatesByYear: {
+        12: { ...def.examDatesByYear[12], ...((parsed.examDatesByYear && parsed.examDatesByYear[12]) || {}) },
+        13: { ...def.examDatesByYear[13], ...((parsed.examDatesByYear && parsed.examDatesByYear[13]) || {}) }
+      }
+    };
+  } catch (e) { return defaultState(); }
+}
+
+function saveState(countChange = false) {
+  if (countChange) state.changesSinceExport = (state.changesSinceExport || 0) + 1;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  document.getElementById("lastSavedLabel").textContent = "Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  updateExportBadge();
+}
+
+function updateExportBadge() {
+  const badge = document.getElementById("exportBadge");
+  const n = state.changesSinceExport || 0;
+  if (n >= 5) { badge.textContent = n; badge.classList.remove("hidden"); }
+  else { badge.classList.add("hidden"); }
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(showToast._id);
+  showToast._id = setTimeout(() => t.classList.add("hidden"), 2800);
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function cssEsc(s) {
+  return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/"/g, '\\"');
+}
+
+function isDue(code) {
+  if (state.ratings[code] !== "G") return false;
+  const m = state.meta[code];
+  return !!(m && m.nextDue && new Date(m.nextDue).getTime() <= Date.now());
+}
+
+function logWeeklyReview() {
+  const now = Date.now();
+  const weekAgo = now - 7 * 86400000;
+  state.weeklyLogs = (state.weeklyLogs || []).filter(ts => new Date(ts).getTime() >= weekAgo);
+  state.weeklyLogs.push(new Date(now).toISOString());
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme || "light");
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+}
+
+function setRatingDirect(code, rating, noteAppend = null, advanceStage = false) {
+  const prev = state.ratings[code];
+  if (noteAppend !== null && noteAppend.trim() !== "") state.notes[code] = noteAppend.trim();
+  state.ratings[code] = rating;
+  const now = new Date();
+  if (rating === "G") {
+    const oldStage = (state.meta[code] && typeof state.meta[code].stage === "number") ? state.meta[code].stage : 0;
+    const newStage = advanceStage ? Math.min(REFRESH_INTERVALS.length - 1, oldStage + 1) : (prev === "G" ? oldStage : 0);
+    const nextDue = new Date(now.getTime() + REFRESH_INTERVALS[newStage] * 86400000).toISOString();
+    state.meta[code] = { stage: newStage, nextDue, updated: now.toISOString() };
+  } else {
+    state.meta[code] = { stage: 0, nextDue: null, updated: now.toISOString() };
+  }
+  logWeeklyReview();
+  saveState(true);
+  renderAll();
+}
+
+function handleRateClick(code, targetRating) {
+  const wasGreenDue = isDue(code);
+  if (targetRating === "G" && state.proveItEnabled && (state.ratings[code] !== "G" || wasGreenDue)) {
+    openProveItModal(code, wasGreenDue);
+    return;
+  }
+  setRatingDirect(code, targetRating, null, wasGreenDue && targetRating === "G");
+  showToast(`${code} marked ${targetRating === "G" ? "Green" : targetRating === "A" ? "Amber" : "Red"}`);
+}
+
+function openModal(html, onKey = null) {
+  if (modalKeyHandler) { document.removeEventListener("keydown", modalKeyHandler); modalKeyHandler = null; }
+  const root = document.getElementById("modalRoot");
+  root.innerHTML = `<div class="modal-backdrop" id="activeBackdrop"><div class="modal">${html}</div></div>`;
+  document.getElementById("activeBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "activeBackdrop") closeModal();
+  });
+  modalKeyHandler = (e) => {
+    if (e.key === "Escape") { closeModal(); return; }
+    if (onKey) onKey(e);
+  };
+  document.addEventListener("keydown", modalKeyHandler);
+}
+function closeModal() {
+  if (sprintTimerId) { clearInterval(sprintTimerId); sprintTimerId = null; }
+  if (modalKeyHandler) { document.removeEventListener("keydown", modalKeyHandler); modalKeyHandler = null; }
+  document.getElementById("modalRoot").innerHTML = "";
+}
+
+/* ---------- SMART AQA BIOLOGY REVISION LINKS ---------- */
+function extractKeywords(text) {
+  const stop = new Set(["the","and","for","with","that","from","into","this","using","use","know","understand","explain","describe","define","state","recall","apply","calculate","determine","show","between","about","their","which","when","where","how","can","are","have","has","been","only","such","also","including","terms","form","compare","outline","relate","distinguish","evaluate","interpret","named"]);
+  return String(text || "").replace(/[^a-zA-Z0-9\s-]/g, " ").split(/\s+/).filter(w => w.length > 2 && !stop.has(w.toLowerCase())).slice(0, 6).join(" ");
+}
+
+function getRevisionLinksForQuery(topicTitle, detailText = "") {
+  const isAS = (state.profile.year || 13) === 12;
+  const cleanTopic = String(topicTitle || "").replace(/^3\.\d+(\.\d+)?\s*/, "").trim();
+  const kw = extractKeywords(detailText);
+  const fullPhrase = [cleanTopic, kw].filter(Boolean).join(" ").trim();
+  const levelLabel = isAS ? "AQA AS Biology" : "AQA A Level Biology";
+  const ytQuery = encodeURIComponent(`${levelLabel} ${fullPhrase}`);
+  const missEstruch = encodeURIComponent(`Miss Estruch AQA Biology ${cleanTopic} ${kw}`.trim());
+  const smeUrl = isAS
+    ? "https://www.savemyexams.com/as/biology/aqa/"
+    : "https://www.savemyexams.com/a-level/biology/aqa/";
+  return [
+    { label: "▶ YouTube (AQA Bio)", url: `https://www.youtube.com/results?search_query=${ytQuery}`, cls: "yt" },
+    { label: "▶ Miss Estruch", url: `https://www.youtube.com/results?search_query=${missEstruch}`, cls: "yt" },
+    { label: "📄 PMT AQA Bio", url: "https://www.physicsandmathstutor.com/biology-revision/a-level-aqa/", cls: "notes" },
+    { label: "📘 Save My Exams", url: smeUrl, cls: "notes" },
+    { label: "🧬 AQA Spec Hub", url: isAS ? "https://www.aqa.org.uk/subjects/biology/as-level/biology-7401/specification" : "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification", cls: "notes" }
+  ];
+}
+
+function renderRevisionLinksBar(topicTitle, detailText = "") {
+  const links = getRevisionLinksForQuery(topicTitle, detailText);
+  return `<div class="revise-links-bar">${links.map(l =>
+    `<a class="rev-link ${l.cls}" href="${l.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${l.label} ↗</a>`
+  ).join("")}</div>`;
+}
+
+function toggleRevDropdown(e, id) {
+  e.stopPropagation();
+  const el = document.getElementById(id);
+  const wasOpen = el && el.classList.contains("open");
+  document.querySelectorAll(".rev-dropdown.open").forEach(d => d.classList.remove("open"));
+  if (el && !wasOpen) el.classList.add("open");
+}
+document.addEventListener("click", () => {
+  document.querySelectorAll(".rev-dropdown.open").forEach(d => d.classList.remove("open"));
+});
+
+/* ---------- PROVE IT CHECK MODAL ---------- */
+function openProveItModal(code, isRefresh = false) {
+  const item = ITEM_MAP[code];
+  if (!item) return;
+  const existingNote = state.notes[code] || "";
+  const curStage = (state.meta[code] && state.meta[code].stage) || 0;
+  const nextDays = REFRESH_INTERVALS[Math.min(REFRESH_INTERVALS.length - 1, isRefresh ? curStage + 1 : 0)];
+  openModal(`
+    <h2>${isRefresh ? "Prove It — Refresh Check" : "Prove It — Lock In Green"}</h2>
+    <p><span class="stmt-code">${escapeHtml(item.c)}</span> ${escapeHtml(item.t)}</p>
+    <div style="background:var(--accent-soft);padding:10px 12px;border-radius:10px;font-size:0.84rem;margin-bottom:10px;">
+      <strong>Active Recall Check:</strong> Without peeking at your notes, can you state the key biological terms, outline the full mechanism (cause → effect), or recall the equation/test?
+    </div>
+    ${existingNote ? `
+      <div style="margin-bottom:10px;">
+        <button class="btn btn-sm" id="btnPeekNote">Peek at my saved note</button>
+        <div id="peekNoteBox" class="hidden" style="margin-top:6px;padding:8px 10px;background:var(--surface-2);border-radius:8px;font-size:0.82rem;white-space:pre-wrap;">${escapeHtml(existingNote)}</div>
+      </div>` : ""}
+    <div class="field">
+      <label for="proveScratch">Optional blurting scratchpad (saves directly to your note)</label>
+      <textarea id="proveScratch" rows="3" placeholder="Jot 2–3 key marking-point terms, pathway steps, or memory hooks...">${escapeHtml(existingNote)}</textarea>
+    </div>
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-red" id="pvRed">Still Stuck — Red</button>
+        <button class="btn btn-amber" id="pvAmber">Not Quite — Amber</button>
+        <button class="btn btn-green" id="pvGreen">Yes — Lock In Green (${nextDays}d)</button>
+      </div>
+    </div>
+  `);
+  const peekBtn = document.getElementById("btnPeekNote");
+  if (peekBtn) peekBtn.onclick = () => document.getElementById("peekNoteBox").classList.toggle("hidden");
+  document.getElementById("pvGreen").onclick = () => {
+    setRatingDirect(code, "G", document.getElementById("proveScratch").value, isRefresh);
+    closeModal();
+    showToast(`Locked in ${code} Green — next review in ${nextDays} days`);
+  };
+  document.getElementById("pvAmber").onclick = () => {
+    setRatingDirect(code, "A", document.getElementById("proveScratch").value, false);
+    closeModal();
+    showToast(`${code} set to Amber`);
+  };
+  document.getElementById("pvRed").onclick = () => {
+    setRatingDirect(code, "R", document.getElementById("proveScratch").value, false);
+    closeModal();
+    showToast(`${code} flagged Red for Focus Sprint`);
+  };
+}
+
+/* ---------- FILTERING ---------- */
+function getVisibleItems() {
+  const maxYear = state.profile.year || 13;
+  const q = searchQuery.trim().toLowerCase();
+  return ALL_ITEMS.filter(item => {
+    if (item.modYear > maxYear) return false;
+    if (filterPaper !== "ALL" && !item.p.includes(filterPaper)) return false;
+    const r = state.ratings[item.c] || "U";
+    if (filterStatus === "U" && r !== "U") return false;
+    if (filterStatus === "R" && r !== "R") return false;
+    if (filterStatus === "A" && r !== "A") return false;
+    if (filterStatus === "G" && r !== "G") return false;
+    if (filterStatus === "DUE" && !isDue(item.c)) return false;
+    if (filterStatus === "NOTES" && !(state.notes[item.c] || "").trim()) return false;
+    if (filterStatus === "MATH" && !item.m) return false;
+    if (q) {
+      const hay = (item.c + " " + item.t + " " + item.topicTitle + " " + (item.rp || "") + " " + (state.notes[item.c] || "")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+/* ---------- DASHBOARD ---------- */
+function renderDashboard() {
+  const maxYear = state.profile.year || 13;
+  const scopeItems = ALL_ITEMS.filter(i => i.modYear <= maxYear);
+  let g = 0, a = 0, r = 0, u = 0, due = 0;
+  scopeItems.forEach(i => {
+    const val = state.ratings[i.c] || "U";
+    if (val === "G") { g++; if (isDue(i.c)) due++; }
+    else if (val === "A") a++;
+    else if (val === "R") r++;
+    else u++;
+  });
+  const total = scopeItems.length || 1;
+  const pct = Math.round((g / total) * 100);
+  const circ = 207.35;
+  document.getElementById("overallRing").style.strokeDashoffset = circ * (1 - pct / 100);
+  document.getElementById("overallPct").textContent = pct + "%";
+  document.getElementById("overallCount").textContent = `${g} / ${scopeItems.length} Green`;
+  document.getElementById("pillG").textContent = `${g} G`;
+  document.getElementById("pillA").textContent = `${a} A`;
+  document.getElementById("pillR").textContent = `${r} R`;
+  document.getElementById("pillU").textContent = `${u} U`;
+  document.getElementById("dueSummary").textContent = due > 0 ? `${due} due for refresh` : "All Green items up to date";
+  document.getElementById("mapScopeHint").textContent = `Each dot is one granular specification statement (${scopeItems.length} in view) — auto-colours R / A / G live`;
+
+  const wk = (state.weeklyLogs || []).filter(ts => Date.now() - new Date(ts).getTime() <= 7 * 86400000).length;
+  document.getElementById("weeklyRing").style.strokeDashoffset = circ * (1 - Math.min(1, wk / WEEKLY_GOAL));
+  document.getElementById("weeklyGoalNum").textContent = `${wk}/${WEEKLY_GOAL}`;
+  document.getElementById("weeklyGoalText").textContent = wk >= WEEKLY_GOAL ? "Weekly goal achieved!" : `${WEEKLY_GOAL - wk} more reviews this week`;
+
+  const sched = EXAM_SCHEDULES[maxYear] || EXAM_SCHEDULES[13];
+  const yrDates = state.examDatesByYear[maxYear] || state.examDatesByYear[13];
+  document.getElementById("examCardTitle").textContent = sched.title;
+
+  ["P1","P2","P3"].forEach((p, idx) => {
+    const row = document.getElementById("examRow" + p);
+    const meta = sched.papers[idx];
+    if (!meta) { row.classList.add("hidden"); return; }
+    row.classList.remove("hidden");
+    document.getElementById("lbl" + p).textContent = meta.name;
+    document.getElementById("sub" + p).textContent = meta.sub;
+    const inp = document.getElementById("date" + p);
+    const val = yrDates[p] || meta.defaultDate;
+    inp.value = val;
+    const lbl = document.getElementById("cd" + p);
+    if (!val) { lbl.textContent = "—"; return; }
+    const d = Math.ceil((new Date(val + meta.time) - Date.now()) / 86400000);
+    lbl.textContent = d >= 0 ? `${d}d` : "Done";
+  });
+
+  const p2Pill = document.querySelector('#paperFilters .pill[data-paper="P2"]');
+  const p3Pill = document.querySelector('#paperFilters .pill[data-paper="P3"]');
+  if (p2Pill) p2Pill.textContent = maxYear === 12 ? "Paper 2 (S1–4)" : "Paper 2 (S5–8)";
+  if (p3Pill) p3Pill.classList.toggle("hidden", maxYear === 12);
+  if (maxYear === 12 && filterPaper === "P3") {
+    filterPaper = "ALL";
+    document.querySelectorAll("#paperFilters .pill").forEach(x => x.classList.toggle("active", x.getAttribute("data-paper") === "ALL"));
+  }
+
+  const targetItems = maxYear === 12 ? scopeItems : scopeItems.filter(i => i.p.includes("P1"));
+  const p1Left = targetItems.filter(i => (state.ratings[i.c] || "U") !== "G").length;
+  const firstDate = yrDates.P1 || sched.papers[0].defaultDate;
+  const p1Days = firstDate ? Math.ceil((new Date(firstDate + "T09:00:00") - Date.now()) / 86400000) : 0;
+  const pacingEl = document.getElementById("pacingCalc");
+  if (p1Days > 0 && p1Left > 0) {
+    pacingEl.textContent = `~${Math.ceil(p1Left / Math.max(1, p1Days / 7))} statements/week before ${maxYear === 12 ? "AS Paper 1" : "Paper 1"} (${p1Left} left).`;
+  } else if (p1Left === 0) {
+    pacingEl.textContent = `All ${maxYear === 12 ? "AS" : "Paper 1"} statements are Green!`;
+  } else {
+    pacingEl.textContent = "Update Paper 1 date to calculate weekly pacing.";
+  }
+
+  document.getElementById("yr12Btn").classList.toggle("active", maxYear === 12);
+  document.getElementById("yr13Btn").classList.toggle("active", maxYear === 13);
+  document.getElementById("mapPlantBtn").classList.toggle("active", (state.mapView || "plant") === "plant");
+  document.getElementById("mapBodyBtn").classList.toggle("active", state.mapView === "body");
+  document.getElementById("proveItToggle").checked = !!state.proveItEnabled;
+
+  const metaParts = [];
+  if (state.profile.name) metaParts.push(state.profile.name);
+  metaParts.push(`Year ${maxYear}`);
+  if (state.profile.target) metaParts.push(`Target ${state.profile.target}`);
+  document.getElementById("studentMeta").textContent = metaParts.join(" · ") + (maxYear === 12 ? " · AQA AS Biology (7401) · v3 Atomic" : " · AQA A Level Biology (7402) · v3 Atomic");
+}
+
+/* ---------- CREATIVE DUAL INTERACTIVE BIOLOGY MAP (v3 SCALED FOR 601 STATEMENTS) ---------- */
+function nodeColor(code) {
+  const r = state.ratings[code] || "U";
+  const dk = state.theme === "dark";
+  if (r === "G") return dk ? "#38d9a9" : "#099268";
+  if (r === "A") return dk ? "#fcc419" : "#e67700";
+  if (r === "R") return dk ? "#ff6b6b" : "#e03131";
+  return dk ? "#526b61" : "#b8c7c0";
+}
+
+function modItems(modId) {
+  const mod = CURRICULUM.find(m => m.id === modId);
+  if (!mod) return [];
+  const arr = [];
+  mod.topics.forEach(t => t.items.forEach(i => arr.push(i)));
+  return arr;
+}
+
+function modCounts(modId) {
+  const items = modItems(modId);
+  let g = 0, a = 0, r = 0, u = 0;
+  items.forEach(i => {
+    const v = state.ratings[i.c] || "U";
+    if (v === "G") g++; else if (v === "A") a++; else if (v === "R") r++; else u++;
+  });
+  return { total: items.length, g, a, r, u };
+}
+
+function svgSectionBadge(x, y, modId, label, locked) {
+  const dk = state.theme === "dark";
+  const c = modCounts(modId);
+  const bw = 156, bh = 32;
+  const mod = CURRICULUM.find(m => m.id === modId);
+  const accent = dk ? mod.accentDark : mod.accent;
+  const bg = dk ? "rgba(18,31,28,0.92)" : "rgba(255,255,255,0.94)";
+  const border = dk ? "#2f4e44" : "#cfe0d7";
+  const txtCol = dk ? "#e8f5ef" : "#162a21";
+  const barW = bw - 16;
+  const gW = c.total ? (c.g / c.total) * barW : 0;
+  const aW = c.total ? (c.a / c.total) * barW : 0;
+  const rW = c.total ? (c.r / c.total) * barW : 0;
+  return `<g opacity="${locked ? 0.45 : 1}">
+    <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="${bg}" stroke="${border}" stroke-width="1.2" />
+    <circle cx="${x + 10}" cy="${y + 11.5}" r="3.5" fill="${accent}" />
+    <text x="${x + 18}" y="${y + 15}" font-size="9.5" font-weight="800" fill="${txtCol}">${escapeHtml(label)}</text>
+    <text x="${x + bw - 7}" y="${y + 15}" text-anchor="end" font-size="8.8" font-weight="700" fill="${dk ? "#8fb0a2" : "#536e62"}">${locked ? "Y13" : `${c.g}/${c.total}`}</text>
+    <rect x="${x + 8}" y="${y + 22}" width="${barW}" height="4" rx="2" fill="${dk ? "#2c443c" : "#dde7e2"}" />
+    ${gW ? `<rect x="${x + 8}" y="${y + 22}" width="${gW.toFixed(1)}" height="4" rx="2" fill="${dk ? "#38d9a9" : "#099268"}" />` : ""}
+    ${aW ? `<rect x="${(x + 8 + gW).toFixed(1)}" y="${y + 22}" width="${aW.toFixed(1)}" height="4" fill="${dk ? "#fcc419" : "#e67700"}" />` : ""}
+    ${rW ? `<rect x="${(x + 8 + gW + aW).toFixed(1)}" y="${y + 22}" width="${rW.toFixed(1)}" height="4" fill="${dk ? "#ff6b6b" : "#e03131"}" />` : ""}
+  </g>`;
+}
+
+function drawNodes(items, coords, visibleSet, locked, radius = 3.5) {
+  const dk = state.theme === "dark";
+  return items.map((item, idx) => {
+    const pt = coords[idx] || [0, 0];
+    const isDim = locked || (visibleSet && !visibleSet.has(item.c));
+    const dueCls = (!locked && isDue(item.c)) ? "due" : "";
+    const strokeCol = dueCls ? (dk ? "#fcc419" : "#e67700") : (dk ? "#0b1412" : "#ffffff");
+    return `<circle class="map-node ${isDim ? "dim" : ""} ${dueCls}" data-code="${escapeHtml(item.c)}" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="${radius}" fill="${nodeColor(item.c)}" stroke="${strokeCol}" stroke-width="0.9" />`;
+  }).join("");
+}
+
+function placeGridRect(n, x, y, w, h, stagger = true) {
+  if (n <= 0) return [];
+  let best = null;
+  for (let cols = 1; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols);
+    const dx = cols > 1 ? w / (cols - (stagger && rows > 1 ? 0.5 : 1)) : w;
+    const dy = rows > 1 ? h / (rows - 1) : h;
+    const minD = (cols > 1 && rows > 1) ? Math.min(dx, dy) : (cols > 1 ? dx : dy);
+    if (!best || minD > best.minD * 1.001) best = { minD, cols, rows, dx, dy };
+  }
+  const { cols, rows, dx, dy } = best;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    const inRow = Math.min(cols, n - r * cols);
+    let px;
+    if (cols === 1) {
+      px = x + w / 2;
+    } else if (stagger && rows > 1) {
+      const stepX = w / (cols - 0.5);
+      px = x + c * stepX + (cols - inRow) * stepX * 0.5;
+      if (r % 2 === 1 && inRow === cols) px += 0.5 * stepX;
+    } else {
+      px = x + c * dx + (cols - inRow) * dx * 0.5;
+    }
+    const py = rows === 1 ? y + h / 2 : y + r * dy;
+    pts.push([px, py]);
+  }
+  return pts;
+}
+
+function placeInEllipse(n, cx, cy, rx, ry) {
+  if (n <= 0) return [];
+  if (n === 1) return [[cx, cy]];
+  const pts = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const rad = Math.sqrt((i + 0.5) / n);
+    const theta = i * golden;
+    pts.push([cx + Math.cos(theta) * rx * rad, cy + Math.sin(theta) * ry * rad]);
+  }
+  return pts;
+}
+
+function placeInStem(n, cx, yTop, yBot, halfW, cols = 4) {
+  if (n <= 0) return [];
+  const rows = Math.ceil(n / cols);
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const c = i % cols;
+    const r = Math.floor(i / cols);
+    const xFrac = cols > 1 ? -1 + (2 * c) / (cols - 1) : 0;
+    const px = cx + xFrac * halfW;
+    const py = rows > 1 ? yTop + (r / (rows - 1)) * (yBot - yTop) : (yTop + yBot) / 2;
+    pts.push([px, py]);
+  }
+  return pts;
+}
+
+function placeAlongArc(n, cx, cy, rx, ry, angStart, angEnd, bands = 2, bandGap = 14) {
+  if (n <= 0) return [];
+  const pts = [];
+  const perBand = Array.from({ length: bands }, (_, b) => Math.floor(n / bands) + (b < n % bands ? 1 : 0));
+  perBand.forEach((cnt, b) => {
+    const offset = (b - (bands - 1) / 2) * bandGap;
+    for (let i = 0; i < cnt; i++) {
+      const t = cnt > 1 ? i / (cnt - 1) : 0.5;
+      const ang = angStart + t * (angEnd - angStart);
+      pts.push([cx + Math.cos(ang) * (rx + offset), cy + Math.sin(ang) * (ry + offset)]);
+    }
+  });
+  return pts;
+}
+
+function placeDoubleHelix(n, cx, yTop, yBot, amp, turns = 3.0) {
+  if (n <= 0) return [];
+  const rungs = Math.ceil(n / 2);
+  const pts = [];
+  for (let k = 0; k < rungs; k++) {
+    const t = rungs > 1 ? k / (rungs - 1) : 0.5;
+    const y = yTop + t * (yBot - yTop);
+    let s = Math.sin(t * Math.PI * turns);
+    if (Math.abs(s) < 0.24) s = s >= 0 ? 0.24 : -0.24;
+    const dx = s * amp;
+    pts.push([cx + dx, y]);
+    if (pts.length < n) pts.push([cx - dx, y]);
+  }
+  return pts.slice(0, n);
+}
+
+function placeLeafCluster(n, cx, cy, rx, ry, angleDeg = 14) {
+  if (n <= 0) return [];
+  const pts = [];
+  const ang = (angleDeg * Math.PI) / 180;
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const rad = Math.sqrt((i + 0.5) / n);
+    const theta = i * golden;
+    const lx = Math.cos(theta) * rx * rad;
+    const ly = Math.sin(theta) * ry * rad;
+    pts.push([cx + lx * ca - ly * sa, cy + lx * sa + ly * ca]);
+  }
+  return pts;
+}
+
+function renderPlantSvg(maxYear, visibleSet) {
+  const dk = state.theme === "dark";
+  const y13Locked = maxYear === 12;
+  const soilFill = dk ? "#1e2e26" : "#dfd3c3";
+  const soilTop = dk ? "#2a4337" : "#cbe5c7";
+  const stemFill = dk ? "#25573e" : "#40a064";
+  const leafFill = dk ? "rgba(47,158,68,0.28)" : "rgba(64,192,87,0.24)";
+  const leafStroke = dk ? "#69db7c" : "#2f9e44";
+  const petalFill = dk ? "rgba(177,151,252,0.22)" : "rgba(121,80,242,0.16)";
+  const petalStroke = dk ? "#b197fc" : "#7048e8";
+  const shootStroke = dk ? "#f783ac" : "#c2255c";
+
+  let out = "";
+  // Sunbeams + horizon
+  out += `<circle cx="96" cy="54" r="24" fill="${dk ? "rgba(252,196,25,0.22)" : "rgba(255,212,59,0.55)"}" />`;
+  out += `<path d="M122 60 L268 106 M118 76 L246 146 M126 46 L296 76" stroke="${dk ? "rgba(252,196,25,0.16)" : "rgba(245,159,0,0.24)"}" stroke-width="2" stroke-dasharray="5 5" />`;
+  out += `<path d="M0 330 Q280 310 560 322 Q840 334 1120 318 L1120 460 L0 460 Z" fill="${soilFill}" />`;
+  out += `<path d="M0 330 Q280 310 560 322 Q840 334 1120 318 L1120 332 Q840 346 560 334 Q280 322 0 342 Z" fill="${soilTop}" />`;
+
+  // S1 Roots (left soil)
+  out += `<path d="M548 330 C515 352 430 364 310 378 M544 330 C486 380 365 398 180 402 M546 330 C450 346 270 346 84 366" stroke="${dk ? "#d0872f" : "#b45309"}" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.45" />`;
+  out += `<polygon points="44,368 56,361 68,368 68,382 56,389 44,382" fill="none" stroke="${dk ? "#f59e0b" : "#b45309"}" stroke-width="1.4" opacity="0.45"/>`;
+
+  // S7 Meadow / mycorrhizae (right soil)
+  out += `<g opacity="${y13Locked ? 0.35 : 0.72}">
+    <path d="M578 332 C660 356 800 364 1020 376 M620 358 C710 388 860 398 990 402" stroke="${dk ? "#38d9a9" : "#099268"}" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
+    <path d="M1032 324 q-3 -14 -8 -18 q6 4 8 10 q4 -12 8 -14 q-3 8 -4 16 q6 -8 10 -8 q-4 7 -6 14" stroke="${leafStroke}" fill="none" stroke-width="1.8"/>
+    <path d="M1072 324 v-12 m-9 0 c0 -8 18 -8 18 0 z" fill="${dk ? "rgba(56,217,169,0.28)" : "rgba(9,146,104,0.22)"}" stroke="${leafStroke}" stroke-width="1.3"/>
+  </g>`;
+
+  // S3 Central Stem (Xylem blue + Phloem amber)
+  out += `<path d="M524 334 L524 168 Q560 160 596 168 L596 334 Z" fill="${stemFill}" opacity="0.28" stroke="${dk ? "#4dabf7" : "#1971c2"}" stroke-width="1.6"/>`;
+  out += `<line x1="543" y1="330" x2="543" y2="172" stroke="${dk ? "#4dabf7" : "#1971c2"}" stroke-width="2.6" opacity="0.45"/>`;
+  out += `<line x1="577" y1="330" x2="577" y2="172" stroke="${dk ? "#fcc419" : "#e67700"}" stroke-width="2.6" opacity="0.45"/>`;
+
+  // S5 Sunlit Canopy Leaf (Y13, upper left)
+  out += `<g opacity="${y13Locked ? 0.32 : 1}">
+    <path d="M524 186 C450 202 308 176 236 92 C336 52 468 78 524 166 Z" fill="${leafFill}" stroke="${leafStroke}" stroke-width="2.1"/>
+    <path d="M520 176 C428 148 330 120 242 94" stroke="${leafStroke}" stroke-width="1.4" fill="none" opacity="0.55"/>
+  </g>`;
+
+  // S4 Blossom Flower (upper centre)
+  for (let i = 0; i < 6; i++) {
+    const ang = (i * 60) - 90;
+    out += `<ellipse cx="560" cy="70" rx="22" ry="38" transform="rotate(${ang} 560 105)" fill="${petalFill}" stroke="${petalStroke}" stroke-width="1.4"/>`;
+  }
+  out += `<circle cx="560" cy="105" r="22" fill="${dk ? "rgba(252,196,25,0.22)" : "rgba(250,176,5,0.34)"}" stroke="${petalStroke}" stroke-width="1.3"/>`;
+
+  // S2 Magnified Plant Cell inset (left)
+  out += `<line x1="292" y1="248" x2="524" y2="306" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.6"/>`;
+  out += `<rect x="64" y="168" width="228" height="136" rx="30" fill="${dk ? "rgba(34,184,207,0.11)" : "rgba(21,170,191,0.09)"}" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="2.8"/>`;
+  out += `<rect x="75" y="179" width="206" height="114" rx="24" fill="none" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>`;
+
+  // S6 Phototropic arching shoot (Y13, upper right)
+  out += `<g opacity="${y13Locked ? 0.32 : 1}">
+    <path d="M598 206 C640 120 856 120 896 208" fill="none" stroke="${shootStroke}" stroke-width="48" stroke-linecap="round" opacity="0.14"/>
+    <path d="M598 206 C640 120 856 120 896 208" fill="none" stroke="${shootStroke}" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.5"/>
+  </g>`;
+
+  // S8 DNA Double Helix (Y13, far right)
+  const hY1 = 72, hY2 = 310, hX = 1008, hAmp = 42, hTurns = 3.0;
+  let strandA = "", strandB = "";
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40, y = hY1 + t * (hY2 - hY1);
+    const dx = Math.sin(t * Math.PI * hTurns) * hAmp;
+    strandA += (i === 0 ? "M" : "L") + `${(hX + dx).toFixed(1)} ${y.toFixed(1)} `;
+    strandB += (i === 0 ? "M" : "L") + `${(hX - dx).toFixed(1)} ${y.toFixed(1)} `;
+    if (i % 3 === 0) {
+      out += `<line x1="${(hX + dx).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(hX - dx).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${dk ? "rgba(116,143,252,0.28)" : "rgba(54,79,199,0.2)"}" stroke-width="1.4" opacity="${y13Locked ? 0.3 : 1}"/>`;
+    }
+  }
+  out += `<g opacity="${y13Locked ? 0.3 : 0.8}">
+    <path d="${strandA}" fill="none" stroke="${dk ? "#748ffc" : "#364fc7"}" stroke-width="2.2"/>
+    <path d="${strandB}" fill="none" stroke="${dk ? "#38d9a9" : "#099268"}" stroke-width="2.2"/>
+  </g>`;
+
+  const s1 = modItems("S1"), s2 = modItems("S2"), s3 = modItems("S3"), s4 = modItems("S4");
+  const s5 = modItems("S5"), s6 = modItems("S6"), s7 = modItems("S7"), s8 = modItems("S8");
+
+  out += drawNodes(s1, placeGridRect(s1.length, 80, 342, 408, 62, true), visibleSet, false, 2.8);
+  out += drawNodes(s2, placeInEllipse(s2.length, 178, 236, 98, 56), visibleSet, false, 2.7);
+  out += drawNodes(s3, placeInStem(s3.length, 560, 178, 326, 27, 6), visibleSet, false, 2.5);
+  out += drawNodes(s4, placeInEllipse(s4.length, 560, 105, 62, 42), visibleSet, false, 2.7);
+  out += drawNodes(s5, placeLeafCluster(s5.length, 376, 122, 98, 42, 14), visibleSet, y13Locked, 2.8);
+  out += drawNodes(s6, placeAlongArc(s6.length, 748, 224, 118, 76, Math.PI * 1.06, Math.PI * 1.94, 4, 11), visibleSet, y13Locked, 2.5);
+  out += drawNodes(s7, placeGridRect(s7.length, 650, 346, 360, 52, true), visibleSet, y13Locked, 3.0);
+  out += drawNodes(s8, placeDoubleHelix(s8.length, 1008, 72, 310, 42, 3.0), visibleSet, y13Locked, 2.7);
+
+  out += svgSectionBadge(190, 418, "S1", "S1 · Molecules", false);
+  out += svgSectionBadge(100, 122, "S2", "S2 · Cells", false);
+  out += svgSectionBadge(612, 268, "S3", "S3 · Exchange", false);
+  out += svgSectionBadge(482, 10, "S4", "S4 · Genetics", false);
+  out += svgSectionBadge(256, 16, "S5", "S5 · Energy", y13Locked);
+  out += svgSectionBadge(692, 68, "S6", "S6 · Responses", y13Locked);
+  out += svgSectionBadge(765, 418, "S7", "S7 · Ecosystems", y13Locked);
+  out += svgSectionBadge(930, 18, "S8", "S8 · Gene Expr.", y13Locked);
+  return out;
+}
+
+function renderHumanSvg(maxYear, visibleSet) {
+  const dk = state.theme === "dark";
+  const y13Locked = maxYear === 12;
+  const bodyFill = dk ? "rgba(56,217,169,0.08)" : "rgba(18,80,60,0.06)";
+  const bodyStroke = dk ? "#426e5e" : "#8ab5a2";
+
+  let out = "";
+  // S7 Biosphere Arc around lower figure
+  out += `<path d="M368 332 Q560 448 752 332" fill="none" stroke="${dk ? "#38d9a9" : "#099268"}" stroke-width="2.4" stroke-dasharray="6 6" opacity="${y13Locked ? 0.25 : 0.55}"/>`;
+
+  // Human Silhouette centred at x=560
+  out += `<g fill="${bodyFill}" stroke="${bodyStroke}" stroke-width="2" stroke-linejoin="round">
+    <circle cx="560" cy="70" r="28"/>
+    <path d="M548 98 L548 116 L494 128 Q472 138 460 182 L442 246 L460 252 L484 190 L504 160 L506 270 L492 382 L524 386 L552 288 L568 288 L596 386 L628 382 L614 270 L616 160 L636 190 L660 252 L678 246 L660 182 Q648 138 626 128 L572 116 L572 98 Z"/>
+  </g>`;
+
+  // S6 Brain + Spinal Cord + Kidneys
+  out += `<g opacity="${y13Locked ? 0.32 : 0.8}">
+    <ellipse cx="560" cy="64" rx="19" ry="14" fill="${dk ? "rgba(247,131,172,0.28)" : "rgba(194,37,92,0.2)"}" stroke="${dk ? "#f783ac" : "#c2255c"}" stroke-width="1.4"/>
+    <line x1="560" y1="78" x2="560" y2="254" stroke="${dk ? "#f783ac" : "#c2255c"}" stroke-width="2" stroke-dasharray="3 3"/>
+    <ellipse cx="536" cy="242" rx="9" ry="13" fill="${dk ? "rgba(247,131,172,0.32)" : "rgba(194,37,92,0.24)"}" />
+    <ellipse cx="584" cy="242" rx="9" ry="13" fill="${dk ? "rgba(247,131,172,0.32)" : "rgba(194,37,92,0.24)"}" />
+    <line x1="514" y1="100" x2="542" y2="68" stroke="${dk ? "#f783ac" : "#c2255c"}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.7"/>
+  </g>`;
+
+  // S3 Chest Lungs & Heart
+  out += `<ellipse cx="534" cy="178" rx="22" ry="34" fill="${dk ? "rgba(77,171,247,0.2)" : "rgba(25,113,194,0.14)"}" stroke="${dk ? "#4dabf7" : "#1971c2"}" stroke-width="1.3"/>`;
+  out += `<ellipse cx="586" cy="178" rx="22" ry="34" fill="${dk ? "rgba(77,171,247,0.2)" : "rgba(25,113,194,0.14)"}" stroke="${dk ? "#4dabf7" : "#1971c2"}" stroke-width="1.3"/>`;
+  out += `<path d="M560 198 c-9 -7 -13 -16 -7 -22 c3 -3 7 0 7 3 c0 -3 4 -6 7 -3 c6 6 2 15 -7 22 z" fill="${dk ? "rgba(255,107,107,0.45)" : "rgba(224,49,49,0.38)"}"/>`;
+
+  // S1 Digestive core + molecular panel
+  out += `<path d="M522 222 Q560 212 598 226 Q592 246 562 244 Q532 250 522 236 Z" fill="${dk ? "rgba(245,158,11,0.22)" : "rgba(180,83,9,0.16)"}" stroke="${dk ? "#f59e0b" : "#b45309"}" stroke-width="1.2"/>`;
+  out += `<line x1="358" y1="312" x2="522" y2="236" stroke="${dk ? "#f59e0b" : "#b45309"}" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55"/>`;
+  out += `<rect x="54" y="268" width="304" height="100" rx="22" fill="${dk ? "rgba(245,158,11,0.1)" : "rgba(217,119,6,0.08)"}" stroke="${dk ? "#f59e0b" : "#b45309"}" stroke-width="1.6"/>`;
+
+  // S2 Immune/Blood Cell Loupe (upper left)
+  out += `<line x1="250" y1="158" x2="522" y2="174" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.55"/>`;
+  out += `<circle cx="174" cy="162" r="76" fill="${dk ? "rgba(34,184,207,0.1)" : "rgba(21,170,191,0.08)"}" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="2.4"/>`;
+
+  // S4 Pelvis chromosome ring (lower right)
+  out += `<line x1="590" y1="274" x2="722" y2="310" stroke="${dk ? "#b197fc" : "#7048e8"}" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.6"/>`;
+  out += `<ellipse cx="818" cy="314" rx="98" ry="50" fill="${dk ? "rgba(177,151,252,0.1)" : "rgba(112,72,232,0.08)"}" stroke="${dk ? "#b197fc" : "#7048e8"}" stroke-width="1.7"/>`;
+  out += `<path d="M550 264 L570 284 M570 264 L550 284" stroke="${dk ? "#b197fc" : "#7048e8"}" stroke-width="2.8" stroke-linecap="round"/>`;
+
+  // S5 Mitochondrion cutaway (right mid, Y13)
+  out += `<g opacity="${y13Locked ? 0.3 : 1}">
+    <line x1="650" y1="196" x2="710" y2="194" stroke="${dk ? "#69db7c" : "#2f9e44"}" stroke-width="1.3" stroke-dasharray="4 4"/>
+    <ellipse cx="810" cy="194" rx="100" ry="48" fill="${dk ? "rgba(105,219,124,0.13)" : "rgba(47,158,68,0.1)"}" stroke="${dk ? "#69db7c" : "#2f9e44"}" stroke-width="2.3"/>
+    <path d="M735 194 Q752 162 768 194 T802 194 T836 194 T876 194" fill="none" stroke="${dk ? "#69db7c" : "#2f9e44"}" stroke-width="1.6" opacity="0.48"/>
+  </g>`;
+
+  // S8 DNA Double Helix (far right, Y13)
+  const hY1 = 72, hY2 = 310, hX = 1014, hAmp = 42, hTurns = 3.0;
+  let strandA = "", strandB = "";
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40, y = hY1 + t * (hY2 - hY1);
+    const dx = Math.sin(t * Math.PI * hTurns) * hAmp;
+    strandA += (i === 0 ? "M" : "L") + `${(hX + dx).toFixed(1)} ${y.toFixed(1)} `;
+    strandB += (i === 0 ? "M" : "L") + `${(hX - dx).toFixed(1)} ${y.toFixed(1)} `;
+    if (i % 3 === 0) out += `<line x1="${(hX + dx).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(hX - dx).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${dk ? "rgba(116,143,252,0.28)" : "rgba(54,79,199,0.2)"}" stroke-width="1.4" opacity="${y13Locked ? 0.3 : 1}"/>`;
+  }
+  out += `<g opacity="${y13Locked ? 0.3 : 0.8}"><path d="${strandA}" fill="none" stroke="${dk ? "#748ffc" : "#364fc7"}" stroke-width="2.2"/><path d="${strandB}" fill="none" stroke="${dk ? "#38d9a9" : "#099268"}" stroke-width="2.2"/></g>`;
+
+  // S6 Neural branch panel (top centre-left)
+  out += `<g opacity="${y13Locked ? 0.32 : 1}">
+    <rect x="288" y="56" width="226" height="90" rx="20" fill="${dk ? "rgba(247,131,172,0.1)" : "rgba(194,37,92,0.07)"}" stroke="${dk ? "#f783ac" : "#c2255c"}" stroke-width="1.6" stroke-dasharray="5 3"/>
+  </g>`;
+
+  const s1 = modItems("S1"), s2 = modItems("S2"), s3 = modItems("S3"), s4 = modItems("S4");
+  const s5 = modItems("S5"), s6 = modItems("S6"), s7 = modItems("S7"), s8 = modItems("S8");
+
+  out += drawNodes(s1, placeGridRect(s1.length, 70, 280, 272, 76, true), visibleSet, false, 2.7);
+  out += drawNodes(s2, placeInEllipse(s2.length, 174, 162, 68, 56), visibleSet, false, 2.6);
+  out += drawNodes(s3, placeInEllipse(s3.length, 560, 178, 45, 38), visibleSet, false, 2.3);
+  out += drawNodes(s4, placeInEllipse(s4.length, 818, 314, 86, 42), visibleSet, false, 2.7);
+  out += drawNodes(s5, placeInEllipse(s5.length, 810, 194, 88, 40), visibleSet, y13Locked, 2.8);
+  out += drawNodes(s6, placeGridRect(s6.length, 302, 66, 198, 70, true), visibleSet, y13Locked, 2.6);
+  out += drawNodes(s7, placeAlongArc(s7.length, 560, 152, 265, 240, Math.PI * 0.29, Math.PI * 0.71, 2, 16), visibleSet, y13Locked, 3.0);
+  out += drawNodes(s8, placeDoubleHelix(s8.length, 1014, 72, 310, 42, 3.0), visibleSet, y13Locked, 2.7);
+
+  out += svgSectionBadge(128, 376, "S1", "S1 · Molecules", false);
+  out += svgSectionBadge(96, 44, "S2", "S2 · Cells", false);
+  out += svgSectionBadge(596, 52, "S3", "S3 · Exchange", false);
+  out += svgSectionBadge(740, 374, "S4", "S4 · Genetics", false);
+  out += svgSectionBadge(732, 98, "S5", "S5 · Energy", y13Locked);
+  out += svgSectionBadge(316, 12, "S6", "S6 · Responses", y13Locked);
+  out += svgSectionBadge(482, 418, "S7", "S7 · Ecosystems", y13Locked);
+  out += svgSectionBadge(936, 18, "S8", "S8 · Gene Expr.", y13Locked);
+  return out;
+}
+
+function renderMap() {
+  const svg = document.getElementById("bioMapSvg");
+  const maxYear = state.profile.year || 13;
+  const isFiltered = Boolean(searchQuery.trim()) || filterStatus !== "ALL" || filterPaper !== "ALL";
+  const visibleSet = isFiltered ? new Set(getVisibleItems().map(i => i.c)) : null;
+
+  svg.innerHTML = (state.mapView === "body")
+    ? renderHumanSvg(maxYear, visibleSet)
+    : renderPlantSvg(maxYear, visibleSet);
+
+  const tooltip = document.getElementById("mapTooltip");
+  svg.querySelectorAll(".map-node").forEach(node => {
+    const code = node.getAttribute("data-code");
+    const item = ITEM_MAP[code];
+    if (!item) return;
+    node.addEventListener("mouseenter", (e) => {
+      if (window.matchMedia("(pointer: coarse)").matches) return;
+      const r = state.ratings[code] || "U";
+      const rLbl = r === "G" ? (isDue(code) ? "Green (Due!)" : "Green") : r === "A" ? "Amber" : r === "R" ? "Red" : "Unrated";
+      tooltip.innerHTML = `<strong>${escapeHtml(item.c)}</strong> · ${escapeHtml(item.modShort)} · <em>${rLbl}</em><br/>${escapeHtml(item.t)}`;
+      tooltip.classList.remove("hidden");
+      tooltip.style.left = Math.min(window.innerWidth - 325, e.clientX + 14) + "px";
+      tooltip.style.top = Math.min(window.innerHeight - 115, e.clientY + 14) + "px";
+    });
+    node.addEventListener("mouseleave", () => tooltip.classList.add("hidden"));
+    node.addEventListener("click", () => {
+      if (item.modYear > maxYear) {
+        showToast("Switch to Y13 (S1–8) to rate A Level-only sections.");
+        return;
+      }
+      openPreviewSheet(code);
+    });
+  });
+}
+
+function openPreviewSheet(code) {
+  const item = ITEM_MAP[code];
+  if (!item) return;
+  const r = state.ratings[code] || "U";
+  const sheet = document.getElementById("previewSheet");
+  sheet.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div>
+        <span class="stmt-code">${escapeHtml(item.c)}</span>
+        ${item.rp ? `<span class="tag rp">${escapeHtml(item.rp)}</span>` : ""}
+        <span style="font-size:0.75rem;color:var(--text-muted);margin-left:4px;">${escapeHtml(item.topicTitle)}</span>
+      </div>
+      <button class="btn btn-sm" id="closeSheet">&times;</button>
+    </div>
+    <p style="margin:8px 0 6px;font-size:0.86rem;">${escapeHtml(item.t)}</p>
+    ${renderRevisionLinksBar(item.topicTitle, item.t)}
+    <div style="height:8px;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;">
+        <button class="rag-btn r ${r==="R"?"active":""}" data-sr="R">R</button>
+        <button class="rag-btn a ${r==="A"?"active":""}" data-sr="A">A</button>
+        <button class="rag-btn g ${r==="G"?"active":""}" data-sr="G">G</button>
+      </div>
+      <button class="btn btn-primary btn-sm" id="jumpTopic">Open in Section →</button>
+    </div>
+  `;
+  sheet.classList.remove("hidden");
+  document.getElementById("closeSheet").onclick = () => sheet.classList.add("hidden");
+  sheet.querySelectorAll("[data-sr]").forEach(btn => {
+    btn.onclick = () => {
+      const target = btn.getAttribute("data-sr");
+      const willProve = target === "G" && state.proveItEnabled && (state.ratings[code] !== "G" || isDue(code));
+      handleRateClick(code, target);
+      if (willProve) sheet.classList.add("hidden");
+      else openPreviewSheet(code);
+    };
+  });
+  document.getElementById("jumpTopic").onclick = () => {
+    sheet.classList.add("hidden");
+    expandedModules.add(item.modId);
+    expandedTopics.add(item.topicId);
+    renderCurriculum();
+    const row = document.querySelector(`.stmt-row[data-code="${cssEsc(code)}"]`);
+    if (row) {
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      row.focus();
+      row.classList.add("highlight");
+      setTimeout(() => row.classList.remove("highlight"), 1900);
+    }
+  };
+}
+
+/* ---------- RENDER CURRICULUM ACCORDIONS ---------- */
+function renderCurriculum() {
+  const container = document.getElementById("curriculumList");
+  const visible = getVisibleItems();
+  const visibleSet = new Set(visible.map(i => i.c));
+  const maxYear = state.profile.year || 13;
+  const forceOpen = Boolean(searchQuery.trim()) || filterStatus !== "ALL" || filterPaper !== "ALL";
+
+  let html = "";
+  CURRICULUM.filter(m => m.year <= maxYear).forEach(mod => {
+    const shownItems = [];
+    mod.topics.forEach(t => t.items.forEach(i => { if (visibleSet.has(i.c)) shownItems.push(i); }));
+    if (shownItems.length === 0) return;
+
+    const allMod = modItems(mod.id);
+    const c = modCounts(mod.id);
+    const gPct = allMod.length ? (c.g / allMod.length) * 100 : 0;
+    const aPct = allMod.length ? (c.a / allMod.length) * 100 : 0;
+    const rPct = allMod.length ? (c.r / allMod.length) * 100 : 0;
+    const isOpen = forceOpen || expandedModules.has(mod.id);
+    const accent = state.theme === "dark" ? mod.accentDark : mod.accent;
+
+    html += `<div class="module-card" style="--mod-accent:${accent}">
+      <div class="module-head" data-mod="${mod.id}">
+        <div>
+          <div class="mod-title">${escapeHtml(mod.code)}: ${escapeHtml(mod.title)}</div>
+          <div class="mod-meta">${shownItems.length} shown · ${c.g}/${allMod.length} Green (${Math.round(gPct)}%) · ${c.a} Amber · ${c.r} Red</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="progress-bar" title="R/A/G breakdown">
+            <span style="width:${gPct}%;background:var(--green);"></span>
+            <span style="width:${aPct}%;background:var(--amber);"></span>
+            <span style="width:${rPct}%;background:var(--red);"></span>
+          </div>
+          <button class="btn btn-sm" onclick="event.stopPropagation();openFlashcards('${mod.id}')">Test Section</button>
+          <span style="font-size:0.8rem;color:var(--text-muted);">${isOpen ? "▾" : "▸"}</span>
+        </div>
+      </div>`;
+
+    if (isOpen) {
+      mod.topics.forEach(topic => {
+        const tItems = topic.items.filter(i => visibleSet.has(i.c));
+        if (tItems.length === 0) return;
+        const tAll = topic.items.length || 1;
+        let tg = 0, ta = 0, tr = 0;
+        topic.items.forEach(i => {
+          const rv = state.ratings[i.c] || "U";
+          if (rv === "G") tg++; else if (rv === "A") ta++; else if (rv === "R") tr++;
+        });
+        const tOpen = forceOpen || expandedTopics.has(topic.id);
+        const ddId = "revdd_" + topic.id.replace(/[^a-zA-Z0-9]/g, "_");
+        const topicLinks = getRevisionLinksForQuery(topic.title);
+        html += `<div class="topic-block">
+          <div class="topic-head" data-topic="${topic.id}">
+            <span>${escapeHtml(topic.title)} <span style="color:var(--text-muted);font-weight:500;">(${tItems.length})</span></span>
+            <div class="topic-right">
+              <span class="topic-prog" title="Sub-topic R/A/G progress">
+                <span>${tg}/${topic.items.length} G</span>
+                <span class="topic-bar">
+                  <span style="width:${(tg/tAll)*100}%;background:var(--green);"></span>
+                  <span style="width:${(ta/tAll)*100}%;background:var(--amber);"></span>
+                  <span style="width:${(tr/tAll)*100}%;background:var(--red);"></span>
+                </span>
+              </span>
+              <div class="rev-dropdown" id="${ddId}" onclick="event.stopPropagation()">
+                <button class="btn btn-sm" onclick="toggleRevDropdown(event, '${ddId}')">Revise Topic ▾</button>
+                <div class="rev-menu">
+                  ${topicLinks.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer"><span>${l.label}</span><span>↗</span></a>`).join("")}
+                </div>
+              </div>
+              <span>${tOpen ? "▾" : "▸"}</span>
+            </div>
+          </div>`;
+        if (tOpen) {
+          tItems.forEach(item => {
+            const r = state.ratings[item.c] || "U";
+            const note = state.notes[item.c] || "";
+            const due = isDue(item.c);
+            html += `<div class="stmt-row" tabindex="0" data-code="${escapeHtml(item.c)}">
+              <div class="stmt-main">
+                <div>
+                  <span class="stmt-code">${escapeHtml(item.c)}</span>
+                  ${item.rp ? `<span class="tag rp">${escapeHtml(item.rp)}</span>` : ""}
+                  ${item.m ? `<span class="tag math">Maths</span>` : ""}
+                  ${due ? `<span class="tag due">Due for Refresh</span>` : ""}
+                </div>
+                <div class="stmt-text">${escapeHtml(item.t)}</div>
+                ${renderRevisionLinksBar(topic.title, item.t)}
+                ${note && openNoteCode !== item.c ? `<div class="stmt-note-preview">Note: ${escapeHtml(note.slice(0, 120))}${note.length > 120 ? "…" : ""}</div>` : ""}
+                ${openNoteCode === item.c ? `
+                  <div class="note-editor">
+                    <textarea data-note-for="${escapeHtml(item.c)}" placeholder="Key definitions, mark-scheme phrases, exam trap, or diagram cue...">${escapeHtml(note)}</textarea>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-primary btn-sm" data-save-note="${escapeHtml(item.c)}">Save Note</button>
+                      <button class="btn btn-sm" data-cancel-note>Close</button>
+                    </div>
+                  </div>` : ""}
+              </div>
+              <div class="stmt-controls">
+                <button class="rag-btn r ${r==="R"?"active":""}" title="Red (R)" data-rate="R" data-code="${escapeHtml(item.c)}">R</button>
+                <button class="rag-btn a ${r==="A"?"active":""}" title="Amber (A)" data-rate="A" data-code="${escapeHtml(item.c)}">A</button>
+                <button class="rag-btn g ${r==="G"?"active":""}" title="Green (G)" data-rate="G" data-code="${escapeHtml(item.c)}">G</button>
+                <button class="note-btn" data-edit-note="${escapeHtml(item.c)}">${note ? "Edit Note" : "Note"}</button>
+              </div>
+            </div>`;
+          });
+        }
+        html += `</div>`;
+      });
+    }
+    html += `</div>`;
+  });
+
+  if (!html) {
+    html = `<div class="card" style="text-align:center;padding:30px;color:var(--text-muted);">No specification statements match your current filters.</div>`;
+  }
+  container.innerHTML = html;
+
+  container.querySelectorAll(".module-head").forEach(el => {
+    el.onclick = () => {
+      const id = el.getAttribute("data-mod");
+      expandedModules.has(id) ? expandedModules.delete(id) : expandedModules.add(id);
+      renderCurriculum();
+    };
+  });
+  container.querySelectorAll(".topic-head").forEach(el => {
+    el.onclick = () => {
+      const id = el.getAttribute("data-topic");
+      expandedTopics.has(id) ? expandedTopics.delete(id) : expandedTopics.add(id);
+      renderCurriculum();
+    };
+  });
+  container.querySelectorAll("[data-rate]").forEach(btn => {
+    btn.onclick = () => handleRateClick(btn.getAttribute("data-code"), btn.getAttribute("data-rate"));
+  });
+  container.querySelectorAll("[data-edit-note]").forEach(btn => {
+    btn.onclick = () => {
+      const c = btn.getAttribute("data-edit-note");
+      openNoteCode = openNoteCode === c ? null : c;
+      renderCurriculum();
+    };
+  });
+  container.querySelectorAll("[data-save-note]").forEach(btn => {
+    btn.onclick = () => {
+      const c = btn.getAttribute("data-save-note");
+      const ta = container.querySelector(`textarea[data-note-for="${cssEsc(c)}"]`);
+      state.notes[c] = ta ? ta.value.trim() : "";
+      openNoteCode = null;
+      saveState(true);
+      renderAll();
+      showToast(`Note saved for ${c}`);
+    };
+  });
+  container.querySelectorAll("[data-cancel-note]").forEach(btn => {
+    btn.onclick = () => { openNoteCode = null; renderCurriculum(); };
+  });
+
+  container.querySelectorAll(".stmt-row").forEach(row => {
+    row.addEventListener("keydown", (e) => {
+      if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+      const code = row.getAttribute("data-code");
+      const k = e.key.toLowerCase();
+      if (k === "r" || k === "1") { e.preventDefault(); handleRateClick(code, "R"); }
+      else if (k === "a" || k === "2") { e.preventDefault(); handleRateClick(code, "A"); }
+      else if (k === "g" || k === "3") { e.preventDefault(); handleRateClick(code, "G"); }
+      else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const rows = Array.from(container.querySelectorAll(".stmt-row"));
+        const next = rows[rows.indexOf(row) + (e.key === "ArrowDown" ? 1 : -1)];
+        if (next) next.focus();
+      }
+    });
+  });
+}
+
+function renderAll() {
+  applyTheme();
+  renderDashboard();
+  renderMap();
+  renderCurriculum();
+  updateExportBadge();
+}
+
+/* ---------- TEST YOURSELF FLASHCARDS ---------- */
+function openFlashcards(modFilter = null) {
+  const maxYear = state.profile.year || 13;
+  const pool = ALL_ITEMS.filter(i => i.modYear <= maxYear && (!modFilter || i.modId === modFilter));
+  const priority = pool.filter(i => {
+    const r = state.ratings[i.c] || "U";
+    return r === "R" || r === "A" || isDue(i.c);
+  });
+  const deck = priority.length ? priority : pool.slice(0, 20);
+  let idx = 0;
+
+  function renderCard() {
+    const item = deck[idx];
+    const note = state.notes[item.c] || "";
+    const onKey = (e) => {
+      if (["INPUT","TEXTAREA"].includes(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (k === " ") { e.preventDefault(); document.getElementById("fcRevealBox")?.classList.toggle("hidden"); }
+      else if (k === "1" || k === "r") { setRatingDirect(item.c, "R"); next(); }
+      else if (k === "2" || k === "a") { setRatingDirect(item.c, "A"); next(); }
+      else if (k === "3" || k === "g") { setRatingDirect(item.c, "G", null, isDue(item.c)); next(); }
+      else if (e.key === "ArrowRight") next();
+    };
+    openModal(`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;">Test Yourself — Flashcards</h2>
+        <span style="font-size:0.8rem;color:var(--text-muted);">${idx + 1} / ${deck.length}</span>
+      </div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:16px;min-height:130px;">
+        <div style="margin-bottom:6px;"><span class="stmt-code">${escapeHtml(item.c)}</span> ${item.rp ? `<span class="tag rp">${escapeHtml(item.rp)}</span>` : ""} <span style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(item.topicTitle)}</span></div>
+        <div style="font-size:0.96rem;font-weight:600;">${escapeHtml(item.t)}</div>
+        <div id="fcRevealBox" class="hidden" style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.84rem;white-space:pre-wrap;">${note ? escapeHtml(note) : "<em>No saved note yet. Try recalling key mark-scheme terms, sequence of steps, and any equation out loud!</em>"}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-sm" id="fcReveal">Reveal My Note (Space)</button>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-red btn-sm" id="fcR">R (1)</button>
+          <button class="btn btn-amber btn-sm" id="fcA">A (2)</button>
+          <button class="btn btn-green btn-sm" id="fcG">G (3)</button>
+          <button class="btn btn-sm" id="fcNext">Next →</button>
+        </div>
+      </div>
+      <div class="modal-actions"><button class="btn btn-sm" onclick="closeModal()">Exit Flashcards</button></div>
+    `, onKey);
+    document.getElementById("fcReveal").onclick = () => document.getElementById("fcRevealBox").classList.toggle("hidden");
+    const next = () => { idx = (idx + 1) % deck.length; renderCard(); };
+    document.getElementById("fcR").onclick = () => { setRatingDirect(item.c, "R"); next(); };
+    document.getElementById("fcA").onclick = () => { setRatingDirect(item.c, "A"); next(); };
+    document.getElementById("fcG").onclick = () => { setRatingDirect(item.c, "G", null, isDue(item.c)); next(); };
+    document.getElementById("fcNext").onclick = next;
+  }
+  renderCard();
+}
+
+/* ---------- FOCUS SPRINT TIMER ---------- */
+function playChime() {
+  if (sprintMuted) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = "sine"; osc.frequency.value = 528;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.6);
+  } catch (e) {}
+}
+
+function openFocusSprint() {
+  const maxYear = state.profile.year || 13;
+  const pool = ALL_ITEMS.filter(i => i.modYear <= maxYear);
+  const picks = [
+    ...pool.filter(i => state.ratings[i.c] === "R"),
+    ...pool.filter(i => isDue(i.c)),
+    ...pool.filter(i => state.ratings[i.c] === "A"),
+    ...pool.filter(i => !state.ratings[i.c])
+  ].slice(0, 5);
+  const tackled = new Set();
+  sprintSecondsLeft = 20 * 60;
+  let running = false;
+  const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+
+  openModal(`
+    <h2>Focus Sprint</h2>
+    <p>5 high-priority Biology statements pulled from your Red, Due, and Amber items.</p>
+    <div class="sprint-timer" id="sprintClock">${fmt(sprintSecondsLeft)}</div>
+    <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="btn btn-sm" data-preset="10">10 min</button>
+      <button class="btn btn-sm" data-preset="20">20 min</button>
+      <button class="btn btn-sm" data-preset="30">30 min</button>
+      <button class="btn btn-primary btn-sm" id="sprintStart">Start</button>
+      <button class="btn btn-sm" id="sprintReset">Reset</button>
+      <button class="btn btn-sm" id="sprintMute">${sprintMuted ? "Unmute" : "Mute"}</button>
+    </div>
+    <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;" id="sprintProgLabel">0 / ${picks.length} tackled</div>
+    <div style="height:7px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-bottom:12px;"><div id="sprintProgBar" style="height:100%;width:0%;background:var(--green);transition:0.2s;"></div></div>
+    <div style="display:grid;gap:7px;">
+      ${picks.map(p => `
+        <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:9px;background:var(--surface-2);font-size:0.83rem;">
+          <input type="checkbox" data-tackled="${escapeHtml(p.c)}" style="margin-top:3px;" />
+          <div style="flex:1;min-width:0;">
+            <div><span class="stmt-code">${escapeHtml(p.c)}</span> ${escapeHtml(p.t)}</div>
+            ${renderRevisionLinksBar(p.topicTitle, p.t)}
+          </div>
+        </div>`).join("")}
+    </div>
+    <div style="margin-top:12px;font-size:0.78rem;color:var(--text-muted);">
+      <strong>Recommended AQA Biology Hubs:</strong>
+      <a href="https://www.physicsandmathstutor.com/biology-revision/a-level-aqa/" target="_blank" rel="noopener">PMT AQA Biology</a> ·
+      <a href="https://www.savemyexams.com/a-level/biology/aqa/" target="_blank" rel="noopener">Save My Exams</a> ·
+      <a href="https://www.aqa.org.uk/subjects/biology" target="_blank" rel="noopener">AQA Biology</a>
+    </div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal()">Close Sprint</button></div>
+  `);
+  const clock = document.getElementById("sprintClock");
+  const startBtn = document.getElementById("sprintStart");
+  startBtn.onclick = () => {
+    if (running) {
+      running = false; clearInterval(sprintTimerId); sprintTimerId = null; startBtn.textContent = "Start";
+    } else {
+      running = true; startBtn.textContent = "Pause";
+      sprintTimerId = setInterval(() => {
+        sprintSecondsLeft--;
+        clock.textContent = fmt(Math.max(0, sprintSecondsLeft));
+        if (sprintSecondsLeft <= 0) {
+          clearInterval(sprintTimerId); sprintTimerId = null; running = false; startBtn.textContent = "Start";
+          playChime(); showToast("Focus Sprint complete!");
+        }
+      }, 1000);
+    }
+  };
+  document.getElementById("sprintReset").onclick = () => {
+    if (sprintTimerId) { clearInterval(sprintTimerId); sprintTimerId = null; }
+    running = false; startBtn.textContent = "Start";
+    sprintSecondsLeft = 20 * 60; clock.textContent = fmt(sprintSecondsLeft);
+  };
+  document.getElementById("sprintMute").onclick = (e) => {
+    sprintMuted = !sprintMuted; e.target.textContent = sprintMuted ? "Unmute" : "Mute";
+  };
+  document.querySelectorAll("[data-preset]").forEach(b => {
+    b.onclick = () => { sprintSecondsLeft = parseInt(b.getAttribute("data-preset"), 10) * 60; clock.textContent = fmt(sprintSecondsLeft); };
+  });
+  document.querySelectorAll("[data-tackled]").forEach(cb => {
+    cb.onchange = () => {
+      const c = cb.getAttribute("data-tackled");
+      cb.checked ? tackled.add(c) : tackled.delete(c);
+      document.getElementById("sprintProgLabel").textContent = `${tackled.size} / ${picks.length} tackled`;
+      document.getElementById("sprintProgBar").style.width = `${(tackled.size / Math.max(1, picks.length)) * 100}%`;
+    };
+  });
+}
+
+/* ---------- REFERENCE DRAWERS ---------- */
+function openDrawer(title, bodyHtml) {
+  document.getElementById("drawerTitle").textContent = title;
+  document.getElementById("drawerBody").innerHTML = bodyHtml;
+  document.getElementById("drawerBackdrop").classList.remove("hidden");
+  document.getElementById("drawer").classList.remove("hidden");
+}
+function closeDrawer() {
+  document.getElementById("drawerBackdrop").classList.add("hidden");
+  document.getElementById("drawer").classList.add("hidden");
+}
+
+function openMathsDrawer() {
+  openDrawer("AQA Biology Maths, Equations & Statistics", `
+    <input type="search" id="mathsSearch" class="search-input" style="width:100%;max-width:none;margin-bottom:10px;" placeholder="Search formula or stat test (e.g. Hardy, chi, PCR, diversity)..." />
+    <div id="mathsResults"></div>
+    <h3 style="margin:14px 0 6px;font-size:0.92rem;">Units, Prefixes &amp; Statistical Thresholds</h3>
+    <table class="ref-table">
+      <thead><tr><th>Term</th><th>Symbol</th><th>Conversion / Meaning</th></tr></thead>
+      <tbody>${UNITS_DATA.map(u => `<tr><td>${escapeHtml(u[0])}</td><td><strong>${escapeHtml(u[1])}</strong></td><td>${escapeHtml(u[2])}</td></tr>`).join("")}</tbody>
+    </table>
+  `);
+  const renderList = (q = "") => {
+    const ql = q.trim().toLowerCase();
+    const list = MATHS_DATA.filter(f => !ql || (f.mod + " " + f.topic + " " + f.eq).toLowerCase().includes(ql));
+    document.getElementById("mathsResults").innerHTML = list.map(f => `
+      <div class="formula-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <strong>${escapeHtml(f.mod)} · ${escapeHtml(f.topic)}</strong>
+          <span class="${f.memo ? "pill-mem" : "pill-given"}">${f.memo ? "Learn / Recall" : "Formula Given in Exam"}</span>
+        </div>
+        <div class="eq">${escapeHtml(f.eq)}</div>
+      </div>`).join("") || `<p style="color:var(--text-muted);">No matching equations or tests.</p>`;
+  };
+  renderList();
+  document.getElementById("mathsSearch").oninput = (e) => renderList(e.target.value);
+}
+
+function openRPsDrawer() {
+  openDrawer("AQA Required Practicals (RP1–12) & Evaluation Skills", `
+    <h3 style="margin:0 0 6px;font-size:0.92rem;">Experimental Evaluation Toolkit</h3>
+    <ul style="padding-left:18px;margin:0 0 12px;">
+      <li><strong>Controls:</strong> state exact control variables and <em>how</em> each is kept constant (e.g. thermostatically controlled water bath, buffer).</li>
+      <li><strong>Control experiment:</strong> explain a valid comparison (e.g. boiled enzyme or water instead of antimicrobial disc).</li>
+      <li><strong>Precision vs Accuracy:</strong> repeatable/consistent measurements vs closeness to the true value.</li>
+      <li><strong>Calibration curves:</strong> measure known serial dilutions first, plot absorbance / % mass change, interpolate the unknown cleanly.</li>
+      <li><strong>Errors:</strong> identify parallax/end-point subjectivity/heat loss; link to specific apparatus improvements (e.g. colorimeter, digital thermometer).</li>
+    </ul>
+    <h3 style="margin:10px 0 6px;font-size:0.92rem;">Required Practicals 1–12 (AQA 7401 / 7402)</h3>
+    <table class="ref-table">
+      <thead><tr><th>RP</th><th>Spec</th><th>Investigation</th><th>Key Apparatus / Skills</th></tr></thead>
+      <tbody>${RP_DATA.map(p => `<tr><td><strong>${p[0]}</strong></td><td>${escapeHtml(p[1])}</td><td>${escapeHtml(p[2])}</td><td>${escapeHtml(p[3])}</td></tr>`).join("")}</tbody>
+    </table>
+  `);
+}
+
+function openCommandsDrawer() {
+  openDrawer("AQA Command Words & 25-Mark Essay Guide", `
+    <table class="ref-table">
+      <thead><tr><th>Command Word</th><th>What AQA Examiners Expect</th></tr></thead>
+      <tbody>${COMMAND_WORDS.map(w => `<tr><td><strong>${escapeHtml(w[0])}</strong></td><td>${escapeHtml(w[1])}</td></tr>`).join("")}</tbody>
+    </table>
+    <h3 style="margin:12px 0 6px;font-size:0.92rem;">Paper 3: 25-Mark Synoptic Essay Checklist</h3>
+    <ul style="padding-left:18px;margin:0;">
+      <li>Spend <strong>5 minutes planning</strong> 4–5 distinct paragraphs linking topics from <strong>across Sections 1–8</strong>.</li>
+      <li>Link every paragraph directly back to the <strong>exact wording of the essay title</strong> (e.g. "importance of…").</li>
+      <li>Aim for accurate, detailed <strong>A-level terminology</strong> (not GCSE prose) in every paragraph — breadth + depth unlocks 16–25 marks.</li>
+      <li>Include concise, relevant <strong>extra-curricular / beyond-spec examples</strong> (1–2 sentences) only where strongly linked to reach top-band marks.</li>
+      <li>Check Paper 3 structure: 38 marks structured/practical + 15 marks critical analysis of data + 25 marks essay.</li>
+    </ul>
+  `);
+}
+
+/* ---------- SHARE / RESET / ONBOARDING / HELP ---------- */
+function openShareModal() {
+  const payload = { n: state.profile.name || "Student", v: 2, y: state.profile.year, r: state.ratings, d: new Date().toISOString().slice(0, 10) };
+  const code = "AQABIO3:" + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  openModal(`
+    <h2>Share with Teacher (v3)</h2>
+    <p>Copy this compact v3 progress code and paste it into your school portal, email, or Teams assignment.</p>
+    <textarea rows="4" readonly style="width:100%;font-family:monospace;font-size:0.75rem;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);">${escapeHtml(code)}</textarea>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" id="btnCopyShare">Copy Code</button>
+    </div>
+  `);
+  document.getElementById("btnCopyShare").onclick = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => showToast("Progress code copied!"));
+    else showToast("Select the text above and copy manually.");
+  };
+}
+
+function openResetModal() {
+  openModal(`
+    <h2>Reset All Progress?</h2>
+    <p>This permanently erases all v3 RAG ratings, notes, spaced repetition dates, and custom exam dates stored in this browser.</p>
+    <div class="field"><label for="resetConfirm">Type <strong>RESET</strong> to confirm:</label><input id="resetConfirm" placeholder="RESET" /></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-red" id="doResetBtn">Erase Everything</button>
+    </div>
+  `);
+  document.getElementById("doResetBtn").onclick = () => {
+    if (document.getElementById("resetConfirm").value.trim().toUpperCase() !== "RESET") { showToast("Type RESET to confirm"); return; }
+    state = defaultState();
+    saveState(false); closeModal(); renderAll(); showToast("Tracker reset");
+  };
+}
+
+function openOnboardingModal() {
+  const logoSrc = document.querySelector(".brand-logo")?.src || "";
+  openModal(`
+    <div class="modal-brand-head">
+      ${logoSrc ? `<img src="${logoSrc}" alt="St Romero's Biology Crest" />` : ""}
+      <h2 style="margin:0;">Welcome to St Romero's Biology Tracker v3</h2>
+    </div>
+    <p>Your offline-first AQA Biology revision tracker upgraded with <strong>601 atomic line-by-line statements</strong> (362 AS / 601 A Level), living mastery maps, and active recall.</p>
+    <div class="field"><label>Name (optional)</label><input id="obName" value="${escapeHtml(state.profile.name)}" placeholder="e.g. Sam" /></div>
+    <div class="field"><label>Year Group</label>
+      <select id="obYear">
+        <option value="12" ${state.profile.year===12?"selected":""}>Year 12 (AS 7401 · Sections 1–4 · 362 statements)</option>
+        <option value="13" ${state.profile.year===13?"selected":""}>Year 13 (A Level 7402 · Sections 1–8 · 601 statements)</option>
+      </select>
+    </div>
+    <div class="field"><label>Target Grade (optional)</label>
+      <select id="obTarget">${["A*","A","B","C","D"].map(g => `<option ${state.profile.target===g?"selected":""}>${g}</option>`).join("")}</select>
+    </div>
+    <div style="background:var(--accent-soft);padding:10px 12px;border-radius:10px;font-size:0.82rem;">
+      <strong>"Prove It" Active Recall on Green:</strong> Locking in Green opens a quick recall blurting scratchpad and schedules refresh reviews (<strong>3 → 10 → 21 → 45 days</strong>). Toggle it off temporarily for a rapid Day-1 audit.
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" id="obSave">Start Tracking</button></div>
+  `);
+  document.getElementById("obSave").onclick = () => {
+    state.profile.name = document.getElementById("obName").value.trim();
+    state.profile.year = parseInt(document.getElementById("obYear").value, 10);
+    state.profile.target = document.getElementById("obTarget").value;
+    state.profile.onboarded = true;
+    saveState(false); closeModal(); renderAll();
+  };
+}
+
+function openHelpModal() {
+  openModal(`
+    <h2>Quick Guide &amp; Keyboard Shortcuts (v3)</h2>
+    <ul style="padding-left:18px;font-size:0.86rem;line-height:1.6;">
+      <li><strong>Granular Line-by-Line Spec:</strong> 601 atomic statements across S1–8 (362 in Y12 / AS). Every sub-topic header shows its own live R/A/G progress bar.</li>
+      <li><strong>Living Biology Map:</strong> Toggle between <strong>🌿 Plant Anatomy</strong> and <strong>🫀 Human Systems</strong>. Every dot represents one statement — hover (desktop) or tap (iPad/mobile) to preview, rate, or jump straight to that line.</li>
+      <li><strong>Year / Paper Filters:</strong> Switch between Y12 (AS 7401, S1–4) and Y13 (A-level 7402, S1–8), or filter by Paper, Required Practicals, Maths/Stats, or Status.</li>
+      <li><strong>Prove It Check:</strong> Green ratings trigger a blurting check with expanding refresh intervals (<strong>3 → 10 → 21 → 45 days</strong>).</li>
+      <li><strong>Revision Links:</strong> Every topic header (<code>Revise Topic ▾</code>) and every statement links to targeted AQA Biology YouTube, Miss Estruch, PMT, Save My Exams &amp; AQA spec hubs.</li>
+      <li><strong>Reference Drawers:</strong> Searchable Maths &amp; Stats sheet, RP1–12 Practical &amp; Evaluation toolkit, and Command Words + 25-Mark Essay guide.</li>
+      <li><strong>Keyboard Triage:</strong> Focus any row and press <code>R</code>/<code>A</code>/<code>G</code> (or <code>1</code>/<code>2</code>/<code>3</code>) to rate, and <code>↑</code>/<code>↓</code> to move. In Flashcards: <code>Space</code> reveals note, <code>1</code>/<code>2</code>/<code>3</code> rates, <code>→</code> skips.</li>
+      <li><strong>Backup Safety:</strong> Use <strong>Export Backup (.json)</strong> regularly, especially on shared devices or Safari/iPadOS. v3 keeps its own browser storage separate from v1/v2.</li>
+    </ul>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">Got it</button></div>
+  `);
+}
+
+/* ---------- EVENT WIRING ---------- */
+document.getElementById("btnTheme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(false); renderAll(); };
+document.getElementById("yr12Btn").onclick = () => { state.profile.year = 12; saveState(false); renderAll(); };
+document.getElementById("yr13Btn").onclick = () => { state.profile.year = 13; saveState(false); renderAll(); };
+document.getElementById("mapPlantBtn").onclick = () => { state.mapView = "plant"; saveState(false); renderAll(); };
+document.getElementById("mapBodyBtn").onclick = () => { state.mapView = "body"; saveState(false); renderAll(); };
+document.getElementById("proveItToggle").onchange = (e) => { state.proveItEnabled = e.target.checked; saveState(false); showToast("Prove-It Check " + (state.proveItEnabled ? "ON" : "OFF (Quick Audit mode)")); };
+document.getElementById("btnTestYourself").onclick = () => openFlashcards(null);
+document.getElementById("btnSprint").onclick = openFocusSprint;
+document.getElementById("btnMaths").onclick = openMathsDrawer;
+document.getElementById("btnRPs").onclick = openRPsDrawer;
+document.getElementById("btnCommands").onclick = openCommandsDrawer;
+document.getElementById("btnHelp").onclick = openHelpModal;
+document.getElementById("btnGuide").onclick = openHelpModal;
+document.getElementById("btnShare").onclick = openShareModal;
+document.getElementById("btnPrint").onclick = () => window.print();
+document.getElementById("btnReset").onclick = openResetModal;
+document.getElementById("drawerClose").onclick = closeDrawer;
+document.getElementById("drawerBackdrop").onclick = closeDrawer;
+document.getElementById("btnToggleMap").onclick = (e) => {
+  const wrap = document.getElementById("mapWrap");
+  wrap.classList.toggle("hidden");
+  e.target.textContent = wrap.classList.contains("hidden") ? "Show Map" : "Hide Map";
+};
+
+document.querySelectorAll("#paperFilters .pill").forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll("#paperFilters .pill").forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    filterPaper = p.getAttribute("data-paper");
+    renderCurriculum(); renderMap();
+  };
+});
+document.querySelectorAll("#statusFilters .pill").forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll("#statusFilters .pill").forEach(x => x.classList.remove("active"));
+    p.classList.add("active");
+    filterStatus = p.getAttribute("data-status");
+    renderCurriculum(); renderMap();
+  };
+});
+document.getElementById("searchInput").oninput = (e) => {
+  searchQuery = e.target.value;
+  renderCurriculum(); renderMap();
+};
+document.getElementById("btnExpandAll").onclick = () => {
+  CURRICULUM.forEach(m => { expandedModules.add(m.id); m.topics.forEach(t => expandedTopics.add(t.id)); });
+  renderCurriculum();
+};
+document.getElementById("btnCollapseAll").onclick = () => {
+  expandedModules.clear(); expandedTopics.clear();
+  renderCurriculum();
+};
+["P1","P2","P3"].forEach(p => {
+  document.getElementById("date" + p).onchange = (e) => {
+    const yr = state.profile.year || 13;
+    if (!state.examDatesByYear[yr]) state.examDatesByYear[yr] = {};
+    state.examDatesByYear[yr][p] = e.target.value;
+    saveState(false); renderDashboard();
+  };
+});
+document.getElementById("btnExport").onclick = () => {
+  state.changesSinceExport = 0; saveState(false);
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `st-romeros-biology-tracker-v3-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("v3 backup exported!");
+};
+document.getElementById("btnImport").onclick = () => document.getElementById("importFile").click();
+document.getElementById("importFile").onchange = (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const def = defaultState();
+      const isOld = parsed.version !== 3;
+      const filteredRatings = {};
+      const filteredNotes = {};
+      const filteredMeta = {};
+      Object.entries(parsed.ratings || {}).forEach(([k, v]) => { if (ITEM_MAP[k]) filteredRatings[k] = v; });
+      Object.entries(parsed.notes || {}).forEach(([k, v]) => { if (ITEM_MAP[k]) filteredNotes[k] = v; });
+      Object.entries(parsed.meta || {}).forEach(([k, v]) => { if (ITEM_MAP[k]) filteredMeta[k] = v; });
+      state = {
+        ...def, ...parsed, version: 3,
+        profile: { ...def.profile, ...(parsed.profile || {}) },
+        ratings: filteredRatings,
+        notes: filteredNotes,
+        meta: filteredMeta,
+        examDatesByYear: {
+          12: { ...def.examDatesByYear[12], ...((parsed.examDatesByYear && parsed.examDatesByYear[12]) || {}) },
+          13: { ...def.examDatesByYear[13], ...((parsed.examDatesByYear && parsed.examDatesByYear[13]) || {}) }
+        }
+      };
+      if (isOld) {
+        const srcRatings = parsed.ratings || {};
+        const srcNotes = parsed.notes || {};
+        const srcMeta = parsed.meta || {};
+        CURRICULUM.forEach(s => s.topics.forEach(tp => tp.items.forEach(it => {
+          const base = it.c.replace(/\.\d+$/, "");
+          if (base !== it.c) {
+            if (!state.ratings[it.c] && srcRatings[base]) state.ratings[it.c] = srcRatings[base];
+            if (!state.notes[it.c] && srcNotes[base]) state.notes[it.c] = srcNotes[base];
+            if (!state.meta[it.c] && srcMeta[base]) state.meta[it.c] = JSON.parse(JSON.stringify(srcMeta[base]));
+          }
+        })));
+      }
+      saveState(false); renderAll();
+      showToast(isOld ? `${parsed.version === 2 ? "v2" : "v1"} backup imported — profile, dates, matching & split codes migrated.` : "v3 backup restored!");
+    } catch (err) { showToast("Invalid JSON backup file"); }
+  };
+  reader.readAsText(file);
+};
+
+// Safari / iPadOS warning banner
+if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent) && !/Chrome|Chromium/.test(navigator.userAgent) && !state.safariDismissed) {
+  document.getElementById("safariBanner").classList.remove("hidden");
+}
+document.getElementById("dismissSafari").onclick = () => {
+  state.safariDismissed = true; saveState(false);
+  document.getElementById("safariBanner").classList.add("hidden");
+};
+
+// Init
+renderAll();
+if (!state.profile.onboarded) openOnboardingModal();
+</script>
+</body>
+</html>
