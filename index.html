@@ -167,6 +167,32 @@ button { cursor: pointer; }
 .map-node.dim { opacity: 0.16; }
 @keyframes pulseDue { 0%, 100% { stroke-opacity: 1; opacity: 1; } 50% { stroke-opacity: 0.2; opacity: 0.55; } }
 .map-node.due { animation: pulseDue 1.7s infinite; stroke: var(--amber); stroke-width: 1.9; }
+@keyframes bioBranchSway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.35deg); }
+}
+.bio-branch {
+  transform-box: view-box;
+  animation: bioBranchSway 2.35s ease-in-out infinite;
+}
+.bio-branch:hover, .bio-branch:focus-within { animation-play-state: paused; }
+.tree-leaf {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.14s ease, opacity 0.2s ease, stroke-width 0.15s ease;
+}
+.tree-leaf:hover, .tree-leaf:focus {
+  transform: scale(1.65);
+  stroke: var(--text);
+  stroke-width: 1.4;
+  outline: none;
+}
+.tree-leaf.dim { opacity: 0.16; }
+.tree-leaf.due { animation: pulseDue 1.7s infinite; stroke: var(--amber); stroke-width: 1.6; }
+.tree-badge { cursor: pointer; }
+.tree-badge:hover rect:first-child { stroke: var(--accent); stroke-width: 1.8; }
+@media (prefers-reduced-motion: reduce) { .bio-branch { animation: none !important; } }
 .map-tooltip {
   position: fixed; z-index: 90; pointer-events: none; max-width: 310px;
   background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
@@ -460,30 +486,26 @@ button { cursor: pointer; }
     </div>
   </section>
 
-  <!-- Interactive Living Biology Mastery Map -->
+  <!-- Interactive Biology Knowledge Tree -->
   <section class="card map-card">
     <div class="map-header">
       <div>
-        <strong style="font-size:0.94rem;">Interactive Biology Mastery Map</strong>
-        <span id="mapScopeHint" style="font-size:0.78rem;color:var(--text-muted);margin-left:6px;">Each dot is one granular specification statement — auto-colours R / A / G live</span>
+        <strong style="font-size:0.94rem;">&#127795; Biology Knowledge Tree</strong>
+        <span id="mapScopeHint" style="font-size:0.78rem;color:var(--text-muted);margin-left:6px;">8 swaying topic branches (S1–S8) · each leaf is one specification statement — auto-colours R / A / G live</span>
       </div>
       <div class="pill-group">
-        <div class="seg-toggle" role="group" aria-label="Biology Map Visual">
-          <button id="mapPlantBtn" class="active" data-map="plant">🌿 Plant Anatomy</button>
-          <button id="mapBodyBtn" data-map="body">🫀 Human Systems</button>
-        </div>
         <button class="btn btn-sm" id="btnToggleMap">Hide Map</button>
       </div>
     </div>
     <div class="map-svg-wrap" id="mapWrap">
-      <svg id="bioMapSvg" viewBox="0 0 1120 460" role="img" aria-label="Interactive AQA A Level Biology Mastery Map v3"></svg>
+      <svg id="bioMapSvg" viewBox="0 0 1120 560" role="img" aria-label="Interactive AQA A Level Biology Knowledge Tree showing progress across S1 to S8"></svg>
       <div class="map-legend">
         <span><span class="leg-dot" style="background:var(--green);"></span>Green (Locked in)</span>
         <span><span class="leg-dot" style="background:var(--amber);"></span>Amber (Nearly there)</span>
         <span><span class="leg-dot" style="background:var(--red);"></span>Red (Focus priority)</span>
         <span><span class="leg-dot" style="background:#94a3b8;"></span>Unrated</span>
         <span><span class="leg-dot" style="background:var(--green);box-shadow:0 0 0 2px var(--amber);"></span>Pulsing = Due for Refresh</span>
-        <span style="margin-left:auto;">Hover to inspect · Click/tap a dot to rate or jump straight to that statement</span>
+        <span style="margin-left:auto;">Hover a leaf to inspect · Click/tap a leaf to rate or jump · Click a topic badge to open section</span>
       </div>
     </div>
   </section>
@@ -1687,7 +1709,7 @@ function renderDashboard() {
   document.getElementById("pillR").textContent = `${r} R`;
   document.getElementById("pillU").textContent = `${u} U`;
   document.getElementById("dueSummary").textContent = due > 0 ? `${due} due for refresh` : "All Green items up to date";
-  document.getElementById("mapScopeHint").textContent = `Each dot is one granular specification statement (${scopeItems.length} in view) — auto-colours R / A / G live`;
+  document.getElementById("mapScopeHint").textContent = `8 swaying topic branches · each leaf is one granular statement (${scopeItems.length} in view) — auto-colours R / A / G live`;
 
   const wk = (state.weeklyLogs || []).filter(ts => Date.now() - new Date(ts).getTime() <= 7 * 86400000).length;
   document.getElementById("weeklyRing").style.strokeDashoffset = circ * (1 - Math.min(1, wk / WEEKLY_GOAL));
@@ -1738,8 +1760,6 @@ function renderDashboard() {
 
   document.getElementById("yr12Btn").classList.toggle("active", maxYear === 12);
   document.getElementById("yr13Btn").classList.toggle("active", maxYear === 13);
-  document.getElementById("mapPlantBtn").classList.toggle("active", (state.mapView || "plant") === "plant");
-  document.getElementById("mapBodyBtn").classList.toggle("active", state.mapView === "body");
   document.getElementById("proveItToggle").checked = !!state.proveItEnabled;
 
   const metaParts = [];
@@ -1749,14 +1769,21 @@ function renderDashboard() {
   document.getElementById("studentMeta").textContent = metaParts.join(" · ") + (maxYear === 12 ? " · AQA AS Biology (7401) · v3 Atomic" : " · AQA A Level Biology (7402) · v3 Atomic");
 }
 
-/* ---------- CREATIVE DUAL INTERACTIVE BIOLOGY MAP (v3 SCALED FOR 601 STATEMENTS) ---------- */
-function nodeColor(code) {
+/* ---------- INTERACTIVE BIOLOGY KNOWLEDGE TREE (8 TOPIC BRANCHES, 601 LEAVES) ---------- */
+function leafColors(code) {
   const r = state.ratings[code] || "U";
   const dk = state.theme === "dark";
-  if (r === "G") return dk ? "#38d9a9" : "#099268";
-  if (r === "A") return dk ? "#fcc419" : "#e67700";
-  if (r === "R") return dk ? "#ff6b6b" : "#e03131";
-  return dk ? "#526b61" : "#b8c7c0";
+  const due = r === "G" && isDue(code);
+  if (r === "G") {
+    return {
+      fill: dk ? "#38d9a9" : "#099268",
+      stroke: due ? (dk ? "#fcc419" : "#e67700") : (dk ? "#96f2d7" : "#085c42"),
+      due
+    };
+  }
+  if (r === "A") return { fill: dk ? "#fcc419" : "#e67700", stroke: dk ? "#ffe066" : "#9c4d00", due: false };
+  if (r === "R") return { fill: dk ? "#ff6b6b" : "#e03131", stroke: dk ? "#ffc9c9" : "#8f1919", due: false };
+  return { fill: dk ? "#4b635a" : "#cbd5d1", stroke: dk ? "#738f84" : "#8fa39b", due: false };
 }
 
 function modItems(modId) {
@@ -1777,337 +1804,212 @@ function modCounts(modId) {
   return { total: items.length, g, a, r, u };
 }
 
+function quadBez(p0, p1, p2, t) {
+  const mt = 1 - t;
+  const x = mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0];
+  const y = mt * mt * p0[1] + 2 * mt * t * p1[1] + t * t * p2[1];
+  const dx = 2 * mt * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]);
+  const dy = 2 * mt * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]);
+  const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+  return { x, y, angle };
+}
+
 function svgSectionBadge(x, y, modId, label, locked) {
   const dk = state.theme === "dark";
   const c = modCounts(modId);
-  const bw = 156, bh = 32;
+  const bw = 158, bh = 34;
   const mod = CURRICULUM.find(m => m.id === modId);
   const accent = dk ? mod.accentDark : mod.accent;
-  const bg = dk ? "rgba(18,31,28,0.92)" : "rgba(255,255,255,0.94)";
+  const bg = dk ? "rgba(18,31,28,0.94)" : "rgba(255,255,255,0.95)";
   const border = dk ? "#2f4e44" : "#cfe0d7";
   const txtCol = dk ? "#e8f5ef" : "#162a21";
   const barW = bw - 16;
   const gW = c.total ? (c.g / c.total) * barW : 0;
   const aW = c.total ? (c.a / c.total) * barW : 0;
   const rW = c.total ? (c.r / c.total) * barW : 0;
-  return `<g opacity="${locked ? 0.45 : 1}">
+  return `<g class="tree-badge" data-mod-jump="${modId}" opacity="${locked ? 0.45 : 1}">
     <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="${bg}" stroke="${border}" stroke-width="1.2" />
-    <circle cx="${x + 10}" cy="${y + 11.5}" r="3.5" fill="${accent}" />
-    <text x="${x + 18}" y="${y + 15}" font-size="9.5" font-weight="800" fill="${txtCol}">${escapeHtml(label)}</text>
-    <text x="${x + bw - 7}" y="${y + 15}" text-anchor="end" font-size="8.8" font-weight="700" fill="${dk ? "#8fb0a2" : "#536e62"}">${locked ? "Y13" : `${c.g}/${c.total}`}</text>
-    <rect x="${x + 8}" y="${y + 22}" width="${barW}" height="4" rx="2" fill="${dk ? "#2c443c" : "#dde7e2"}" />
-    ${gW ? `<rect x="${x + 8}" y="${y + 22}" width="${gW.toFixed(1)}" height="4" rx="2" fill="${dk ? "#38d9a9" : "#099268"}" />` : ""}
-    ${aW ? `<rect x="${(x + 8 + gW).toFixed(1)}" y="${y + 22}" width="${aW.toFixed(1)}" height="4" fill="${dk ? "#fcc419" : "#e67700"}" />` : ""}
-    ${rW ? `<rect x="${(x + 8 + gW + aW).toFixed(1)}" y="${y + 22}" width="${rW.toFixed(1)}" height="4" fill="${dk ? "#ff6b6b" : "#e03131"}" />` : ""}
+    <circle cx="${x + 10}" cy="${y + 12}" r="3.5" fill="${accent}" />
+    <text x="${x + 18}" y="${y + 15.5}" font-size="9.5" font-weight="800" fill="${txtCol}">${escapeHtml(label)}</text>
+    <text x="${x + bw - 7}" y="${y + 15.5}" text-anchor="end" font-size="8.8" font-weight="700" fill="${dk ? "#8fb0a2" : "#536e62"}">${locked ? "Y13" : `${c.g}/${c.total}`}</text>
+    <rect x="${x + 8}" y="${y + 23}" width="${barW}" height="4" rx="2" fill="${dk ? "#2c443c" : "#dde7e2"}" />
+    ${gW ? `<rect x="${x + 8}" y="${y + 23}" width="${gW.toFixed(1)}" height="4" rx="2" fill="${dk ? "#38d9a9" : "#099268"}" />` : ""}
+    ${aW ? `<rect x="${(x + 8 + gW).toFixed(1)}" y="${y + 23}" width="${aW.toFixed(1)}" height="4" fill="${dk ? "#fcc419" : "#e67700"}" />` : ""}
+    ${rW ? `<rect x="${(x + 8 + gW + aW).toFixed(1)}" y="${y + 23}" width="${rW.toFixed(1)}" height="4" fill="${dk ? "#ff6b6b" : "#e03131"}" />` : ""}
   </g>`;
 }
 
-function drawNodes(items, coords, visibleSet, locked, radius = 3.5) {
+function renderTreeSvg(maxYear, visibleSet) {
   const dk = state.theme === "dark";
-  return items.map((item, idx) => {
-    const pt = coords[idx] || [0, 0];
-    const isDim = locked || (visibleSet && !visibleSet.has(item.c));
-    const dueCls = (!locked && isDue(item.c)) ? "due" : "";
-    const strokeCol = dueCls ? (dk ? "#fcc419" : "#e67700") : (dk ? "#0b1412" : "#ffffff");
-    return `<circle class="map-node ${isDim ? "dim" : ""} ${dueCls}" data-code="${escapeHtml(item.c)}" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="${radius}" fill="${nodeColor(item.c)}" stroke="${strokeCol}" stroke-width="0.9" />`;
-  }).join("");
-}
+  const y13Locked = maxYear === 12;
+  const bark = dk ? "#8d6e53" : "#78553a";
+  const barkDark = dk ? "#6d523c" : "#5c3f28";
+  const groundFill = dk ? "rgba(56,217,169,0.12)" : "rgba(9,146,104,0.12)";
+  const sideLblCol = dk ? "#8fb0a2" : "#50665c";
 
-function placeGridRect(n, x, y, w, h, stagger = true) {
-  if (n <= 0) return [];
-  let best = null;
-  for (let cols = 1; cols <= n; cols++) {
-    const rows = Math.ceil(n / cols);
-    const dx = cols > 1 ? w / (cols - (stagger && rows > 1 ? 0.5 : 1)) : w;
-    const dy = rows > 1 ? h / (rows - 1) : h;
-    const minD = (cols > 1 && rows > 1) ? Math.min(dx, dy) : (cols > 1 ? dx : dy);
-    if (!best || minD > best.minD * 1.001) best = { minD, cols, rows, dx, dy };
-  }
-  const { cols, rows, dx, dy } = best;
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const r = Math.floor(i / cols);
-    const c = i % cols;
-    const inRow = Math.min(cols, n - r * cols);
-    let px;
-    if (cols === 1) {
-      px = x + w / 2;
-    } else if (stagger && rows > 1) {
-      const stepX = w / (cols - 0.5);
-      px = x + c * stepX + (cols - inRow) * stepX * 0.5;
-      if (r % 2 === 1 && inRow === cols) px += 0.5 * stepX;
-    } else {
-      px = x + c * dx + (cols - inRow) * dx * 0.5;
+  const branchConfigs = {
+    S1: {
+      label: "S1 · Molecules", badge: [14, 412], aura: [330, 418, 134, 62],
+      pivot: [546, 416], delay: 0.0, dur: 2.4,
+      curves: [
+        { p0: [546, 416], p1: [388, 410], p2: [188, 424], w: 10.5, wt: 1.8 },
+        { p0: [454, 412], p1: [376, 382], p2: [296, 366], w: 5.4, wt: 1.15 },
+        { p0: [428, 414], p1: [364, 446], p2: [286, 470], w: 5.2, wt: 1.1 },
+        { p0: [336, 414], p1: [274, 388], p2: [212, 372], w: 4.4, wt: 0.95 },
+        { p0: [314, 416], p1: [254, 444], p2: [196, 468], w: 4.2, wt: 0.95 }
+      ]
+    },
+    S2: {
+      label: "S2 · Cells", badge: [14, 246], aura: [336, 286, 138, 62],
+      pivot: [548, 354], delay: 0.3, dur: 2.3,
+      curves: [
+        { p0: [548, 354], p1: [384, 304], p2: [192, 266], w: 10.5, wt: 1.85 },
+        { p0: [452, 326], p1: [378, 276], p2: [300, 232], w: 5.4, wt: 1.15 },
+        { p0: [422, 320], p1: [354, 336], p2: [276, 334], w: 5.2, wt: 1.1 },
+        { p0: [336, 294], p1: [270, 256], p2: [208, 224], w: 4.4, wt: 1.0 },
+        { p0: [310, 290], p1: [248, 304], p2: [188, 314], w: 4.2, wt: 0.95 }
+      ]
+    },
+    S3: {
+      label: "S3 · Exchange", badge: [110, 108], aura: [396, 184, 112, 62],
+      pivot: [550, 302], delay: 0.6, dur: 2.2,
+      curves: [
+        { p0: [550, 302], p1: [434, 222], p2: [288, 144], w: 8.8, wt: 1.7 },
+        { p0: [472, 248], p1: [422, 186], p2: [374, 126], w: 4.8, wt: 1.1 },
+        { p0: [436, 224], p1: [368, 204], p2: [296, 192], w: 4.6, wt: 1.05 },
+        { p0: [372, 188], p1: [332, 144], p2: [300, 104], w: 4.0, wt: 0.9 }
+      ]
+    },
+    S4: {
+      label: "S4 · Genetics", badge: [324, 18], aura: [480, 130, 80, 56],
+      pivot: [554, 274], delay: 0.9, dur: 2.1,
+      curves: [
+        { p0: [554, 274], p1: [504, 178], p2: [448, 78], w: 7.8, wt: 1.65 },
+        { p0: [518, 202], p1: [464, 154], p2: [414, 112], w: 4.5, wt: 1.1 },
+        { p0: [494, 160], p1: [496, 112], p2: [502, 66], w: 4.2, wt: 0.9 }
+      ]
+    },
+    S5: {
+      label: "S5 · Energy", badge: [640, 18], aura: [640, 130, 80, 56],
+      pivot: [566, 274], delay: 1.2, dur: 2.1,
+      curves: [
+        { p0: [566, 274], p1: [616, 178], p2: [672, 78], w: 7.8, wt: 1.65 },
+        { p0: [602, 202], p1: [656, 154], p2: [706, 112], w: 4.5, wt: 1.1 },
+        { p0: [626, 160], p1: [624, 112], p2: [618, 66], w: 4.2, wt: 0.9 }
+      ]
+    },
+    S6: {
+      label: "S6 · Responses", badge: [854, 108], aura: [724, 184, 112, 62],
+      pivot: [570, 302], delay: 1.5, dur: 2.2,
+      curves: [
+        { p0: [570, 302], p1: [686, 222], p2: [832, 144], w: 8.8, wt: 1.7 },
+        { p0: [648, 248], p1: [698, 186], p2: [746, 126], w: 4.8, wt: 1.1 },
+        { p0: [684, 224], p1: [752, 204], p2: [824, 192], w: 4.6, wt: 1.05 },
+        { p0: [748, 188], p1: [788, 144], p2: [820, 104], w: 4.0, wt: 0.9 }
+      ]
+    },
+    S7: {
+      label: "S7 · Ecosystems", badge: [948, 250], aura: [774, 294, 116, 54],
+      pivot: [572, 354], delay: 1.8, dur: 2.3,
+      curves: [
+        { p0: [572, 354], p1: [722, 310], p2: [906, 272], w: 8.6, wt: 1.7 },
+        { p0: [684, 322], p1: [758, 280], p2: [834, 244], w: 4.8, wt: 1.05 },
+        { p0: [722, 312], p1: [802, 318], p2: [884, 316], w: 4.4, wt: 1.0 }
+      ]
+    },
+    S8: {
+      label: "S8 · Gene Expr.", badge: [948, 408], aura: [782, 414, 120, 58],
+      pivot: [574, 414], delay: 2.1, dur: 2.4,
+      curves: [
+        { p0: [574, 414], p1: [732, 408], p2: [918, 420], w: 9.2, wt: 1.7 },
+        { p0: [696, 412], p1: [778, 380], p2: [862, 362], w: 4.8, wt: 1.05 },
+        { p0: [718, 414], p1: [798, 444], p2: [878, 466], w: 4.6, wt: 1.0 }
+      ]
     }
-    const py = rows === 1 ? y + h / 2 : y + r * dy;
-    pts.push([px, py]);
-  }
-  return pts;
-}
+  };
 
-function placeInEllipse(n, cx, cy, rx, ry) {
-  if (n <= 0) return [];
-  if (n === 1) return [[cx, cy]];
-  const pts = [];
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < n; i++) {
-    const rad = Math.sqrt((i + 0.5) / n);
-    const theta = i * golden;
-    pts.push([cx + Math.cos(theta) * rx * rad, cy + Math.sin(theta) * ry * rad]);
-  }
-  return pts;
-}
+  let branchesSVG = "";
+  let badgesSVG = "";
 
-function placeInStem(n, cx, yTop, yBot, halfW, cols = 4) {
-  if (n <= 0) return [];
-  const rows = Math.ceil(n / cols);
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const c = i % cols;
-    const r = Math.floor(i / cols);
-    const xFrac = cols > 1 ? -1 + (2 * c) / (cols - 1) : 0;
-    const px = cx + xFrac * halfW;
-    const py = rows > 1 ? yTop + (r / (rows - 1)) * (yBot - yTop) : (yTop + yBot) / 2;
-    pts.push([px, py]);
-  }
-  return pts;
-}
+  CURRICULUM.forEach(mod => {
+    const cfg = branchConfigs[mod.id];
+    if (!cfg) return;
+    const locked = mod.year > maxYear;
+    const items = modItems(mod.id);
+    const counts = modCounts(mod.id);
+    const anyVisible = !locked && (!visibleSet || items.some(it => visibleSet.has(it.c)));
+    const branchOpacity = locked ? 0.28 : (anyVisible ? 1 : 0.25);
 
-function placeAlongArc(n, cx, cy, rx, ry, angStart, angEnd, bands = 2, bandGap = 14) {
-  if (n <= 0) return [];
-  const pts = [];
-  const perBand = Array.from({ length: bands }, (_, b) => Math.floor(n / bands) + (b < n % bands ? 1 : 0));
-  perBand.forEach((cnt, b) => {
-    const offset = (b - (bands - 1) / 2) * bandGap;
-    for (let i = 0; i < cnt; i++) {
-      const t = cnt > 1 ? i / (cnt - 1) : 0.5;
-      const ang = angStart + t * (angEnd - angStart);
-      pts.push([cx + Math.cos(ang) * (rx + offset), cy + Math.sin(ang) * (ry + offset)]);
-    }
+    const greenRatio = counts.total ? (counts.g / counts.total) : 0;
+    const auraColor = (!locked && greenRatio > 0.5)
+      ? (dk ? "rgba(56,217,169,0.16)" : "rgba(9,146,104,0.13)")
+      : (dk ? "rgba(148,163,184,0.06)" : "rgba(148,163,184,0.1)");
+
+    let inner = `<ellipse cx="${cfg.aura[0]}" cy="${cfg.aura[1]}" rx="${cfg.aura[2]}" ry="${cfg.aura[3]}" fill="${auraColor}" opacity="${branchOpacity}" />`;
+
+    cfg.curves.forEach(c => {
+      inner += `<path d="M ${c.p0[0]},${c.p0[1]} Q ${c.p1[0]},${c.p1[1]} ${c.p2[0]},${c.p2[1]}" fill="none" stroke="${bark}" stroke-width="${c.w}" stroke-linecap="round" opacity="${branchOpacity}" />`;
+    });
+
+    const totalW = cfg.curves.reduce((sum, c) => sum + c.wt, 0);
+    let cursor = 0;
+
+    cfg.curves.forEach((c, cIdx) => {
+      const share = cIdx === cfg.curves.length - 1
+        ? items.length - cursor
+        : Math.round((c.wt / totalW) * items.length);
+      const slice = items.slice(cursor, cursor + share);
+      cursor += slice.length;
+
+      slice.forEach((item, i) => {
+        const count = slice.length;
+        const startT = cIdx === 0 ? 0.22 : 0.16;
+        const t = count === 1 ? 0.85 : (startT + (i / (count - 1)) * (0.98 - startT));
+        const pt = quadBez(c.p0, c.p1, c.p2, t);
+        const side = (i % 2 === 0) ? 1 : -1;
+        const isTip = (i === count - 1);
+        const perpRad = ((pt.angle + side * 90) * Math.PI) / 180;
+        const offsetDist = isTip ? 5.5 : (8.2 + (i % 3) * 2.1);
+        const lx = pt.x + (isTip ? Math.cos((pt.angle * Math.PI) / 180) * 6 : Math.cos(perpRad) * offsetDist);
+        const ly = pt.y + (isTip ? Math.sin((pt.angle * Math.PI) / 180) * 6 : Math.sin(perpRad) * offsetDist);
+        const leafRot = isTip ? (pt.angle + 90) : (pt.angle + side * 48 + 90);
+
+        const col = leafColors(item.c);
+        const isDim = locked || (visibleSet && !visibleSet.has(item.c));
+        const dueCls = (!locked && col.due) ? "due" : "";
+
+        inner += `<g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${leafRot.toFixed(1)})">
+          <path class="tree-leaf ${isDim ? "dim" : ""} ${dueCls}" data-code="${escapeHtml(item.c)}" tabindex="0"
+            d="M 0,-5.4 C 3.5,-2.2 3.5,2.2 0,5.4 C -3.5,2.2 -3.5,-2.2 0,-5.4 Z"
+            fill="${col.fill}" stroke="${col.stroke}" stroke-width="${col.due ? 1.5 : 0.75}" />
+        </g>`;
+      });
+    });
+
+    branchesSVG += `<g class="bio-branch" style="transform-origin:${cfg.pivot[0]}px ${cfg.pivot[1]}px;animation-duration:${cfg.dur}s;animation-delay:-${cfg.delay}s;">${inner}</g>`;
+    badgesSVG += svgSectionBadge(cfg.badge[0], cfg.badge[1], mod.id, cfg.label, locked);
   });
-  return pts;
-}
 
-function placeDoubleHelix(n, cx, yTop, yBot, amp, turns = 3.0) {
-  if (n <= 0) return [];
-  const rungs = Math.ceil(n / 2);
-  const pts = [];
-  for (let k = 0; k < rungs; k++) {
-    const t = rungs > 1 ? k / (rungs - 1) : 0.5;
-    const y = yTop + t * (yBot - yTop);
-    let s = Math.sin(t * Math.PI * turns);
-    if (Math.abs(s) < 0.24) s = s >= 0 ? 0.24 : -0.24;
-    const dx = s * amp;
-    pts.push([cx + dx, y]);
-    if (pts.length < n) pts.push([cx - dx, y]);
-  }
-  return pts.slice(0, n);
-}
+  return `
+    <!-- Ground mound & roots -->
+    <ellipse cx="560" cy="524" rx="285" ry="22" fill="${groundFill}" />
+    <path d="M 538,510 Q 494,522 440,528 M 548,514 Q 524,528 498,536 M 582,510 Q 626,522 680,528 M 572,514 Q 596,528 622,536"
+          fill="none" stroke="${barkDark}" stroke-width="5.5" stroke-linecap="round" />
 
-function placeLeafCluster(n, cx, cy, rx, ry, angleDeg = 14) {
-  if (n <= 0) return [];
-  const pts = [];
-  const ang = (angleDeg * Math.PI) / 180;
-  const ca = Math.cos(ang), sa = Math.sin(ang);
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  for (let i = 0; i < n; i++) {
-    const rad = Math.sqrt((i + 0.5) / n);
-    const theta = i * golden;
-    const lx = Math.cos(theta) * rx * rad;
-    const ly = Math.sin(theta) * ry * rad;
-    pts.push([cx + lx * ca - ly * sa, cy + lx * sa + ly * ca]);
-  }
-  return pts;
-}
+    <!-- Subtle Paper / Year side labels -->
+    <text x="190" y="544" text-anchor="middle" font-size="11" font-weight="700" fill="${sideLblCol}">Year 12 · Paper 1 (S1–S4)</text>
+    <text x="930" y="544" text-anchor="middle" font-size="11" font-weight="700" fill="${sideLblCol}" opacity="${y13Locked ? 0.45 : 1}">Year 13 · Paper 2 (S5–S8)</text>
 
-function renderPlantSvg(maxYear, visibleSet) {
-  const dk = state.theme === "dark";
-  const y13Locked = maxYear === 12;
-  const soilFill = dk ? "#1e2e26" : "#dfd3c3";
-  const soilTop = dk ? "#2a4337" : "#cbe5c7";
-  const stemFill = dk ? "#25573e" : "#40a064";
-  const leafFill = dk ? "rgba(47,158,68,0.28)" : "rgba(64,192,87,0.24)";
-  const leafStroke = dk ? "#69db7c" : "#2f9e44";
-  const petalFill = dk ? "rgba(177,151,252,0.22)" : "rgba(121,80,242,0.16)";
-  const petalStroke = dk ? "#b197fc" : "#7048e8";
-  const shootStroke = dk ? "#f783ac" : "#c2255c";
+    <!-- Gently swaying topic branches & leaves -->
+    ${branchesSVG}
 
-  let out = "";
-  // Sunbeams + horizon
-  out += `<circle cx="96" cy="54" r="24" fill="${dk ? "rgba(252,196,25,0.22)" : "rgba(255,212,59,0.55)"}" />`;
-  out += `<path d="M122 60 L268 106 M118 76 L246 146 M126 46 L296 76" stroke="${dk ? "rgba(252,196,25,0.16)" : "rgba(245,159,0,0.24)"}" stroke-width="2" stroke-dasharray="5 5" />`;
-  out += `<path d="M0 330 Q280 310 560 322 Q840 334 1120 318 L1120 460 L0 460 Z" fill="${soilFill}" />`;
-  out += `<path d="M0 330 Q280 310 560 322 Q840 334 1120 318 L1120 332 Q840 346 560 334 Q280 322 0 342 Z" fill="${soilTop}" />`;
+    <!-- Main tapered wooden trunk -->
+    <path d="M 534,518 Q 544,405 548,268 L 572,268 Q 576,405 586,518 Z" fill="${bark}" stroke="${barkDark}" stroke-width="1.6" />
+    <path d="M 556,508 Q 558,398 560,282 M 565,500 Q 565,420 564,340" fill="none" stroke="${barkDark}" stroke-width="2" opacity="0.5" stroke-linecap="round" />
 
-  // S1 Roots (left soil)
-  out += `<path d="M548 330 C515 352 430 364 310 378 M544 330 C486 380 365 398 180 402 M546 330 C450 346 270 346 84 366" stroke="${dk ? "#d0872f" : "#b45309"}" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.45" />`;
-  out += `<polygon points="44,368 56,361 68,368 68,382 56,389 44,382" fill="none" stroke="${dk ? "#f59e0b" : "#b45309"}" stroke-width="1.4" opacity="0.45"/>`;
-
-  // S7 Meadow / mycorrhizae (right soil)
-  out += `<g opacity="${y13Locked ? 0.35 : 0.72}">
-    <path d="M578 332 C660 356 800 364 1020 376 M620 358 C710 388 860 398 990 402" stroke="${dk ? "#38d9a9" : "#099268"}" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>
-    <path d="M1032 324 q-3 -14 -8 -18 q6 4 8 10 q4 -12 8 -14 q-3 8 -4 16 q6 -8 10 -8 q-4 7 -6 14" stroke="${leafStroke}" fill="none" stroke-width="1.8"/>
-    <path d="M1072 324 v-12 m-9 0 c0 -8 18 -8 18 0 z" fill="${dk ? "rgba(56,217,169,0.28)" : "rgba(9,146,104,0.22)"}" stroke="${leafStroke}" stroke-width="1.3"/>
-  </g>`;
-
-  // S3 Central Stem (Xylem blue + Phloem amber)
-  out += `<path d="M524 334 L524 168 Q560 160 596 168 L596 334 Z" fill="${stemFill}" opacity="0.28" stroke="${dk ? "#4dabf7" : "#1971c2"}" stroke-width="1.6"/>`;
-  out += `<line x1="543" y1="330" x2="543" y2="172" stroke="${dk ? "#4dabf7" : "#1971c2"}" stroke-width="2.6" opacity="0.45"/>`;
-  out += `<line x1="577" y1="330" x2="577" y2="172" stroke="${dk ? "#fcc419" : "#e67700"}" stroke-width="2.6" opacity="0.45"/>`;
-
-  // S5 Sunlit Canopy Leaf (Y13, upper left)
-  out += `<g opacity="${y13Locked ? 0.32 : 1}">
-    <path d="M524 186 C450 202 308 176 236 92 C336 52 468 78 524 166 Z" fill="${leafFill}" stroke="${leafStroke}" stroke-width="2.1"/>
-    <path d="M520 176 C428 148 330 120 242 94" stroke="${leafStroke}" stroke-width="1.4" fill="none" opacity="0.55"/>
-  </g>`;
-
-  // S4 Blossom Flower (upper centre)
-  for (let i = 0; i < 6; i++) {
-    const ang = (i * 60) - 90;
-    out += `<ellipse cx="560" cy="70" rx="22" ry="38" transform="rotate(${ang} 560 105)" fill="${petalFill}" stroke="${petalStroke}" stroke-width="1.4"/>`;
-  }
-  out += `<circle cx="560" cy="105" r="22" fill="${dk ? "rgba(252,196,25,0.22)" : "rgba(250,176,5,0.34)"}" stroke="${petalStroke}" stroke-width="1.3"/>`;
-
-  // S2 Magnified Plant Cell inset (left)
-  out += `<line x1="292" y1="248" x2="524" y2="306" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.6"/>`;
-  out += `<rect x="64" y="168" width="228" height="136" rx="30" fill="${dk ? "rgba(34,184,207,0.11)" : "rgba(21,170,191,0.09)"}" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="2.8"/>`;
-  out += `<rect x="75" y="179" width="206" height="114" rx="24" fill="none" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="1" stroke-dasharray="4 3" opacity="0.65"/>`;
-
-  // S6 Phototropic arching shoot (Y13, upper right)
-  out += `<g opacity="${y13Locked ? 0.32 : 1}">
-    <path d="M598 206 C640 120 856 120 896 208" fill="none" stroke="${shootStroke}" stroke-width="48" stroke-linecap="round" opacity="0.14"/>
-    <path d="M598 206 C640 120 856 120 896 208" fill="none" stroke="${shootStroke}" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.5"/>
-  </g>`;
-
-  // S8 DNA Double Helix (Y13, far right)
-  const hY1 = 72, hY2 = 310, hX = 1008, hAmp = 42, hTurns = 3.0;
-  let strandA = "", strandB = "";
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40, y = hY1 + t * (hY2 - hY1);
-    const dx = Math.sin(t * Math.PI * hTurns) * hAmp;
-    strandA += (i === 0 ? "M" : "L") + `${(hX + dx).toFixed(1)} ${y.toFixed(1)} `;
-    strandB += (i === 0 ? "M" : "L") + `${(hX - dx).toFixed(1)} ${y.toFixed(1)} `;
-    if (i % 3 === 0) {
-      out += `<line x1="${(hX + dx).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(hX - dx).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${dk ? "rgba(116,143,252,0.28)" : "rgba(54,79,199,0.2)"}" stroke-width="1.4" opacity="${y13Locked ? 0.3 : 1}"/>`;
-    }
-  }
-  out += `<g opacity="${y13Locked ? 0.3 : 0.8}">
-    <path d="${strandA}" fill="none" stroke="${dk ? "#748ffc" : "#364fc7"}" stroke-width="2.2"/>
-    <path d="${strandB}" fill="none" stroke="${dk ? "#38d9a9" : "#099268"}" stroke-width="2.2"/>
-  </g>`;
-
-  const s1 = modItems("S1"), s2 = modItems("S2"), s3 = modItems("S3"), s4 = modItems("S4");
-  const s5 = modItems("S5"), s6 = modItems("S6"), s7 = modItems("S7"), s8 = modItems("S8");
-
-  out += drawNodes(s1, placeGridRect(s1.length, 80, 342, 408, 62, true), visibleSet, false, 2.8);
-  out += drawNodes(s2, placeInEllipse(s2.length, 178, 236, 98, 56), visibleSet, false, 2.7);
-  out += drawNodes(s3, placeInStem(s3.length, 560, 178, 326, 27, 6), visibleSet, false, 2.5);
-  out += drawNodes(s4, placeInEllipse(s4.length, 560, 105, 62, 42), visibleSet, false, 2.7);
-  out += drawNodes(s5, placeLeafCluster(s5.length, 376, 122, 98, 42, 14), visibleSet, y13Locked, 2.8);
-  out += drawNodes(s6, placeAlongArc(s6.length, 748, 224, 118, 76, Math.PI * 1.06, Math.PI * 1.94, 4, 11), visibleSet, y13Locked, 2.5);
-  out += drawNodes(s7, placeGridRect(s7.length, 650, 346, 360, 52, true), visibleSet, y13Locked, 3.0);
-  out += drawNodes(s8, placeDoubleHelix(s8.length, 1008, 72, 310, 42, 3.0), visibleSet, y13Locked, 2.7);
-
-  out += svgSectionBadge(190, 418, "S1", "S1 · Molecules", false);
-  out += svgSectionBadge(100, 122, "S2", "S2 · Cells", false);
-  out += svgSectionBadge(612, 268, "S3", "S3 · Exchange", false);
-  out += svgSectionBadge(482, 10, "S4", "S4 · Genetics", false);
-  out += svgSectionBadge(256, 16, "S5", "S5 · Energy", y13Locked);
-  out += svgSectionBadge(692, 68, "S6", "S6 · Responses", y13Locked);
-  out += svgSectionBadge(765, 418, "S7", "S7 · Ecosystems", y13Locked);
-  out += svgSectionBadge(930, 18, "S8", "S8 · Gene Expr.", y13Locked);
-  return out;
-}
-
-function renderHumanSvg(maxYear, visibleSet) {
-  const dk = state.theme === "dark";
-  const y13Locked = maxYear === 12;
-  const bodyFill = dk ? "rgba(56,217,169,0.08)" : "rgba(18,80,60,0.06)";
-  const bodyStroke = dk ? "#426e5e" : "#8ab5a2";
-
-  let out = "";
-  // S7 Biosphere Arc around lower figure
-  out += `<path d="M368 332 Q560 448 752 332" fill="none" stroke="${dk ? "#38d9a9" : "#099268"}" stroke-width="2.4" stroke-dasharray="6 6" opacity="${y13Locked ? 0.25 : 0.55}"/>`;
-
-  // Human Silhouette centred at x=560
-  out += `<g fill="${bodyFill}" stroke="${bodyStroke}" stroke-width="2" stroke-linejoin="round">
-    <circle cx="560" cy="70" r="28"/>
-    <path d="M548 98 L548 116 L494 128 Q472 138 460 182 L442 246 L460 252 L484 190 L504 160 L506 270 L492 382 L524 386 L552 288 L568 288 L596 386 L628 382 L614 270 L616 160 L636 190 L660 252 L678 246 L660 182 Q648 138 626 128 L572 116 L572 98 Z"/>
-  </g>`;
-
-  // S6 Brain + Spinal Cord + Kidneys
-  out += `<g opacity="${y13Locked ? 0.32 : 0.8}">
-    <ellipse cx="560" cy="64" rx="19" ry="14" fill="${dk ? "rgba(247,131,172,0.28)" : "rgba(194,37,92,0.2)"}" stroke="${dk ? "#f783ac" : "#c2255c"}" stroke-width="1.4"/>
-    <line x1="560" y1="78" x2="560" y2="254" stroke="${dk ? "#f783ac" : "#c2255c"}" stroke-width="2" stroke-dasharray="3 3"/>
-    <ellipse cx="536" cy="242" rx="9" ry="13" fill="${dk ? "rgba(247,131,172,0.32)" : "rgba(194,37,92,0.24)"}" />
-    <ellipse cx="584" cy="242" rx="9" ry="13" fill="${dk ? "rgba(247,131,172,0.32)" : "rgba(194,37,92,0.24)"}" />
-    <line x1="514" y1="100" x2="542" y2="68" stroke="${dk ? "#f783ac" : "#c2255c"}" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.7"/>
-  </g>`;
-
-  // S3 Chest Lungs & Heart
-  out += `<ellipse cx="534" cy="178" rx="22" ry="34" fill="${dk ? "rgba(77,171,247,0.2)" : "rgba(25,113,194,0.14)"}" stroke="${dk ? "#4dabf7" : "#1971c2"}" stroke-width="1.3"/>`;
-  out += `<ellipse cx="586" cy="178" rx="22" ry="34" fill="${dk ? "rgba(77,171,247,0.2)" : "rgba(25,113,194,0.14)"}" stroke="${dk ? "#4dabf7" : "#1971c2"}" stroke-width="1.3"/>`;
-  out += `<path d="M560 198 c-9 -7 -13 -16 -7 -22 c3 -3 7 0 7 3 c0 -3 4 -6 7 -3 c6 6 2 15 -7 22 z" fill="${dk ? "rgba(255,107,107,0.45)" : "rgba(224,49,49,0.38)"}"/>`;
-
-  // S1 Digestive core + molecular panel
-  out += `<path d="M522 222 Q560 212 598 226 Q592 246 562 244 Q532 250 522 236 Z" fill="${dk ? "rgba(245,158,11,0.22)" : "rgba(180,83,9,0.16)"}" stroke="${dk ? "#f59e0b" : "#b45309"}" stroke-width="1.2"/>`;
-  out += `<line x1="358" y1="312" x2="522" y2="236" stroke="${dk ? "#f59e0b" : "#b45309"}" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55"/>`;
-  out += `<rect x="54" y="268" width="304" height="100" rx="22" fill="${dk ? "rgba(245,158,11,0.1)" : "rgba(217,119,6,0.08)"}" stroke="${dk ? "#f59e0b" : "#b45309"}" stroke-width="1.6"/>`;
-
-  // S2 Immune/Blood Cell Loupe (upper left)
-  out += `<line x1="250" y1="158" x2="522" y2="174" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.55"/>`;
-  out += `<circle cx="174" cy="162" r="76" fill="${dk ? "rgba(34,184,207,0.1)" : "rgba(21,170,191,0.08)"}" stroke="${dk ? "#22b8cf" : "#0b7285"}" stroke-width="2.4"/>`;
-
-  // S4 Pelvis chromosome ring (lower right)
-  out += `<line x1="590" y1="274" x2="722" y2="310" stroke="${dk ? "#b197fc" : "#7048e8"}" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.6"/>`;
-  out += `<ellipse cx="818" cy="314" rx="98" ry="50" fill="${dk ? "rgba(177,151,252,0.1)" : "rgba(112,72,232,0.08)"}" stroke="${dk ? "#b197fc" : "#7048e8"}" stroke-width="1.7"/>`;
-  out += `<path d="M550 264 L570 284 M570 264 L550 284" stroke="${dk ? "#b197fc" : "#7048e8"}" stroke-width="2.8" stroke-linecap="round"/>`;
-
-  // S5 Mitochondrion cutaway (right mid, Y13)
-  out += `<g opacity="${y13Locked ? 0.3 : 1}">
-    <line x1="650" y1="196" x2="710" y2="194" stroke="${dk ? "#69db7c" : "#2f9e44"}" stroke-width="1.3" stroke-dasharray="4 4"/>
-    <ellipse cx="810" cy="194" rx="100" ry="48" fill="${dk ? "rgba(105,219,124,0.13)" : "rgba(47,158,68,0.1)"}" stroke="${dk ? "#69db7c" : "#2f9e44"}" stroke-width="2.3"/>
-    <path d="M735 194 Q752 162 768 194 T802 194 T836 194 T876 194" fill="none" stroke="${dk ? "#69db7c" : "#2f9e44"}" stroke-width="1.6" opacity="0.48"/>
-  </g>`;
-
-  // S8 DNA Double Helix (far right, Y13)
-  const hY1 = 72, hY2 = 310, hX = 1014, hAmp = 42, hTurns = 3.0;
-  let strandA = "", strandB = "";
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40, y = hY1 + t * (hY2 - hY1);
-    const dx = Math.sin(t * Math.PI * hTurns) * hAmp;
-    strandA += (i === 0 ? "M" : "L") + `${(hX + dx).toFixed(1)} ${y.toFixed(1)} `;
-    strandB += (i === 0 ? "M" : "L") + `${(hX - dx).toFixed(1)} ${y.toFixed(1)} `;
-    if (i % 3 === 0) out += `<line x1="${(hX + dx).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(hX - dx).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${dk ? "rgba(116,143,252,0.28)" : "rgba(54,79,199,0.2)"}" stroke-width="1.4" opacity="${y13Locked ? 0.3 : 1}"/>`;
-  }
-  out += `<g opacity="${y13Locked ? 0.3 : 0.8}"><path d="${strandA}" fill="none" stroke="${dk ? "#748ffc" : "#364fc7"}" stroke-width="2.2"/><path d="${strandB}" fill="none" stroke="${dk ? "#38d9a9" : "#099268"}" stroke-width="2.2"/></g>`;
-
-  // S6 Neural branch panel (top centre-left)
-  out += `<g opacity="${y13Locked ? 0.32 : 1}">
-    <rect x="288" y="56" width="226" height="90" rx="20" fill="${dk ? "rgba(247,131,172,0.1)" : "rgba(194,37,92,0.07)"}" stroke="${dk ? "#f783ac" : "#c2255c"}" stroke-width="1.6" stroke-dasharray="5 3"/>
-  </g>`;
-
-  const s1 = modItems("S1"), s2 = modItems("S2"), s3 = modItems("S3"), s4 = modItems("S4");
-  const s5 = modItems("S5"), s6 = modItems("S6"), s7 = modItems("S7"), s8 = modItems("S8");
-
-  out += drawNodes(s1, placeGridRect(s1.length, 70, 280, 272, 76, true), visibleSet, false, 2.7);
-  out += drawNodes(s2, placeInEllipse(s2.length, 174, 162, 68, 56), visibleSet, false, 2.6);
-  out += drawNodes(s3, placeInEllipse(s3.length, 560, 178, 45, 38), visibleSet, false, 2.3);
-  out += drawNodes(s4, placeInEllipse(s4.length, 818, 314, 86, 42), visibleSet, false, 2.7);
-  out += drawNodes(s5, placeInEllipse(s5.length, 810, 194, 88, 40), visibleSet, y13Locked, 2.8);
-  out += drawNodes(s6, placeGridRect(s6.length, 302, 66, 198, 70, true), visibleSet, y13Locked, 2.6);
-  out += drawNodes(s7, placeAlongArc(s7.length, 560, 152, 265, 240, Math.PI * 0.29, Math.PI * 0.71, 2, 16), visibleSet, y13Locked, 3.0);
-  out += drawNodes(s8, placeDoubleHelix(s8.length, 1014, 72, 310, 42, 3.0), visibleSet, y13Locked, 2.7);
-
-  out += svgSectionBadge(128, 376, "S1", "S1 · Molecules", false);
-  out += svgSectionBadge(96, 44, "S2", "S2 · Cells", false);
-  out += svgSectionBadge(596, 52, "S3", "S3 · Exchange", false);
-  out += svgSectionBadge(740, 374, "S4", "S4 · Genetics", false);
-  out += svgSectionBadge(732, 98, "S5", "S5 · Energy", y13Locked);
-  out += svgSectionBadge(316, 12, "S6", "S6 · Responses", y13Locked);
-  out += svgSectionBadge(482, 418, "S7", "S7 · Ecosystems", y13Locked);
-  out += svgSectionBadge(936, 18, "S8", "S8 · Gene Expr.", y13Locked);
-  return out;
+    <!-- Interactive section mastery badges -->
+    ${badgesSVG}
+  `;
 }
 
 function renderMap() {
@@ -2116,31 +2018,55 @@ function renderMap() {
   const isFiltered = Boolean(searchQuery.trim()) || filterStatus !== "ALL" || filterPaper !== "ALL";
   const visibleSet = isFiltered ? new Set(getVisibleItems().map(i => i.c)) : null;
 
-  svg.innerHTML = (state.mapView === "body")
-    ? renderHumanSvg(maxYear, visibleSet)
-    : renderPlantSvg(maxYear, visibleSet);
+  svg.innerHTML = renderTreeSvg(maxYear, visibleSet);
 
   const tooltip = document.getElementById("mapTooltip");
-  svg.querySelectorAll(".map-node").forEach(node => {
+  svg.querySelectorAll(".tree-leaf").forEach(node => {
     const code = node.getAttribute("data-code");
     const item = ITEM_MAP[code];
     if (!item) return;
+    const positionTip = (e) => {
+      tooltip.style.left = Math.min(window.innerWidth - 325, e.clientX + 14) + "px";
+      tooltip.style.top = Math.min(window.innerHeight - 115, e.clientY + 14) + "px";
+    };
     node.addEventListener("mouseenter", (e) => {
       if (window.matchMedia("(pointer: coarse)").matches) return;
       const r = state.ratings[code] || "U";
       const rLbl = r === "G" ? (isDue(code) ? "Green (Due!)" : "Green") : r === "A" ? "Amber" : r === "R" ? "Red" : "Unrated";
       tooltip.innerHTML = `<strong>${escapeHtml(item.c)}</strong> · ${escapeHtml(item.modShort)} · <em>${rLbl}</em><br/>${escapeHtml(item.t)}`;
       tooltip.classList.remove("hidden");
-      tooltip.style.left = Math.min(window.innerWidth - 325, e.clientX + 14) + "px";
-      tooltip.style.top = Math.min(window.innerHeight - 115, e.clientY + 14) + "px";
+      positionTip(e);
+    });
+    node.addEventListener("mousemove", (e) => {
+      if (!tooltip.classList.contains("hidden")) positionTip(e);
     });
     node.addEventListener("mouseleave", () => tooltip.classList.add("hidden"));
-    node.addEventListener("click", () => {
+    const activate = () => {
       if (item.modYear > maxYear) {
         showToast("Switch to Y13 (S1–8) to rate A Level-only sections.");
         return;
       }
       openPreviewSheet(code);
+    };
+    node.addEventListener("click", activate);
+    node.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
+    });
+  });
+
+  svg.querySelectorAll(".tree-badge").forEach(badge => {
+    badge.addEventListener("click", () => {
+      const modId = badge.getAttribute("data-mod-jump");
+      const mod = CURRICULUM.find(m => m.id === modId);
+      if (!mod) return;
+      if (mod.year > maxYear) {
+        showToast("Switch to Y13 (S1–8) to view A Level-only sections.");
+        return;
+      }
+      expandedModules.add(modId);
+      renderCurriculum();
+      const head = document.querySelector(`.module-head[data-mod="${cssEsc(modId)}"]`);
+      if (head) head.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 }
@@ -2678,7 +2604,7 @@ function openHelpModal() {
     <h2>Quick Guide &amp; Keyboard Shortcuts (v3)</h2>
     <ul style="padding-left:18px;font-size:0.86rem;line-height:1.6;">
       <li><strong>Granular Line-by-Line Spec:</strong> 601 atomic statements across S1–8 (362 in Y12 / AS). Every sub-topic header shows its own live R/A/G progress bar.</li>
-      <li><strong>Living Biology Map:</strong> Toggle between <strong>🌿 Plant Anatomy</strong> and <strong>🫀 Human Systems</strong>. Every dot represents one statement — hover (desktop) or tap (iPad/mobile) to preview, rate, or jump straight to that line.</li>
+      <li><strong>Biology Knowledge Tree:</strong> Each swaying branch represents one topic (S1–S4 on the left for Year 12 / Paper 1; S5–S8 on the right for Year 13 / Paper 2), and every leaf is a single specification statement — hover to preview, click a leaf to rate or jump straight to that line, or click a topic badge to open that section.</li>
       <li><strong>Year / Paper Filters:</strong> Switch between Y12 (AS 7401, S1–4) and Y13 (A-level 7402, S1–8), or filter by Paper, Required Practicals, Maths/Stats, or Status.</li>
       <li><strong>Prove It Check:</strong> Green ratings trigger a blurting check with expanding refresh intervals (<strong>3 → 10 → 21 → 45 days</strong>).</li>
       <li><strong>Revision Links:</strong> Every topic header (<code>Revise Topic ▾</code>) and every statement links to targeted AQA Biology YouTube, Miss Estruch, PMT, Save My Exams &amp; AQA spec hubs.</li>
@@ -2694,8 +2620,6 @@ function openHelpModal() {
 document.getElementById("btnTheme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(false); renderAll(); };
 document.getElementById("yr12Btn").onclick = () => { state.profile.year = 12; saveState(false); renderAll(); };
 document.getElementById("yr13Btn").onclick = () => { state.profile.year = 13; saveState(false); renderAll(); };
-document.getElementById("mapPlantBtn").onclick = () => { state.mapView = "plant"; saveState(false); renderAll(); };
-document.getElementById("mapBodyBtn").onclick = () => { state.mapView = "body"; saveState(false); renderAll(); };
 document.getElementById("proveItToggle").onchange = (e) => { state.proveItEnabled = e.target.checked; saveState(false); showToast("Prove-It Check " + (state.proveItEnabled ? "ON" : "OFF (Quick Audit mode)")); };
 document.getElementById("btnTestYourself").onclick = () => openFlashcards(null);
 document.getElementById("btnSprint").onclick = openFocusSprint;
